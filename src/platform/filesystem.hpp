@@ -14,6 +14,6 @@ namespace FileSystem
 
     inline bool                 file_exists(fs::path file) { return fs::exists(file); }
 
-    // not implemented yet
+    // TODO: Implement this method
     void        write(std::string path, std::string content);
 }

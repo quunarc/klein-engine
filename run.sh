@@ -39,16 +39,16 @@ run_only_main() {
 # Argument parser
 while [ "$#" -gt 0 ]; do
     case "$1" in
-        --debug-test)
-            debug_flag="-DDEBUG_TEST=ON"
-            ;;
-        --debug)
-            build_type="Debug"
-            ;;
-        --release)
-            build_type="Release"
-            ;;
-        --clean)
+        debug-test)
+          debug_flag="-DDEBUG_TEST=ON"
+          ;;
+        debug)
+          build_type="Debug"
+          ;;
+        release)
+          build_type="Release"
+          ;;
+        clean)
             clean_build=true
             ;;
         -j|--jobs)

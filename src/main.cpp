@@ -1,14 +1,17 @@
 #include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
-#include <SDL3/SDL_video.h>
 #include <include/glad.h>
-#include <GL/gl.h>
+#include <glm/glm.hpp>
 #include <iostream>
 #include <thread>
 
 #include "platform/filesystem.hpp"
 
 #include "core/config.hpp"
+#include "core/math/math.hpp"
+
+#ifdef DEBUG
+    #include "core/math/math_io.hpp"
+#endif
 
 // Window size
 unsigned int WIDTH;
@@ -20,9 +23,9 @@ int main(int argc, char* argv[]) {
     SDL_Window* window = nullptr;
     SDL_GLContext context;
 
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
-        fprintf(stderr, "Video initialization failed: %s\n", SDL_GetError());
-        return -1;
+    if (0 > SDL_Init(SDL_INIT_VIDEO)) {
+      fprintf(stderr, "Video initialization failed: %s\n", SDL_GetError());
+      return -1;
     }
 
     SDL_GL_LoadLibrary(NULL);
@@ -39,6 +42,13 @@ int main(int argc, char* argv[]) {
     Config config("engine.toml");
     WIDTH = config["window"]["width"].value_or(800);
     HEIGHT = config["window"]["height"].value_or(600);
+
+    ABMath::Vector<3> pos(1.0f,2.0f,3.0f);
+    ABMath::Vector<3> pos2(1.0f,9.0f,8.0f);
+#ifdef DEBUG
+    std::cout << "Player Position: " << pos << std::endl;
+    std::cout << "Crossed: " << ABMath::Cross(pos,pos2) << std::endl;
+#endif
 
     // Create the window with proper dimensions
     window = SDL_CreateWindow("Klein", WIDTH, HEIGHT, SDL_WINDOW_OPENGL);
@@ -65,16 +75,18 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
+#ifdef DEBUG
     printf("OpenGL loaded\n");
     printf("Vendor:   %s\n", glGetString(GL_VENDOR));
     printf("Renderer: %s\n", glGetString(GL_RENDERER));
     printf("Version:  %s\n", glGetString(GL_VERSION));
+    // std::cout << FileSystem::get_project_directory().value_or("Dir invalid");
+    // std::cout << FileSystem::get_file_contents("src/test.txt").value_or("file not found");
+#endif // DEBUG
 
     // auto config_file = toml::parse_file("../src/config.toml");
     // std::cout << config_file["system"]["language"];
 
-    // std::cout << FileSystem::get_project_directory().value_or("Dir invalid");
-    std::cout << FileSystem::get_file_contents("src/test.txt").value_or("file not found");
 
     // Main loop
     while (!running) {
