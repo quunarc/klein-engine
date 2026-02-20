@@ -3,6 +3,7 @@
 #include <glm/glm.hpp>
 #include <iostream>
 #include <thread>
+#include <spdlog/spdlog.h>
 
 #include "platform/filesystem.hpp"
 
@@ -27,6 +28,8 @@ int main(int argc, char* argv[]) {
       fprintf(stderr, "Video initialization failed: %s\n", SDL_GetError());
       return -1;
     }
+
+    spdlog::info("Starting the engine");
 
     SDL_GL_LoadLibrary(NULL);
 
@@ -87,7 +90,7 @@ int main(int argc, char* argv[]) {
     // auto config_file = toml::parse_file("../src/config.toml");
     // std::cout << config_file["system"]["language"];
 
-
+    spdlog::info("Engine Started!");
     // Main loop
     while (!running) {
         SDL_Event e;

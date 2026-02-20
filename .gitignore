@@ -1,1 +1,6 @@
 build/
+build-debug-clion/
+build-release-clion/
+.cache/
+.direnv/
+.idea/

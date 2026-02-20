@@ -1,6 +1,6 @@
 {
 
-description = "Example flake with a devShell";
+description = "Klein Game Engine Development Environment";
 
 inputs.nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
@@ -20,6 +20,7 @@ in
         libGL
         sdl3
         glm
+        spdlog
     ];
     shellHook = ''
         echo "Welcome to the devShell!"

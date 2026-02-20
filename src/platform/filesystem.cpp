@@ -9,7 +9,7 @@ std::optional<fs::path> get_project_directory()
 {
     fs::path current = fs::current_path();
 
-    if (current.filename() == "build") {
+    if (current.parent_path().filename() == "Klein") {
         return current.parent_path();
     }
 
@@ -19,7 +19,7 @@ std::optional<fs::path> get_project_directory()
 std::optional<std::string> get_file_contents(std::string path)
 {
     fs::path file_path = path;
-    fs::path project_directory = get_project_directory().value();
+    fs::path project_directory = get_project_directory().value_or("");
     fs::path file_path_absolute;
 
     if (file_path.is_relative())
@@ -56,7 +56,7 @@ std::optional<std::string> get_file_contents(std::string path)
 std::optional<fs::path> get_absolute_path(fs::path file)
 {
     if (file.is_relative())
-        return (get_project_directory().value() / file);
+        return (get_project_directory().value_or("") / file);
     else return file;
 }
 

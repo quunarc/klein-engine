@@ -36,6 +36,9 @@ target_link_libraries(main PRIVATE SDL3::SDL3)
 #
 find_package(OpenGL REQUIRED)
 
+find_package(spdlog REQUIRED)
+target_link_libraries(main PRIVATE spdlog::spdlog)
+
 option(DEBUG_TEST "Enable debug test mode" OFF)
 add_compile_options(-Wno-tautological-constant-compare)
 

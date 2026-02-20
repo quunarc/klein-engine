@@ -3,6 +3,8 @@
 #include <glm/geometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
+// stealing glm's credit by wrapping it in my own namespace ;)
+// ---- AryaBhattaMath ----
 namespace ABMath {
 
 
@@ -52,7 +54,6 @@ inline Mat4 Rotate(const Mat4& m, float angleRadians, const Vec3& axis) {
 
 inline Mat4 Scale(const Mat4& m, const Vec3& v) {
     return glm::scale(m, v);
-
 }
 
 
