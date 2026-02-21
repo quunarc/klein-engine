@@ -5,6 +5,7 @@
 #include <thread>
 #include <spdlog/spdlog.h>
 
+#include "global/macros.hpp"
 #include "platform/filesystem.hpp"
 
 #include "core/config.hpp"
@@ -43,8 +44,13 @@ int main(int argc, char* argv[]) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
     Config config("engine.toml");
-    WIDTH = config["window"]["width"].value_or(800);
-    HEIGHT = config["window"]["height"].value_or(600);
+    // WIDTH = config["window"]["width"].value_or(800);
+    // HEIGHT = config["window"]["height"].value_or(600);
+    // std::cout << config.get_path();
+    // std::cout << config.contains("window.width");
+    // std::cout << config.contains("ada.width");
+    WIDTH = config.get_or("window.width", 800);
+    HEIGHT = config.get_or("window.height", 600);
 
     ABMath::Vector<3> pos(1.0f,2.0f,3.0f);
     ABMath::Vector<3> pos2(1.0f,9.0f,8.0f);
@@ -110,7 +116,7 @@ int main(int argc, char* argv[]) {
         }
 
         // Render after handling events
-        glClearColor(0.1f, 0.1f, 0.3f, 1.0f);
+        glClearColor(K_HEX_RGB(0xFFB09E));
         glClear(GL_COLOR_BUFFER_BIT);
 
         // Swap buffers to display rendered content

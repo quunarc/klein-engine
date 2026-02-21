@@ -26,6 +26,7 @@ endif()
 
 
 file(GLOB_RECURSE sources ${source_dir}/*.cpp ${source_dir}/*.c ${source_dir}/*.h)
+file(GLOB_RECURSE global_headers ${source_dir}/global/*.hpp)
 
 add_executable(main ${sources})
 target_include_directories(main PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}src/include)
@@ -41,6 +42,11 @@ target_link_libraries(main PRIVATE spdlog::spdlog)
 
 option(DEBUG_TEST "Enable debug test mode" OFF)
 add_compile_options(-Wno-tautological-constant-compare)
+target_compile_options(main PRIVATE
+    -include ${global_headers}
+)
+
+target_precompile_headers(main PRIVATE ${CMAKE_SOURCE_DIR}/src/pch.hpp)
 
 if(DEBUG_TEST)
     message(STATUS "${Red}Debug test mode is ON${ColourReset}")
