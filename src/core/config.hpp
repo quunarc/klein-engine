@@ -1,14 +1,17 @@
 #pragma once
 #include <external/toml_klein.hpp>
+#include <filesystem>
 #include <platform/filesystem.hpp>
 
 class Config
 {
 public:
-    Config(std::filesystem::path path);
+    using fspath = std::filesystem::path;
 
-    inline std::filesystem::path get_path()     const   { return m_path; }
-    inline bool contains(std::string_view path) const   { return !!m_table.at_path(path); }
+    Config(fspath path);
+
+    inline fspath   get_path()                      const   { return m_path; }
+    inline bool     contains(std::string_view path) const   { return !!m_table.at_path(path); }
 
     // default_value is a forwarding reference which means it can reference both lvalues and
     // rvalues. Helpful if we do something like get_or("field", 20). 20 is passed as a reference
@@ -27,5 +30,5 @@ public:
 
 private:
     toml::table m_table;
-    std::filesystem::path m_path;
+    fspath m_path;
 };

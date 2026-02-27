@@ -1,4 +1,5 @@
 #pragma once
+#include "global/macros.hpp"
 #include <glm/fwd.hpp>
 #include <glm/geometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -28,31 +29,31 @@ using Mat1 = Matrix<1,1>;
 
 // Dot product
 template <glm::length_t L, typename T, glm::qualifier Q>
-inline T Dot(glm::vec<L, T, Q> const& a, glm::vec<L, T, Q> const& b) {
+FORCE_INLINE T Dot(glm::vec<L, T, Q> const& a, glm::vec<L, T, Q> const& b) {
     return glm::dot(a, b);
 }
 
 // Normalize
 template <glm::length_t L, typename T, glm::qualifier Q>
-inline glm::vec<L, T, Q> Normalize(glm::vec<L, T, Q> const& v) {
+FORCE_INLINE glm::vec<L, T, Q> Normalize(glm::vec<L, T, Q> const& v) {
     return glm::normalize(v);
 }
 
 // Cross Product
 template <typename T, glm::qualifier Q>
-inline glm::vec<3, T, Q> Cross(glm::vec<3, T, Q> const& x, glm::vec<3, T, Q> const& y) {
+FORCE_INLINE glm::vec<3, T, Q> Cross(glm::vec<3, T, Q> const& x, glm::vec<3, T, Q> const& y) {
     return glm::cross(x, y);
 }
 
-inline Mat4 Translate(const Mat4& m, const Vec3& v) {
+FORCE_INLINE Mat4 Translate(const Mat4& m, const Vec3& v) {
     return glm::translate(m, v);
 }
 
-inline Mat4 Rotate(const Mat4& m, float angleRadians, const Vec3& axis) {
+FORCE_INLINE Mat4 Rotate(const Mat4& m, float angleRadians, const Vec3& axis) {
     return glm::rotate(m, angleRadians, axis);
 }
 
-inline Mat4 Scale(const Mat4& m, const Vec3& v) {
+FORCE_INLINE Mat4 Scale(const Mat4& m, const Vec3& v) {
     return glm::scale(m, v);
 }
 
