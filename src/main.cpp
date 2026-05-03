@@ -1,15 +1,18 @@
 #include <SDL3/SDL.h>
+#include <filesystem>
 #include <include/glad.h>
 #include <glm/glm.hpp>
 #include <iostream>
+#include <spdlog/common.h>
 #include <thread>
 #include <spdlog/spdlog.h>
+#include <spdlog/sinks/stdout_color_sinks.h>
 
-#include "global/macros.hpp"
 #include "platform/filesystem.hpp"
 
 #include "core/config.hpp"
 #include "core/math/math.hpp"
+#include "platform/logger.hpp"
 
 #ifdef DEBUG
     #include "core/math/math_io.hpp"
@@ -22,6 +25,12 @@ unsigned int HEIGHT;
 bool running = false;
 
 int main(int argc, char* argv[]) {
+    Config engine_config("engine.toml");
+
+    auto& klogger = KLogger::Get(engine_config.get_or("paths.log_file", std::string("logs.txt")),
+                                 engine_config.get_or("logger.max_size", 1048576 * 5),
+                                 engine_config.get_or("logger.max_files", 2));
+
     SDL_Window* window = nullptr;
     SDL_GLContext context;
 
@@ -30,7 +39,7 @@ int main(int argc, char* argv[]) {
       return -1;
     }
 
-    spdlog::info("Starting the engine");
+    K_INFO("Starting the engine");
 
     SDL_GL_LoadLibrary(NULL);
 
@@ -43,23 +52,22 @@ int main(int argc, char* argv[]) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
-    Config config("engine.toml");
-    // WIDTH = config["window"]["width"].value_or(800);
-    // HEIGHT = config["window"]["height"].value_or(600);
-    // std::cout << config.get_path();
-    // std::cout << config.contains("window.width");
-    // std::cout << config.contains("ada.width");
-    WIDTH = config.get_or("window.width", 800);
-    HEIGHT = config.get_or("window.height", 600);
+    std::filesystem::path executable_directory  = FileSystem::get_executable_directory().value_or("");
+    std::filesystem::path project_directory     = FileSystem::get_project_directory().value_or("");
+
+    K_DEBUG("Exec Directory: {}", executable_directory.string());
+    K_DEBUG("Project Directory: {}", project_directory.string());
+
+    WIDTH = engine_config.get_or("window.width", 800);
+    HEIGHT = engine_config.get_or("window.height", 600);
+    std::string version = engine_config.get_or("metadata.version", std::string("0.0.0"));
 
     ABMath::Vector<3> pos(1.0f,2.0f,3.0f);
     ABMath::Vector<3> pos2(1.0f,9.0f,8.0f);
-#ifdef DEBUG
-    std::cout << "Player Position: " << pos << std::endl;
-    std::cout << "Crossed: " << ABMath::Cross(pos,pos2) << std::endl;
-#endif
 
-    // Create the window with proper dimensions
+    K_DEBUG("Player Position: ({},{})\n", pos.x, pos.y);
+    // K_DEBUG("Crossed: ({}, {}, {})", ABMath::Cross(pos, pos2).x)
+
     window = SDL_CreateWindow("Klein", WIDTH, HEIGHT, SDL_WINDOW_OPENGL);
     if (!window) {
         fprintf(stderr, "Window creation failed: %s\n", SDL_GetError());
@@ -75,7 +83,6 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
-    // Check OpenGL properties
     if (!gladLoadGL(SDL_GL_GetProcAddress)) {
         fprintf(stderr, "Failed to initialize GLAD\n");
         SDL_GL_DestroyContext(context);
@@ -84,45 +91,31 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
-#ifdef DEBUG
-    printf("OpenGL loaded\n");
-    printf("Vendor:   %s\n", glGetString(GL_VENDOR));
-    printf("Renderer: %s\n", glGetString(GL_RENDERER));
-    printf("Version:  %s\n", glGetString(GL_VERSION));
-    // std::cout << FileSystem::get_project_directory().value_or("Dir invalid");
-    // std::cout << FileSystem::get_file_contents("src/test.txt").value_or("file not found");
-#endif // DEBUG
+    K_DEBUG("OpenGL loaded");
+    K_DEBUG("Vendor: {}", reinterpret_cast<const char*>(glGetString(GL_VENDOR)));
+    K_DEBUG("Renderer: {}", reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
+    K_DEBUG("Version: {}\n", reinterpret_cast<const char*>(glGetString(GL_VERSION)));
 
-    // auto config_file = toml::parse_file("../src/config.toml");
-    // std::cout << config_file["system"]["language"];
+    K_INFO("Engine Started!");
 
-    spdlog::info("Engine Started!");
-    // Main loop
     while (!running) {
         SDL_Event e;
-        // Handle all pending events
         while (SDL_PollEvent(&e)) {
-            // User has pressed a key?
             if (e.type == SDL_EVENT_KEY_DOWN) {
-                // The pressed key was Escape?
                 if (e.key.key == SDLK_ESCAPE) {
                     running = true;
                 }
             }
-            // Also handle window close events
             else if (e.type == SDL_EVENT_QUIT) {
                 running = true;
             }
         }
 
-        // Render after handling events
         glClearColor(K_HEX_RGB(0xFFB09E));
         glClear(GL_COLOR_BUFFER_BIT);
 
-        // Swap buffers to display rendered content
         SDL_GL_SwapWindow(window);
 
-        // Optional: Small delay to prevent high CPU usage
         std::this_thread::sleep_for(std::chrono::milliseconds(16)); // ~60 FPS
     }
 

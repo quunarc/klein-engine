@@ -1,0 +1,102 @@
+[2026-04-30 04:23:01.162] [Klogger] [info] Starting the engine
+[2026-04-30 04:23:01.225] [Klogger] [info] Engine Started!
+[2026-04-30 04:24:51.532] [Klogger] [info] Starting the engine
+[2026-04-30 04:24:51.602] [Klogger] [info] Engine Started!
+[2026-04-30 04:26:50.094] [Klogger] [info] Starting the engine
+[2026-04-30 04:26:50.150] [Klogger] [info] Engine Started!
+[2026-04-30 15:14:08.965] [Klogger] [info] Starting the engine
+[2026-04-30 15:14:09.072] [Klogger] [info] Engine Started!
+[2026-04-30 15:20:09.333] [Klogger] [info] Starting the engine
+[2026-04-30 15:20:09.398] [Klogger] [info] Engine Started!
+[2026-04-30 15:20:32.273] [Klogger] [info] Starting the engine
+[2026-04-30 15:20:32.335] [Klogger] [info] Engine Started!
+[2026-04-30 15:20:47.950] [Klogger] [info] Starting the engine 3
+[2026-04-30 15:20:48.018] [Klogger] [info] Engine Started!
+[2026-04-30 15:21:36.579] [Klogger] [info] Starting the engine 3
+[2026-04-30 15:21:36.636] [Klogger] [info] Engine Started!
+[2026-04-30 15:30:45.239] [Klogger] [info] Starting the engine
+[2026-04-30 15:30:45.307] [Klogger] [info] Engine Started!
+[2026-04-30 15:36:24.388] [Klogger] [info] Engine Started!
+[2026-04-30 15:38:40.370] [Klogger] [debug] Starting the engine
+[2026-04-30 15:38:40.429] [Klogger] [info] Engine Started!
+[2026-04-30 15:38:55.025] [Klogger] [info] Engine Started!
+[2026-04-30 15:43:00.405] [Klogger] [error] [/home/quun/Development/C++/Klein/src/main.cpp:43] Starting the engine
+[2026-04-30 15:43:00.468] [Klogger] [info] Engine Started!
+[2026-04-30 15:55:43.021] [Klogger] [info] Starting the engine
+[2026-04-30 15:55:43.077] [Klogger] [debug] Exec Directory: /home/quun/Development/C++/Klein/build
+[2026-04-30 15:55:43.077] [Klogger] [debug] Project Directory: /home/quun/Development/C++/Klein
+[2026-04-30 15:55:43.077] [Klogger] [debug] Player Position: (1,2)
+[2026-04-30 15:55:43.091] [Klogger] [debug] OpenGL loaded
+
+[2026-04-30 15:55:43.091] [Klogger] [debug] Vendor: AMD
+[2026-04-30 15:55:43.091] [Klogger] [info] Engine Started!
+[2026-04-30 15:57:37.927] [Klogger] [info] Starting the engine
+[2026-04-30 15:57:37.976] [Klogger] [debug] Exec Directory: /home/quun/Development/C++/Klein/build
+[2026-04-30 15:57:37.976] [Klogger] [debug] Project Directory: /home/quun/Development/C++/Klein
+[2026-04-30 15:57:37.976] [Klogger] [debug] Player Position: (1,2)
+[2026-04-30 15:57:37.985] [Klogger] [debug] OpenGL loaded
+
+[2026-04-30 15:57:37.985] [Klogger] [debug] Vendor: AMD
+[2026-04-30 15:57:37.985] [Klogger] [debug] Renderer: AMD Radeon 780M Graphics (radeonsi, phoenix, LLVM 21.1.2, DRM 3.64, 6.18.0)
+[2026-04-30 15:57:37.985] [Klogger] [debug] Version: 4.6 (Core Profile) Mesa 25.3.1
+[2026-04-30 15:57:37.985] [Klogger] [info] Engine Started!
+[2026-04-30 15:58:20.038] [Klogger] [info] Starting the engine
+[2026-04-30 15:58:20.092] [Klogger] [debug] Exec Directory: /home/quun/Development/C++/Klein/build
+[2026-04-30 15:58:20.092] [Klogger] [debug] Project Directory: /home/quun/Development/C++/Klein
+[2026-04-30 15:58:20.092] [Klogger] [debug] Player Position: (1,2)
+
+[2026-04-30 15:58:20.100] [Klogger] [debug] OpenGL loaded
+[2026-04-30 15:58:20.100] [Klogger] [debug] Vendor: AMD
+[2026-04-30 15:58:20.100] [Klogger] [debug] Renderer: AMD Radeon 780M Graphics (radeonsi, phoenix, LLVM 21.1.2, DRM 3.64, 6.18.0)
+[2026-04-30 15:58:20.100] [Klogger] [debug] Version: 4.6 (Core Profile) Mesa 25.3.1
+[2026-04-30 15:58:20.100] [Klogger] [info] Engine Started!
+[2026-04-30 15:58:37.931] [Klogger] [info] Starting the engine
+[2026-04-30 15:58:37.987] [Klogger] [debug] Exec Directory: /home/quun/Development/C++/Klein/build
+[2026-04-30 15:58:37.987] [Klogger] [debug] Project Directory: /home/quun/Development/C++/Klein
+[2026-04-30 15:58:37.987] [Klogger] [debug] Player Position: (1,2)
+
+[2026-04-30 15:58:37.999] [Klogger] [debug] OpenGL loaded
+[2026-04-30 15:58:37.999] [Klogger] [debug] Vendor: AMD
+[2026-04-30 15:58:37.999] [Klogger] [debug] Renderer: AMD Radeon 780M Graphics (radeonsi, phoenix, LLVM 21.1.2, DRM 3.64, 6.18.0)
+[2026-04-30 15:58:37.999] [Klogger] [debug] Version: 4.6 (Core Profile) Mesa 25.3.1
+
+[2026-04-30 15:58:37.999] [Klogger] [info] Engine Started!
+[2026-04-30 19:03:21.372] [Klogger] [info] Starting the engine
+[2026-04-30 19:03:21.431] [Klogger] [debug] Exec Directory: /home/quun/Development/C++/Klein/build
+[2026-04-30 19:03:21.431] [Klogger] [debug] Project Directory: /home/quun/Development/C++/Klein
+[2026-04-30 19:03:21.431] [Klogger] [debug] Player Position: (1,2)
+
+[2026-04-30 19:03:21.485] [Klogger] [debug] OpenGL loaded
+[2026-04-30 19:03:21.485] [Klogger] [debug] Vendor: AMD
+[2026-04-30 19:03:21.485] [Klogger] [debug] Renderer: AMD Radeon 780M Graphics (radeonsi, phoenix, LLVM 21.1.2, DRM 3.64, 6.18.0)
+[2026-04-30 19:03:21.485] [Klogger] [debug] Version: 4.6 (Core Profile) Mesa 25.3.1
+
+[2026-04-30 19:03:21.485] [Klogger] [info] Engine Started!
+[2026-04-30 19:04:53.661] [Klogger] [error] [/home/quun/Development/C++/Klein/src/main.cpp:42] Starting the engine
+[2026-04-30 19:04:53.721] [Klogger] [debug] Exec Directory: /home/quun/Development/C++/Klein/build
+[2026-04-30 19:04:53.721] [Klogger] [debug] Project Directory: /home/quun/Development/C++/Klein
+[2026-04-30 19:04:53.721] [Klogger] [debug] Player Position: (1,2)
+
+[2026-04-30 19:04:53.732] [Klogger] [debug] OpenGL loaded
+[2026-04-30 19:04:53.732] [Klogger] [debug] Vendor: AMD
+[2026-04-30 19:04:53.732] [Klogger] [debug] Renderer: AMD Radeon 780M Graphics (radeonsi, phoenix, LLVM 21.1.2, DRM 3.64, 6.18.0)
+[2026-04-30 19:04:53.732] [Klogger] [debug] Version: 4.6 (Core Profile) Mesa 25.3.1
+
+[2026-04-30 19:04:53.732] [Klogger] [info] Engine Started!
+[2026-04-30 19:20:39.591] [Klogger] [error] [/home/quun/Development/C++/Klein/src/main.cpp:42] Starting the engine
+[2026-04-30 19:20:39.649] [Klogger] [info] Engine Started!
+[2026-04-30 19:27:54.869] [Klogger] [critical] [/home/quun/Development/C++/Klein/src/main.cpp:42] Starting the engine
+[2026-04-30 19:27:54.927] [Klogger] [info] Engine Started!
+[2026-04-30 19:34:51.188] [Klogger] [info] Starting the engine
+[2026-04-30 19:34:51.241] [Klogger] [debug] Exec Directory: /home/quun/Development/C++/Klein/build
+[2026-04-30 19:34:51.241] [Klogger] [debug] Project Directory: /home/quun/Development/C++/Klein
+[2026-04-30 19:34:51.241] [Klogger] [debug] Player Position: (1,2)
+
+[2026-04-30 19:34:51.251] [Klogger] [debug] OpenGL loaded
+[2026-04-30 19:34:51.251] [Klogger] [debug] Vendor: AMD
+[2026-04-30 19:34:51.251] [Klogger] [debug] Renderer: AMD Radeon 780M Graphics (radeonsi, phoenix, LLVM 21.1.2, DRM 3.64, 6.18.0)
+[2026-04-30 19:34:51.251] [Klogger] [debug] Version: 4.6 (Core Profile) Mesa 25.3.1
+
+[2026-04-30 19:34:51.251] [Klogger] [info] Engine Started!
+[2026-04-30 19:35:14.965] [Klogger] [info] Starting the engine
+[2026-04-30 19:35:15.022] [Klogger] [info] Engine Started!

@@ -18,10 +18,10 @@ jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 # Help message goooo
 show_usage() {
     echo -e "${Cyan}Usage: $0 [OPTIONS]${Color_Off}"
-    echo -e "  ${Green}--debug-test${Color_Off}      Enable debug test mode"
-    echo -e "  ${Green}--debug${Color_Off}           Build in Debug mode"
-    echo -e "  ${Green}--release${Color_Off}         Build in Release mode (default)"
-    echo -e "  ${Green}--clean${Color_Off}           Clean build directory before building"
+    echo -e "  ${Green}debug-test${Color_Off}      Enable debug test mode"
+    echo -e "  ${Green}debug${Color_Off}           Build in Debug mode"
+    echo -e "  ${Green}release${Color_Off}         Build in Release mode (default)"
+    echo -e "  ${Green}clean${Color_Off}           Clean build directory before building"
     echo -e "  ${Green}-j, --jobs <N>${Color_Off}    Number of parallel jobs (default: $jobs)"
     echo -e "  ${Green}--help${Color_Off}            Show this help message"
     exit 0

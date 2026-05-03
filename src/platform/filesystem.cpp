@@ -1,16 +1,39 @@
 #include "filesystem.hpp"
+#include <filesystem>
 #include <fstream>
 #include <iostream>
+
+#ifdef K_PLATFORM_WINDOWS
+#include <windows.h>
+#endif
+
 
 namespace FileSystem
 {
 
+std::optional<fs::path> get_executable_directory()
+{
+#ifdef K_PLATFORM_WINDOWS
+    wchar_t path[MAX_PATH];
+    DWORD length = GetModuleFileNameW(NULL, path, MAX_PATH);
+    if (length == 0 || length == MAX_PATH) return std::nullopt;
+    return fs::path(path).parent_path();
+#else
+    return fs::read_symlink("/proc/self/exe").parent_path();
+#endif
+}
+
 std::optional<fs::path> get_project_directory()
 {
-    fs::path current = fs::current_path();
+    fs::path current = get_executable_directory().value_or("");
 
-    if (current.parent_path().filename() == "Klein") {
-        return current.parent_path();
+    // there must be a engine.toml
+    while (current.has_relative_path()) {
+        if (fs::exists(current / "engine.toml") || fs::exists(current / ".git")) {
+            return current;
+        }
+        if (!current.has_parent_path()) break;
+        current = current.parent_path();
     }
 
     return std::nullopt;
@@ -59,5 +82,11 @@ std::optional<fs::path> get_absolute_path(fs::path file)
         return (get_project_directory().value_or("") / file);
     else return file;
 }
+
+bool exists(fs::path file)
+{
+    return fs::exists(FileSystem::get_absolute_path(file).value_or(""));
+}
+
 
 }

@@ -1,6 +1,62 @@
 #pragma once
-#include <spdlog/spdlog.h>
 
-namespace KLogger {
-    // TODO: write the logger lol
-}
+#include <spdlog/fwd.h>
+#include <spdlog/logger.h>
+
+class KLogger {
+public:
+    static KLogger& Get(const std::string& log_file_path, const int max_size, const int max_files)
+    {
+        static KLogger instance(log_file_path, max_size, max_files);
+        return instance;
+    }
+
+    // only used to access the instance. This must NEVER be called BEFORE the above Get
+    static KLogger& Get() { return Get("", 0, 0); }
+
+    // Templates do not work when declared inside cpp files so we have to init them here
+    template<typename... Args>
+    void info(spdlog::format_string_t<Args...> fmt, Args&&... args) {
+        klogger->info(fmt, std::forward<Args>(args)...);
+    }
+
+    template<typename... Args>
+    void warn(spdlog::format_string_t<Args...> fmt, Args&&... args) {
+        klogger->warn(fmt, std::forward<Args>(args)...);
+    }
+
+    template<typename... Args>
+    void error(spdlog::format_string_t<Args...> fmt, Args&&... args) {
+        klogger->error(fmt, std::forward<Args>(args)...);
+    }
+
+    template<typename... Args>
+    void debug(spdlog::format_string_t<Args...> fmt, Args&&... args) {
+        klogger->debug(fmt, std::forward<Args>(args)...);
+    }
+
+    template<typename... Args>
+    void critical(spdlog::format_string_t<Args...> fmt, Args&&... args) {
+        klogger->critical(fmt, std::forward<Args>(args)...);
+    }
+
+    void change_rotating_log_file(std::string&);
+
+    K_DISABLE_COPY(KLogger);
+
+private:
+    std::shared_ptr<spdlog::logger> klogger;
+    std::filesystem::path           log_file_rotating;
+
+    void Init(const std::string&, const int, const int);
+
+    KLogger(const std::string&, const int, const int);
+    ~KLogger() {}
+};
+
+// We will use macros to access the logger
+#define K_INFO(...)         ::KLogger::Get().info(__VA_ARGS__)
+#define K_WARN(...)         ::KLogger::Get().warn(__VA_ARGS__)
+#define K_ERROR(...)        ::KLogger::Get().error("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
+#define K_CRITICAL(...)     ::KLogger::Get().critical("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
+#define K_DEBUG(...)        ::KLogger::Get().debug(__VA_ARGS__)

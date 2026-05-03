@@ -34,6 +34,7 @@
     if (ptr == nullptr) return;
 
 #define K_TOSTRING(x) #x
+#define TO_STRING(x) static_cast<std::string>(x)
 #define K_CONCAT(a,b) a##b
 
 #define K_MIN(a, b) ((a) < (b) ? (a) : (b))

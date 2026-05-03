@@ -21,6 +21,8 @@ in
         sdl3
         glm
         spdlog
+        gdb
+        cloc
     ];
     shellHook = ''
         echo "Welcome to the devShell!"

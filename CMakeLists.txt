@@ -38,7 +38,7 @@ endif()
 
 #---------------------------------- FILES -------------------------------------------
 
-file(GLOB_RECURSE   sources ${source_dir}/*.cpp ${source_dir}/*.c ${source_dir}/*.h)
+file(GLOB_RECURSE   sources ${source_dir}/*.cpp ${source_dir}/*.c)
 # file(GLOB_RECURSE   sandbox_sources         ${source_dir}/Sandbox/*.cpp)
 # list(REMOVE_ITEM    engine_sources          ${sandbox_sources})
 file(GLOB_RECURSE   global_headers          ${source_dir}/global/*.hpp)
@@ -56,6 +56,7 @@ find_package(spdlog     REQUIRED)
 target_link_libraries(Klein PUBLIC
     SDL3::SDL3
     spdlog::spdlog
+    OpenGL::GL
 )
 
 # -----------------------------------------------------------------------------------
@@ -76,7 +77,8 @@ endif()
 
 if (CMAKE_BUILD_TYPE MATCHES Debug)
     message(STATUS "${Red}Debug mode is ON${ColourReset}")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -pg")
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -pg")
+    target_compile_options(Klein PRIVATE -pg)
+    target_link_options(Klein PRIVATE -pg)
     target_compile_definitions(Klein PRIVATE DEBUG)
+    target_compile_definitions(Klein PRIVATE SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_DEBUG)
 endif()
