@@ -18,33 +18,36 @@ Engine::Engine()
 
     K_INFO("Klein Version: {}", m_metadata.engine_version);
 
-    m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
-                                                    m_engine_config->get_or("window.width", 1200),
-                                                    m_engine_config->get_or("window.height", 800)));
+    // m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
+    //                                                 m_engine_config->get_or("window.width", 1200),
+    //                                                 m_engine_config->get_or("window.height", 800)));
     K_INFO("Klein Started");
 }
 
-void Engine::run()
+void Engine::run(std::unique_ptr<Sandbox> sandbox)
 {
     bool running = false;
+    sandbox->OnCreate();
 
     while (!running) {
-        SDL_Event e;
-        while (SDL_PollEvent(&e)) {
-            if (e.type == SDL_EVENT_KEY_DOWN) {
-                if (e.key.key == SDLK_ESCAPE) {
-                    running = true;
-                }
-            }
-            else if (e.type == SDL_EVENT_QUIT) {
-                running = true;
-            }
-        }
+        // SDL_Event e;
+        // while (SDL_PollEvent(&e)) {
+        //     if (e.type == SDL_EVENT_KEY_DOWN) {
+        //         if (e.key.key == SDLK_ESCAPE) {
+        //             running = true;
+        //         }
+        //     }
+        //     else if (e.type == SDL_EVENT_QUIT) {
+        //         running = true;
+        //     }
+        // }
 
-        glClearColor(K_HEX_RGB(0xFFB09E));
-        glClear(GL_COLOR_BUFFER_BIT);
+        // glClearColor(K_HEX_RGB(0xFFB09E));
+        // glClear(GL_COLOR_BUFFER_BIT);
 
-        m_window->swap_window();
+        sandbox->OnUpdate();
+
+        // m_window->swap_window();
 
         std::this_thread::sleep_for(std::chrono::milliseconds(16)); // ~60 FPS
     }

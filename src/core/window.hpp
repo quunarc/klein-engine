@@ -52,6 +52,7 @@ private:
     };
 
 private:
+    // unique_ptr can take custom deleters as a second argument, used for opaque handles like SDL_Window
     std::unique_ptr<SDL_Window, SDL_WindowDeleter> m_sdl_window;
     SDL_GLContext m_sdl_glcontext;
 

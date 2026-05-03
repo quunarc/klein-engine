@@ -1,2 +1,9 @@
-Index:
+Completion:
   HeaderInsertion: Never
+
+# Disable unused include warnings for specific headers
+Diagnostics:
+  UnusedIncludes: None # Or 'Strict' to only show when not used indirectly
+  Includes:
+    IgnoreHeader: ["Klein.hpp"] # Regex allowed
+

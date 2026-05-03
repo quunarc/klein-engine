@@ -2,6 +2,7 @@
 
 #include "core/window.hpp"
 #include "core/config.hpp"
+#include "core/sandbox.hpp"
 
 class KLogger;
 class Window;
@@ -26,7 +27,7 @@ public:
     MetaData&   get_metadata()      { return m_metadata; }
     Window&     get_window()        { return *m_window; }
 
-    void run();
+    void run(std::unique_ptr<Sandbox>);
 
 public:
     struct MetaData

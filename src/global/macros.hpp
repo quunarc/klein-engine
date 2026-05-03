@@ -59,3 +59,5 @@
     1.0f
 //
 // -----------------------------------------------------------------------------------
+
+#define REGISTER_SANDBOX(x) std::unique_ptr<Sandbox> CreateSandbox() { return std::make_unique<x>(); }

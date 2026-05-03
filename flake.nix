@@ -13,15 +13,20 @@ in
 {
     devShells.x86_64-linux.default = pkgs.mkShell {
     buildInputs = with pkgs; [
+        # build system
         gcc
         mold-wrapped
         cmake
         clang-tools
+        gdb
+
+        # libraries
         libGL
         sdl3
         glm
         spdlog
-        gdb
+
+        # utilities
         cloc
     ];
     shellHook = ''

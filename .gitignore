@@ -4,3 +4,4 @@ build-release-clion/
 .cache/
 .direnv/
 .idea/
+logs.txt
