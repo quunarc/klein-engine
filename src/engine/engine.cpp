@@ -1,7 +1,10 @@
 #include "engine.hpp"
 #include "core/config.hpp"
+#include <include/glad.h>
+#include <thread>
 #include "platform/filesystem.hpp"
 #include "platform/logger.hpp"
+#include "core/window.hpp"
 
 Engine::Engine()
 {
@@ -10,12 +13,41 @@ Engine::Engine()
     init_logger();
 
     K_INFO("Starting the Engine");
-    K_INFO("Setting up Klein Metadata");
 
     setup_metadata();
 
     K_INFO("Klein Version: {}", m_metadata.engine_version);
+
+    m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
+                                                    m_engine_config->get_or("window.width", 1200),
+                                                    m_engine_config->get_or("window.height", 800)));
     K_INFO("Klein Started");
+}
+
+void Engine::run()
+{
+    bool running = false;
+
+    while (!running) {
+        SDL_Event e;
+        while (SDL_PollEvent(&e)) {
+            if (e.type == SDL_EVENT_KEY_DOWN) {
+                if (e.key.key == SDLK_ESCAPE) {
+                    running = true;
+                }
+            }
+            else if (e.type == SDL_EVENT_QUIT) {
+                running = true;
+            }
+        }
+
+        glClearColor(K_HEX_RGB(0xFFB09E));
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        m_window->swap_window();
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(16)); // ~60 FPS
+    }
 }
 
 KLogger& Engine::get_logger() {
@@ -25,13 +57,16 @@ KLogger& Engine::get_logger() {
 void Engine::init_logger()
 {
     KLogger::Get(m_engine_config->get_or("paths.log_file", std::string("logs.txt")),
-                                 m_engine_config->get_or("logger.max_size", static_cast<std::size_t>(1048576 * 5)),
-                                 m_engine_config->get_or("logger.max_files", 2));
+                m_engine_config->get_or("logger.max_size", static_cast<std::size_t>(1048576 * 5)),
+                m_engine_config->get_or("logger.max_files", 2));
 }
 
 void Engine::setup_metadata()
 {
-    m_metadata.engine_name = "Klein";
+    K_INFO("Setting up Klein Metadata");
+
+    m_metadata.engine_name = m_engine_config->get_or("metadata.engine_name", std::string("Klein"));
     m_metadata.engine_version = m_engine_config->get_or("metadata.version", std::string("0.0.0"));
     m_metadata.project_directory = FileSystem::get_project_directory().value();
 }
+

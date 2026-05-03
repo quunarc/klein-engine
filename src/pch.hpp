@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <string>
 #include <memory>
+#include <SDL3/SDL.h>
 #endif
 
 // self defined

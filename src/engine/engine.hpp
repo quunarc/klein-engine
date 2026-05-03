@@ -1,6 +1,10 @@
 #pragma once
 
+#include "core/window.hpp"
+#include "core/config.hpp"
+
 class KLogger;
+class Window;
 class Config;
 
 class Engine
@@ -20,6 +24,9 @@ public:
     KLogger&    get_logger();
     Config&     get_config()        { return *m_engine_config; }
     MetaData&   get_metadata()      { return m_metadata; }
+    Window&     get_window()        { return *m_window; }
+
+    void run();
 
 public:
     struct MetaData
@@ -35,6 +42,7 @@ private:
 
 private:
     std::unique_ptr<Config> m_engine_config;
+    std::unique_ptr<Window> m_window;
     MetaData m_metadata;
 
     Engine();
