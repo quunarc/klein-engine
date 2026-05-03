@@ -3,16 +3,14 @@
 #include <include/glad.h>
 #include <glm/glm.hpp>
 #include <iostream>
-#include <spdlog/common.h>
 #include <thread>
-#include <spdlog/spdlog.h>
-#include <spdlog/sinks/stdout_color_sinks.h>
 
 #include "platform/filesystem.hpp"
-
 #include "core/config.hpp"
 #include "core/math/math.hpp"
+#include "core/math/math_io.hpp"
 #include "platform/logger.hpp"
+#include "engine/engine.hpp"
 
 #ifdef DEBUG
     #include "core/math/math_io.hpp"
@@ -25,11 +23,7 @@ unsigned int HEIGHT;
 bool running = false;
 
 int main(int argc, char* argv[]) {
-    Config engine_config("engine.toml");
-
-    auto& klogger = KLogger::Get(engine_config.get_or("paths.log_file", std::string("logs.txt")),
-                                 engine_config.get_or("logger.max_size", 1048576 * 5),
-                                 engine_config.get_or("logger.max_files", 2));
+    auto& engine = Engine::Get();
 
     SDL_Window* window = nullptr;
     SDL_GLContext context;
@@ -38,8 +32,6 @@ int main(int argc, char* argv[]) {
       fprintf(stderr, "Video initialization failed: %s\n", SDL_GetError());
       return -1;
     }
-
-    K_INFO("Starting the engine");
 
     SDL_GL_LoadLibrary(NULL);
 
@@ -58,15 +50,17 @@ int main(int argc, char* argv[]) {
     K_DEBUG("Exec Directory: {}", executable_directory.string());
     K_DEBUG("Project Directory: {}", project_directory.string());
 
-    WIDTH = engine_config.get_or("window.width", 800);
-    HEIGHT = engine_config.get_or("window.height", 600);
-    std::string version = engine_config.get_or("metadata.version", std::string("0.0.0"));
+    auto& conf = engine.get_config();
+
+    WIDTH = engine.get_config().get_or("window.width", 800);
+    HEIGHT = engine.get_config().get_or("window.height", 600);
+    std::string version = engine.get_config().get_or("metadata.version", std::string("0.0.0"));
 
     ABMath::Vector<3> pos(1.0f,2.0f,3.0f);
     ABMath::Vector<3> pos2(1.0f,9.0f,8.0f);
 
     K_DEBUG("Player Position: ({},{})\n", pos.x, pos.y);
-    // K_DEBUG("Crossed: ({}, {}, {})", ABMath::Cross(pos, pos2).x)
+    K_DEBUG("Crossed: {}", glm::to_string(ABMath::Cross(pos, pos2)));
 
     window = SDL_CreateWindow("Klein", WIDTH, HEIGHT, SDL_WINDOW_OPENGL);
     if (!window) {
@@ -95,8 +89,6 @@ int main(int argc, char* argv[]) {
     K_DEBUG("Vendor: {}", reinterpret_cast<const char*>(glGetString(GL_VENDOR)));
     K_DEBUG("Renderer: {}", reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
     K_DEBUG("Version: {}\n", reinterpret_cast<const char*>(glGetString(GL_VERSION)));
-
-    K_INFO("Engine Started!");
 
     while (!running) {
         SDL_Event e;

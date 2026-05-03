@@ -1,13 +1,14 @@
-[window]
-width = 1200
-height = 800
-
-[paths]
-log_file = "logs.txt"
-
 [logger]
-max_size = 10485760     # 10 MB
 max_files = 2
+max_size = 10485760
 
 [metadata]
-version = "0.0.3"       # logger
+version = '0.0.3'
+
+[paths]
+log_file = 'logs.txt'
+project_directory = ''
+
+[window]
+height = 800
+width = 1200

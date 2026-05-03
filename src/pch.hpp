@@ -5,6 +5,7 @@
 #include <vector>
 #include <filesystem>
 #include <string>
+#include <memory>
 #endif
 
 // self defined

@@ -1,7 +1,6 @@
 #include "config.hpp"
 #include "platform/filesystem.hpp"
-
-#include <iostream>
+#include "platform/logger.hpp"
 
 Config::Config(std::filesystem::path path)
 {
@@ -9,9 +8,10 @@ Config::Config(std::filesystem::path path)
     this->m_path = file_path;
 
     if (!FileSystem::exists(file_path)) {
-        std::cout << path << " doesn't exist!" << std::endl;
+        std::cout << path.string() << " doesn't seem to exist at searched path: " << file_path << std::endl;
         return;
     }
+    // K_DEBUG("{} found at {}", path.string(), file_path);
 
     toml::table parsed_table = toml::parse_file(file_path);
     m_table = std::move(parsed_table);

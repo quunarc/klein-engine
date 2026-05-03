@@ -1,4 +1,5 @@
 #include "filesystem.hpp"
+#include "platform/logger.hpp"
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -29,7 +30,7 @@ std::optional<fs::path> get_project_directory()
 
     // there must be a engine.toml
     while (current.has_relative_path()) {
-        if (fs::exists(current / "engine.toml") || fs::exists(current / ".git")) {
+        if (fs::exists(current / "engine.toml")) {
             return current;
         }
         if (!current.has_parent_path()) break;
@@ -50,13 +51,15 @@ std::optional<std::string> get_file_contents(std::string path)
     else if (file_path.is_absolute())
         file_path_absolute = file_path;
 
-    if (!fs::exists(file_path_absolute)) return std::nullopt;
-
+    if (!fs::exists(file_path_absolute)) {
+        K_ERROR("{} doesn't seem to exist", file_path_absolute.string());
+        return std::nullopt;
+    }
     // binary mode for better byte accuracy
     // ate to seek to end of file
     std::ifstream file(file_path_absolute, std::ios::binary | std::ios::ate);
     if (!file.is_open()) {
-        std::cout << "Couldn't read file: " << file_path_absolute << std::endl;
+        K_ERROR("Failed to read file: {}", file_path_absolute.string());
         return std::nullopt;
     }
 
