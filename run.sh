@@ -28,10 +28,10 @@ show_usage() {
 }
 
 run_only_main() {
-    if [[ ! -f "./build/Klein" ]]; then
+    if [[ ! -f "./build/Sandbox/KleinGame" ]]; then
         echo "No binary exists, please build the project"
     else
-        ./build/Klein
+        ./build/Sandbox/KleinGame
     fi
     exit 0
 }
@@ -117,7 +117,7 @@ echo -e "${Yellow}-- Time Taken: ${Green}$((duration / 60))m $((duration % 60))s
 # Run executable
 echo -e "${Cyan}-- Running executable...${Color_Off}"
 echo -e "${Magenta}═══════════════════════════════════════${Color_Off}\n"
-./Klein
+./Sandbox/KleinGame
 exit_code=$?
 
 echo -e "\n${Magenta}═══════════════════════════════════════${Color_Off}"
