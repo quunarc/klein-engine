@@ -1,0 +1,77 @@
+// EventBus.h
+
+#include <unordered_map>
+#include <vector>
+#include <functional>
+#include <algorithm>
+
+class EventBus {
+public:
+
+    // --- listen ---
+    // Template only on the outside. Internally converts to base Event&
+    // TEvent must be a subclass of Event
+    template<typename TEvent>
+    ListenerID listen(std::function<void(const TEvent&)> callback) {
+
+        // Wrap the typed callback into a base-type callback
+        // This is where the downcast lives — once, here, not in user code
+        auto wrapper = [callback](const Event& e) {
+            callback(static_cast<const TEvent&>(e));
+        };
+
+        EventListener listener;
+        listener.id       = generate_id();
+        listener.callback = wrapper;
+
+        EventType type = TEvent().get_type(); // ask the event what type it is
+        m_listeners[type].push_back(listener);
+
+        return listener.id;
+    }
+
+
+    // --- dispatch ---
+    // Looks up the event type, fires every registered callback for it
+    void dispatch(const Event& event) {
+        EventType type = event.get_type();
+
+        auto it = m_listeners.find(type);
+
+        // Nobody is listening for this event type, nothing to do
+        if (it == m_listeners.end()) return;
+
+        for (auto& listener : it->second) {
+            listener.callback(event);
+        }
+    }
+
+
+    // --- unlisten ---
+    // Searches every bucket for the matching ID and removes it
+    void unlisten(ListenerID id) {
+        for (auto& [type, listeners] : m_listeners) {
+
+            auto it = std::remove_if(listeners.begin(), listeners.end(),
+                [id](const EventListener& l) {
+                    return l.id == id;
+                });
+
+            // remove_if returns end() if nothing was found, skip erase in that case
+            if (it != listeners.end()) {
+                listeners.erase(it, listeners.end());
+                return; // IDs are unique, stop searching other buckets
+            }
+        }
+    }
+
+
+private:
+
+    std::unordered_map<EventType, std::vector<EventListener>> m_listeners;
+
+    static ListenerID generate_id() {
+        static ListenerID counter = 0;
+        return ++counter;
+    }
+};

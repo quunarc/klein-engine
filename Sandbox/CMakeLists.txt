@@ -15,7 +15,6 @@ target_link_libraries(${game_target}
 
 target_include_directories(${game_target}
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/Runtime
         ${CMAKE_SOURCE_DIR}/Sandbox
 )
 

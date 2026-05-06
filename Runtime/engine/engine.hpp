@@ -3,10 +3,14 @@
 #include "core/window.hpp"
 #include "core/config.hpp"
 #include "core/sandbox.hpp"
+#include "events/eventBus.hpp"
 
 class KLogger;
 class Window;
 class Config;
+
+// Events fwd
+class WindowResizedEvent;
 
 class Engine
 {
@@ -23,9 +27,11 @@ public:
     struct MetaData;
 
     KLogger&    get_logger();
-    Config&     get_config()        { return *m_engine_config; }
-    MetaData&   get_metadata()      { return m_metadata; }
-    Window&     get_window()        { return *m_window; }
+    EventBus&   get_event_bus();
+
+    inline Config&     get_config()        { return *m_engine_config; }
+    inline MetaData&   get_metadata()      { return m_metadata; }
+    inline Window&     get_window()        { return *m_window; }
 
     void run(std::unique_ptr<Sandbox>);
 
@@ -40,6 +46,9 @@ public:
 private:
     void init_logger();
     void setup_metadata();
+
+    // Events
+    void OnWindowResize(const WindowResizedEvent& e);
 
 private:
     std::unique_ptr<Config> m_engine_config;

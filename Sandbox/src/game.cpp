@@ -4,18 +4,18 @@ void Dispatch(std::function<void()> func) {
     func();
 }
 
-void hello() { std::cout << "brooo\n"; }
+void hello() { std::cout << "Calling this from GAME\n"; }
 
-class Game : public Sandbox
-{
-    void OnCreate() override {
-        std::cout << "Game has been created!!!\n";
-    }
+GAME_BEGIN(Game)
 
-    void OnUpdate() override {
-        // std::cout << "Calling this GAME" << std::endl;
-        Dispatch(hello);
-    }
-};
+void OnCreate() override {
+    std::cout << "Game has been created!!!\n";
+}
 
-REGISTER_SANDBOX(Game)
+void OnUpdate() override {
+    // Dispatch(hello);
+}
+
+GAME_END
+
+REGISTER_GAME(Game)

@@ -1,10 +1,12 @@
+#include <include/glad.h>
+
 #include "engine.hpp"
 #include "core/config.hpp"
-#include <include/glad.h>
-#include <thread>
+#include "core/window.hpp"
 #include "platform/filesystem.hpp"
 #include "platform/logger.hpp"
-#include "core/window.hpp"
+#include "events/windowEvents.hpp"
+#include <thread>
 
 Engine::Engine()
 {
@@ -18,9 +20,13 @@ Engine::Engine()
 
     K_INFO("Klein Version: {}", m_metadata.engine_version);
 
-    // m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
-    //                                                 m_engine_config->get_or("window.width", 1200),
-    //                                                 m_engine_config->get_or("window.height", 800)));
+    m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
+                                                    m_engine_config->get_or("window.width", 1200),
+                                                    m_engine_config->get_or("window.height", 800)));
+
+    // std::bind converts a function of N args to few so that it can be passed to someone expecting only one argument. in this case std::function
+    ListenerID WindowResizedEvent_id = get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::OnWindowResize));
+
     K_INFO("Klein Started");
 }
 
@@ -30,24 +36,27 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
     sandbox->OnCreate();
 
     while (!running) {
-        // SDL_Event e;
-        // while (SDL_PollEvent(&e)) {
-        //     if (e.type == SDL_EVENT_KEY_DOWN) {
-        //         if (e.key.key == SDLK_ESCAPE) {
-        //             running = true;
-        //         }
-        //     }
-        //     else if (e.type == SDL_EVENT_QUIT) {
-        //         running = true;
-        //     }
-        // }
+        SDL_Event e;
+        while (SDL_PollEvent(&e)) {
+            if (e.type == SDL_EVENT_KEY_DOWN) {
+                if (e.key.key == SDLK_ESCAPE) {
+                    running = true;
+                }
+            }
+            else if (e.type == SDL_EVENT_QUIT) {
+                running = true;
+            }
+            else if (e.type == SDL_EVENT_WINDOW_RESIZED) {
+                get_event_bus().dispatch(WindowResizedEvent{(uint)e.window.data1, (uint)e.window.data2});
+            }
+        }
 
-        // glClearColor(K_HEX_RGB(0xFFB09E));
-        // glClear(GL_COLOR_BUFFER_BIT);
+        glClearColor(K_HEX_RGB(0xFFB09E));
+        glClear(GL_COLOR_BUFFER_BIT);
 
         sandbox->OnUpdate();
 
-        // m_window->swap_window();
+        m_window->swap_window();
 
         std::this_thread::sleep_for(std::chrono::milliseconds(16)); // ~60 FPS
     }
@@ -55,6 +64,10 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
 
 KLogger& Engine::get_logger() {
     return KLogger::Get();
+}
+
+EventBus& Engine::get_event_bus() {
+    return EventBus::Get();
 }
 
 void Engine::init_logger()
@@ -73,3 +86,7 @@ void Engine::setup_metadata()
     m_metadata.project_directory = FileSystem::get_project_directory().value();
 }
 
+
+void Engine::OnWindowResize(const WindowResizedEvent& e) {
+    K_INFO("Window size changed to {}x{}", e.m_width, e.m_height);
+}
