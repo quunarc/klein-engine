@@ -3,6 +3,8 @@
 #include <include/glad.h>
 #include <SDL3/SDL.h>
 
+namespace Klein {
+
 std::unique_ptr<Window> Window::CreateWindow(WindowCreationSpec&& spec)
 {
     // Since the constructor is private we will just give it the raw pointer
@@ -68,4 +70,6 @@ void Window::init_glad()
 
 void Window::swap_window() {
     SDL_GL_SwapWindow(m_sdl_window.get());
+}
+
 }

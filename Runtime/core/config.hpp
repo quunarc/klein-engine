@@ -4,6 +4,8 @@
 #include <fstream>
 #include <platform/filesystem.hpp>
 
+namespace Klein {
+
 class Config
 {
 public:
@@ -45,3 +47,5 @@ private:
     toml::table m_table;
     fspath m_path;
 };
+
+}

@@ -3,6 +3,8 @@
 #include <spdlog/fwd.h>
 #include <spdlog/logger.h>
 
+namespace Klein {
+
 class KLogger {
 public:
     static KLogger& Get(const std::string& log_file_path, const int max_size, const int max_files)
@@ -62,8 +64,10 @@ private:
 };
 
 // We will use macros to access the logger
-#define K_INFO(...)         ::KLogger::Get().info(__VA_ARGS__)
-#define K_WARN(...)         ::KLogger::Get().warn(__VA_ARGS__)
-#define K_ERROR(...)        ::KLogger::Get().error("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
-#define K_CRITICAL(...)     ::KLogger::Get().critical("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
-#define K_DEBUG(...)        ::KLogger::Get().debug(__VA_ARGS__)
+#define K_INFO(...)         Klein::KLogger::Get().info(__VA_ARGS__)
+#define K_WARN(...)         Klein::KLogger::Get().warn(__VA_ARGS__)
+#define K_ERROR(...)        Klein::KLogger::Get().error("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
+#define K_CRITICAL(...)     Klein::KLogger::Get().critical("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
+#define K_DEBUG(...)        Klein::KLogger::Get().debug(__VA_ARGS__)
+
+}

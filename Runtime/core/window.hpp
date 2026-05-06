@@ -4,6 +4,8 @@
 #include <memory>
 #include <string>
 
+namespace Klein {
+
 // Since SDL_Window is an incomplete type and just a pointer. The compiler doesn't know how to destruct the
 // unique_ptr to SDL_Window which is this is needed to explicitly tell how the destructer looks like
 struct SDL_WindowDeleter {
@@ -36,6 +38,7 @@ public:
 
     void swap_window();
 
+    bool running = true;
 
 private:
     void init_sdl();
@@ -56,5 +59,8 @@ private:
     std::unique_ptr<SDL_Window, SDL_WindowDeleter>  m_sdl_window;
     SDL_GLContext                                   m_sdl_glcontext;
 
+
     WindowProperties m_window_properties;
 };
+
+}

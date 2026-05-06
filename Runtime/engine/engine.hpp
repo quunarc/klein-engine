@@ -4,6 +4,9 @@
 #include "core/config.hpp"
 #include "core/sandbox.hpp"
 #include "events/eventBus.hpp"
+#include "events/keyEvents.hpp"
+
+namespace Klein {
 
 class KLogger;
 class Window;
@@ -33,7 +36,7 @@ public:
     inline MetaData&   get_metadata()      { return m_metadata; }
     inline Window&     get_window()        { return *m_window; }
 
-    void run(std::unique_ptr<Sandbox>);
+    void run(std::unique_ptr<Klein::Sandbox>);
 
 public:
     struct MetaData
@@ -49,6 +52,7 @@ private:
 
     // Events
     void OnWindowResize(const WindowResizedEvent& e);
+    void OnWindowQuit(const KeyPressedEvent& e);
 
 private:
     std::unique_ptr<Config> m_engine_config;
@@ -58,3 +62,5 @@ private:
     Engine();
     ~Engine() {}
 };
+
+}

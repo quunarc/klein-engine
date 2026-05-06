@@ -9,6 +9,8 @@
 #include "core/config.hpp"
 #include "platform/filesystem.hpp"
 
+namespace Klein {
+
 KLogger::KLogger(const std::string& log_file_path, const int max_size, const int max_files)
 {
     Init(log_file_path, max_size, max_files);
@@ -36,4 +38,6 @@ void KLogger::change_rotating_log_file(std::string& new_file)
 {
     std::filesystem::path abs_path = FileSystem::get_absolute_path(new_file).value();
     log_file_rotating = abs_path;
+}
+
 }

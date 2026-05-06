@@ -2,6 +2,8 @@
 #include "platform/filesystem.hpp"
 #include "platform/logger.hpp"
 
+namespace Klein {
+
 Config::Config(std::filesystem::path path)
 {
     std::string file_path = FileSystem::get_absolute_path(path).value();
@@ -15,4 +17,6 @@ Config::Config(std::filesystem::path path)
 
     toml::table parsed_table = toml::parse_file(file_path);
     m_table = std::move(parsed_table);
+}
+
 }

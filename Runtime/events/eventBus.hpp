@@ -6,6 +6,8 @@
 
 #include "event.hpp"
 
+namespace Klein {
+
 using ListenerID = uint64;
 
 #define BIND_FN(x) std::bind(&x, this, std::placeholders::_1)
@@ -46,7 +48,7 @@ public:
         return listener.id;
     }
 
-    void dispatch(const Event& event)
+    void emit(const Event& event)
     {
         EventType type = event.get_type();
 
@@ -88,3 +90,5 @@ private:
 
     std::unordered_map<EventType, std::vector<EventListener>> m_listeners;
 };
+
+}

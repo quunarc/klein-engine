@@ -1,5 +1,7 @@
 #pragma once
 
+namespace Klein {
+
 class Sandbox
 {
 public:
@@ -9,3 +11,5 @@ public:
     virtual void OnUpdate() {}
 
 };
+
+}

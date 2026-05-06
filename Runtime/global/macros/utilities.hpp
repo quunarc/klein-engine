@@ -3,9 +3,9 @@
         Class& operator=(const Class&) = delete;
 
 #define REGISTER_GAME(x)                                                                         \
-        std::unique_ptr<Sandbox> CreateSandbox() { return std::make_unique<x>(); }
+        std::unique_ptr<Klein::Sandbox> Klein::CreateSandbox() { return std::make_unique<x>(); }
 
-#define GAME_BEGIN(name) class name : public Sandbox {
+#define GAME_BEGIN(name) class name : public Klein::Sandbox {
 #define GAME_END };
 
 #define K_CHECK_NULLPTR(ptr)                                                                        \

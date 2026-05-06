@@ -3,10 +3,14 @@
 #include "engine.hpp"
 #include "core/config.hpp"
 #include "core/window.hpp"
+#include "events/keyEvents.hpp"
 #include "platform/filesystem.hpp"
 #include "platform/logger.hpp"
+#include "events/event.hpp"
 #include "events/windowEvents.hpp"
 #include <thread>
+
+namespace Klein {
 
 Engine::Engine()
 {
@@ -25,29 +29,29 @@ Engine::Engine()
                                                     m_engine_config->get_or("window.height", 800)));
 
     // std::bind converts a function of N args to few so that it can be passed to someone expecting only one argument. in this case std::function
-    ListenerID WindowResizedEvent_id = get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::OnWindowResize));
+    ListenerID WindowResizedEvent_id    = get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::OnWindowResize));
+    ListenerID KeyPressEvent_id         = get_event_bus().add_listener<KeyPressedEvent>(BIND_FN(Engine::OnWindowQuit));
 
     K_INFO("Klein Started");
 }
 
 void Engine::run(std::unique_ptr<Sandbox> sandbox)
 {
-    bool running = false;
+    bool& running = m_window->running;
+
     sandbox->OnCreate();
 
-    while (!running) {
+    while (running) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_KEY_DOWN) {
-                if (e.key.key == SDLK_ESCAPE) {
-                    running = true;
-                }
+                get_event_bus().emit(KeyPressedEvent{static_cast<Key>(e.key.scancode)});
             }
             else if (e.type == SDL_EVENT_QUIT) {
-                running = true;
+                running = false;
             }
             else if (e.type == SDL_EVENT_WINDOW_RESIZED) {
-                get_event_bus().dispatch(WindowResizedEvent{(uint)e.window.data1, (uint)e.window.data2});
+                get_event_bus().emit(WindowResizedEvent{(uint)e.window.data1, (uint)e.window.data2});
             }
         }
 
@@ -86,7 +90,13 @@ void Engine::setup_metadata()
     m_metadata.project_directory = FileSystem::get_project_directory().value();
 }
 
-
 void Engine::OnWindowResize(const WindowResizedEvent& e) {
     K_INFO("Window size changed to {}x{}", e.m_width, e.m_height);
+}
+
+void Engine::OnWindowQuit(const KeyPressedEvent& e) {
+    K_INFO("Shutting down Klein");
+    if (e.get_keycode() == Key::ESCAPE) m_window->running = false;
+}
+
 }

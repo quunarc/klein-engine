@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <optional>
 
+namespace Klein {
 
 namespace FileSystem
 {
@@ -16,4 +17,6 @@ namespace FileSystem
 
     // TODO: Implement this method
     void        write(std::string path, std::string content);
+}
+
 }

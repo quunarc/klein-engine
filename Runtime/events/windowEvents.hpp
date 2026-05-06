@@ -2,6 +2,8 @@
 
 #include "event.hpp"
 
+namespace Klein {
+
 class WindowResizedEvent : public Event
 {
 public:
@@ -13,3 +15,5 @@ public:
     uint m_height;
 private:
 };
+
+}
