@@ -12,9 +12,14 @@ enum class EventType
 
     // Window
     WindowResize,
+    WindowQuit,
 
     // Key
     KeyPress,
+    KeyRelease,
+
+    // Mouse
+    MouseMove
 };
 
 class Event

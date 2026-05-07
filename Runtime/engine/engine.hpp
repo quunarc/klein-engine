@@ -3,6 +3,7 @@
 #include "core/window.hpp"
 #include "core/config.hpp"
 #include "core/sandbox.hpp"
+#include "core/input.hpp"
 #include "events/eventBus.hpp"
 #include "events/keyEvents.hpp"
 
@@ -14,6 +15,7 @@ class Config;
 
 // Events fwd
 class WindowResizedEvent;
+class WindowQuitEvent;
 
 class Engine
 {
@@ -33,10 +35,12 @@ public:
     EventBus&   get_event_bus();
 
     inline Config&     get_config()        { return *m_engine_config; }
+    inline Input&      get_input()         { return *m_input; }
     inline MetaData&   get_metadata()      { return m_metadata; }
     inline Window&     get_window()        { return *m_window; }
 
     void run(std::unique_ptr<Klein::Sandbox>);
+    void set_fps(uint8_t);
 
 public:
     struct MetaData
@@ -44,6 +48,8 @@ public:
         std::string                 engine_name;
         std::string                 engine_version;
         std::filesystem::path       project_directory;
+
+        uint8_t                     target_fps;
     };
 
 private:
@@ -52,11 +58,13 @@ private:
 
     // Events
     void OnWindowResize(const WindowResizedEvent& e);
-    void OnWindowQuit(const KeyPressedEvent& e);
+    void OnWindowQuit(const WindowQuitEvent& e);
 
 private:
     std::unique_ptr<Config> m_engine_config;
     std::unique_ptr<Window> m_window;
+    std::unique_ptr<Input> m_input;
+
     MetaData m_metadata;
 
     Engine();

@@ -7,8 +7,8 @@ class Sandbox
 public:
     virtual ~Sandbox() = default;
 
-    virtual void OnCreate() {}
-    virtual void OnUpdate() {}
+    virtual void on_create() {}
+    virtual void on_update() {}
 
 };
 

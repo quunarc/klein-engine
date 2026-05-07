@@ -16,4 +16,16 @@ public:
 private:
 };
 
+class WindowQuitEvent : public Event
+{
+public:
+    WindowQuitEvent() {}
+
+    EVENT_TYPE(WindowQuit)
+
+private:
+
+};
+
+
 }

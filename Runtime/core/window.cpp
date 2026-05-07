@@ -5,8 +5,7 @@
 
 namespace Klein {
 
-std::unique_ptr<Window> Window::CreateWindow(WindowCreationSpec&& spec)
-{
+std::unique_ptr<Window> Window::CreateWindow(WindowCreationSpec&& spec) {
     // Since the constructor is private we will just give it the raw pointer
     return std::unique_ptr<Window>(new Window(std::move(spec)));
 }
@@ -41,7 +40,7 @@ Window::Window(WindowCreationSpec&& spec)
 void Window::init_sdl()
 {
     K_INFO("Initializating SDL");
-    if (0 > SDL_Init(SDL_INIT_VIDEO)) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD) == 0) {
         K_ERROR("SDL Video Initialization failed: {}", SDL_GetError());
     }
 

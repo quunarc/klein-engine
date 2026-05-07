@@ -8,13 +8,16 @@ void Dispatch(std::function<void()> func) {
 
 GAME_BEGIN(Game)
 
-void OnCreate() override {
+void on_create() override {
     std::cout << "Game has been created!!!\n";
 
     // EventBus::Get().add_listener<WindowResizedEvent>(hello);
 }
 
-void OnUpdate() override {
+void on_update() override {
+    if (Klein::Engine::Get().get_input().is_key_pressed_once(Klein::Key::C)) {
+        K_INFO("Just Pressed Key: {}", Klein::Engine::Get().get_input().keycode_to_string((int)Klein::Key::C));
+    }
     // Dispatch(hello);
 }
 

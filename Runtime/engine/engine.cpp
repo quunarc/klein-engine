@@ -27,43 +27,39 @@ Engine::Engine()
     m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
                                                     m_engine_config->get_or("window.width", 1200),
                                                     m_engine_config->get_or("window.height", 800)));
+    m_input = std::make_unique<Input>();
 
     // std::bind converts a function of N args to few so that it can be passed to someone expecting only one argument. in this case std::function
     ListenerID WindowResizedEvent_id    = get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::OnWindowResize));
-    ListenerID KeyPressEvent_id         = get_event_bus().add_listener<KeyPressedEvent>(BIND_FN(Engine::OnWindowQuit));
+    ListenerID WindowQuitEvent_id       = get_event_bus().add_listener<WindowQuitEvent>(BIND_FN(Engine::OnWindowQuit));
 
     K_INFO("Klein Started");
+    K_INFO("size Started");
 }
 
 void Engine::run(std::unique_ptr<Sandbox> sandbox)
 {
     bool& running = m_window->running;
 
-    sandbox->OnCreate();
+    sandbox->on_create();
+    std::cout << "----------------------------------------------------------------------\n";
+    std::cout << "----------------------------------------------------------------------\n";
+
 
     while (running) {
-        SDL_Event e;
-        while (SDL_PollEvent(&e)) {
-            if (e.type == SDL_EVENT_KEY_DOWN) {
-                get_event_bus().emit(KeyPressedEvent{static_cast<Key>(e.key.scancode)});
-            }
-            else if (e.type == SDL_EVENT_QUIT) {
-                running = false;
-            }
-            else if (e.type == SDL_EVENT_WINDOW_RESIZED) {
-                get_event_bus().emit(WindowResizedEvent{(uint)e.window.data1, (uint)e.window.data2});
-            }
-        }
-
         glClearColor(K_HEX_RGB(0xFFB09E));
         glClear(GL_COLOR_BUFFER_BIT);
 
-        sandbox->OnUpdate();
-
+        m_input->poll_events();
+        sandbox->on_update();
         m_window->swap_window();
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(16)); // ~60 FPS
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000 / m_metadata.target_fps)); // ~60 FPS
     }
+}
+
+void Engine::set_fps(uint8_t target_fps) {
+    m_metadata.target_fps = target_fps;
 }
 
 KLogger& Engine::get_logger() {
@@ -88,15 +84,19 @@ void Engine::setup_metadata()
     m_metadata.engine_name = m_engine_config->get_or("metadata.engine_name", std::string("Klein"));
     m_metadata.engine_version = m_engine_config->get_or("metadata.version", std::string("0.0.0"));
     m_metadata.project_directory = FileSystem::get_project_directory().value();
+
+    m_metadata.target_fps = 60;
 }
+
+// --------------------------- EVENTS ----------------------------------
 
 void Engine::OnWindowResize(const WindowResizedEvent& e) {
     K_INFO("Window size changed to {}x{}", e.m_width, e.m_height);
 }
 
-void Engine::OnWindowQuit(const KeyPressedEvent& e) {
+void Engine::OnWindowQuit(const WindowQuitEvent& e) {
     K_INFO("Shutting down Klein");
-    if (e.get_keycode() == Key::ESCAPE) m_window->running = false;
+    m_window->running = false;
 }
 
 }

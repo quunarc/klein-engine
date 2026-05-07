@@ -19,4 +19,18 @@ private:
     enum Key m_keycode;
 };
 
+class KeyReleasedEvent : public Event
+{
+public:
+    KeyReleasedEvent(enum Key keycode) : m_keycode(keycode) {}
+
+    enum Key get_keycode() const { return m_keycode; }
+
+    EVENT_TYPE(KeyRelease)
+
+private:
+    enum Key m_keycode;
+};
+
+
 }
