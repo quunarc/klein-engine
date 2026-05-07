@@ -4,6 +4,8 @@
 #include <memory>
 #include <string>
 
+namespace Klein {
+
 // Since SDL_Window is an incomplete type and just a pointer. The compiler doesn't know how to destruct the
 // unique_ptr to SDL_Window which is this is needed to explicitly tell how the destructer looks like
 struct SDL_WindowDeleter {
@@ -17,8 +19,8 @@ struct SDL_WindowDeleter {
 struct WindowCreationSpec
 {
     std::string  title;
-    unsigned int width;
-    unsigned int height;
+    uint width;
+    uint height;
 
     WindowCreationSpec(std::string title, int width, int height) : title(title), width(width), height(height) {}
 };
@@ -31,11 +33,12 @@ public:
     SDL_Window*         get_sdl_window_ptr()    {   return m_sdl_window.get(); }
 
     const std::string&  get_title()             {   return m_window_properties.title; }
-    unsigned int        get_width()             {   return m_window_properties.width; }
-    unsigned int        get_height()            {   return m_window_properties.height; }
+    uint                get_width()             {   return m_window_properties.width; }
+    uint                get_height()            {   return m_window_properties.height; }
 
     void swap_window();
 
+    bool running = true;
 
 private:
     void init_sdl();
@@ -46,15 +49,18 @@ private:
 
     struct WindowProperties
     {
-        std::string  title;
-        unsigned int width;
-        unsigned int height;
+        std::string title;
+        uint        width;
+        uint        height;
     };
 
 private:
     // unique_ptr can take custom deleters as a second argument, used for opaque handles like SDL_Window
-    std::unique_ptr<SDL_Window, SDL_WindowDeleter> m_sdl_window;
-    SDL_GLContext m_sdl_glcontext;
+    std::unique_ptr<SDL_Window, SDL_WindowDeleter>  m_sdl_window;
+    SDL_GLContext                                   m_sdl_glcontext;
+
 
     WindowProperties m_window_properties;
 };
+
+}

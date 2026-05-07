@@ -3,8 +3,9 @@
 #include <include/glad.h>
 #include <SDL3/SDL.h>
 
-std::unique_ptr<Window> Window::CreateWindow(WindowCreationSpec&& spec)
-{
+namespace Klein {
+
+std::unique_ptr<Window> Window::CreateWindow(WindowCreationSpec&& spec) {
     // Since the constructor is private we will just give it the raw pointer
     return std::unique_ptr<Window>(new Window(std::move(spec)));
 }
@@ -17,7 +18,7 @@ Window::Window(WindowCreationSpec&& spec)
     // we did this way because SDL_Window is an incomplete type and the function returns a raw pointer.
     // This is the common way to deal with C APIs.
     K_INFO("Creating SDL Window");
-    m_sdl_window.reset(SDL_CreateWindow(spec.title.c_str(), spec.width, spec.height, SDL_WINDOW_OPENGL));
+    m_sdl_window.reset( SDL_CreateWindow(spec.title.c_str(), spec.width, spec.height, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE) );
     if (!m_sdl_window) {
         K_ERROR("Window Creation Failed MISERABLY: {}", SDL_GetError());
         SDL_Quit();
@@ -39,7 +40,7 @@ Window::Window(WindowCreationSpec&& spec)
 void Window::init_sdl()
 {
     K_INFO("Initializating SDL");
-    if (0 > SDL_Init(SDL_INIT_VIDEO)) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD) == 0) {
         K_ERROR("SDL Video Initialization failed: {}", SDL_GetError());
     }
 
@@ -68,4 +69,6 @@ void Window::init_glad()
 
 void Window::swap_window() {
     SDL_GL_SwapWindow(m_sdl_window.get());
+}
+
 }

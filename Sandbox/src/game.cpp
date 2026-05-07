@@ -4,18 +4,23 @@ void Dispatch(std::function<void()> func) {
     func();
 }
 
-void hello() { std::cout << "brooo\n"; }
+// void hello(const WindowResizedEvent& e) { std::cout << "Calling this from GAME\n"; }
 
-class Game : public Sandbox
-{
-    void OnCreate() override {
-        std::cout << "Game has been created!!!\n";
+GAME_BEGIN(Game)
+
+void on_create() override {
+    std::cout << "Game has been created!!!\n";
+
+    // EventBus::Get().add_listener<WindowResizedEvent>(hello);
+}
+
+void on_update() override {
+    if (Klein::Engine::Get().get_input().is_key_pressed_once(Klein::Key::C)) {
+        K_INFO("Just Pressed Key: {}", Klein::Engine::Get().get_input().keycode_to_string((int)Klein::Key::C));
     }
+    // Dispatch(hello);
+}
 
-    void OnUpdate() override {
-        // std::cout << "Calling this GAME" << std::endl;
-        Dispatch(hello);
-    }
-};
+GAME_END
 
-REGISTER_SANDBOX(Game)
+REGISTER_GAME(Game)

@@ -5,9 +5,15 @@
 #include <vector>
 #include <filesystem>
 #include <string>
+#include <thread>
 #include <memory>
-#include <global/macros.hpp>
+#include <cstdint>
+#include <functional>
 #include <SDL3/SDL.h>
+
+#include <global/macros/build.hpp>
+#include <global/macros/utilities.hpp>
+#include <global/defines.hpp>
 #endif
 
 // self defined

@@ -8,6 +8,7 @@
 #include <windows.h>
 #endif
 
+namespace Klein {
 
 namespace FileSystem
 {
@@ -91,5 +92,7 @@ bool exists(fs::path file)
     return fs::exists(FileSystem::get_absolute_path(file).value_or(""));
 }
 
+
+}
 
 }

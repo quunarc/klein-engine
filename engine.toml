@@ -13,4 +13,4 @@ project_directory = ''
 
 [metadata]
 engine_name = "Klein Engine"
-version = '0.0.4'
+version = '0.0.5'           # Events Update

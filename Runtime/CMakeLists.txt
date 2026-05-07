@@ -10,10 +10,11 @@ file(GLOB_RECURSE   global_headers      ${source_dir}/global/*.hpp)
 
 add_library(${engine_target} SHARED ${engine_sources})
 
-target_include_directories(${engine_target} PUBLIC
-    ${source_dir}
-    ${source_dir}/include
-    ${source_dir}/external
+target_include_directories(${engine_target}
+    PUBLIC
+        ${source_dir}
+        ${source_dir}/include
+        ${source_dir}/external
 )
 
 # ------------------------------- LIBRARIES -----------------------------------------
@@ -22,10 +23,11 @@ find_package(SDL3       REQUIRED)
 find_package(OpenGL     REQUIRED)
 find_package(spdlog     REQUIRED)
 
-target_link_libraries(${engine_target} PUBLIC
-    SDL3::SDL3
-    spdlog::spdlog
-    OpenGL::GL
+target_link_libraries(${engine_target}
+    PUBLIC
+        SDL3::SDL3
+        spdlog::spdlog
+        OpenGL::GL
 )
 
 # -----------------------------------------------------------------------------------
@@ -39,14 +41,12 @@ option(DEBUG_TEST "Enable debug test mode" OFF)
 
 add_compile_options(-Wno-tautological-constant-compare)
 
-target_compile_options(${engine_target} PRIVATE
-    -include ${global_headers}
-)
-
 target_precompile_headers(${engine_target}
     PRIVATE
         ${source_dir}/pch.hpp
 )
+
+# target_compile_options(KleinRuntime PRIVATE -Wall -Wextra)
 
 # ---------------------------- DEBUG SETTINGS ---------------------------------------
 if(DEBUG_TEST)
