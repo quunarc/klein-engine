@@ -1,17 +1,15 @@
 #pragma once
 
-#include "core/window.hpp"
-#include "core/config.hpp"
-#include "core/sandbox.hpp"
-#include "core/input.hpp"
-#include "events/eventBus.hpp"
-#include "events/keyEvents.hpp"
-
 namespace Klein {
 
+// class fwd
 class KLogger;
 class Window;
 class Config;
+class Time;
+class Input;
+class Sandbox;
+class EventBus;
 
 // Events fwd
 class WindowResizedEvent;
@@ -20,12 +18,8 @@ class WindowQuitEvent;
 class Engine
 {
 public:
-    // Meyers singleton used here, a modern approach to the singleton pattern
-    static Engine& Get()
-    {
-        static Engine instance;
-        return instance;
-    }
+    // Meyers singleton used here, a modern approach to the singleton pattern :>
+    static Engine& Get();
 
     K_DISABLE_COPY(Engine);
 
@@ -36,8 +30,8 @@ public:
 
     inline Config&     get_config()        { return *m_engine_config; }
     inline Input&      get_input()         { return *m_input; }
-    inline MetaData&   get_metadata()      { return m_metadata; }
     inline Window&     get_window()        { return *m_window; }
+    inline MetaData&   get_metadata()      { return m_metadata; }
 
     void run(std::unique_ptr<Klein::Sandbox>);
     void set_fps(uint8_t);
@@ -57,18 +51,19 @@ private:
     void setup_metadata();
 
     // Events
-    void OnWindowResize(const WindowResizedEvent& e);
-    void OnWindowQuit(const WindowQuitEvent& e);
+    void on_window_resize(const WindowResizedEvent& e);
+    void on_window_quit(const WindowQuitEvent& e);
 
 private:
     std::unique_ptr<Config> m_engine_config;
     std::unique_ptr<Window> m_window;
-    std::unique_ptr<Input> m_input;
+    std::unique_ptr<Input>  m_input;
+    std::unique_ptr<Time>   m_time;
 
     MetaData m_metadata;
 
     Engine();
-    ~Engine() {}
+    ~Engine();
 };
 
 }

@@ -1,16 +1,29 @@
 #include <include/glad.h>
 
-#include "engine.hpp"
-#include "core/config.hpp"
-#include "core/window.hpp"
-#include "events/keyEvents.hpp"
-#include "platform/filesystem.hpp"
-#include "platform/logger.hpp"
-#include "events/event.hpp"
-#include "events/windowEvents.hpp"
+#include <core/config.hpp>
+#include <core/window.hpp>
+#include <core/time.hpp>
+#include <core/input.hpp>
+#include <core/sandbox.hpp>
+#include <events/eventBus.hpp>
+#include <events/keyEvents.hpp>
+#include <events/windowEvents.hpp>
+#include <events/mouseEvents.hpp>
+#include <platform/filesystem.hpp>
+#include <platform/logger.hpp>
+#include <events/event.hpp>
+#include <events/windowEvents.hpp>
 #include <thread>
 
+#include "engine.hpp"
+
 namespace Klein {
+
+Engine& Engine::Get()
+{
+    static Engine instance;
+    return instance;
+}
 
 Engine::Engine()
 {
@@ -18,6 +31,7 @@ Engine::Engine()
 
     init_logger();
 
+    StopWatch engine_start_timer;
     K_INFO("Starting the Engine");
 
     setup_metadata();
@@ -28,33 +42,43 @@ Engine::Engine()
                                                     m_engine_config->get_or("window.width", 1200),
                                                     m_engine_config->get_or("window.height", 800)));
     m_input = std::make_unique<Input>();
+    m_time = std::make_unique<Time>();
 
     // std::bind converts a function of N args to few so that it can be passed to someone expecting only one argument. in this case std::function
-    ListenerID WindowResizedEvent_id    = get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::OnWindowResize));
-    ListenerID WindowQuitEvent_id       = get_event_bus().add_listener<WindowQuitEvent>(BIND_FN(Engine::OnWindowQuit));
+    ListenerID WindowResizedEvent_id    = get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::on_window_resize));
+    ListenerID WindowQuitEvent_id       = get_event_bus().add_listener<WindowQuitEvent>(BIND_FN(Engine::on_window_quit));
 
     K_INFO("Klein Started");
-    K_INFO("size Started");
+    K_INFO("Engine Started in: {}ms", engine_start_timer.elapsed_time_ms());
 }
+
+Engine::~Engine() = default;
 
 void Engine::run(std::unique_ptr<Sandbox> sandbox)
 {
+
     bool& running = m_window->running;
 
     sandbox->on_create();
     std::cout << "----------------------------------------------------------------------\n";
     std::cout << "----------------------------------------------------------------------\n";
 
+    Timer hello_timer(0.5f, []() { K_INFO("Timer goes off!! HELLOO!"); }, TimerMode::Repeat);
 
     while (running) {
+        m_time->tick();
+        float dt = m_time->delta_time();
+
         glClearColor(K_HEX_RGB(0xFFB09E));
         glClear(GL_COLOR_BUFFER_BIT);
+
+        hello_timer.update(dt);
 
         m_input->poll_events();
         sandbox->on_update();
         m_window->swap_window();
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(1000 / m_metadata.target_fps)); // ~60 FPS
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000 / m_metadata.target_fps));
     }
 }
 
@@ -90,11 +114,11 @@ void Engine::setup_metadata()
 
 // --------------------------- EVENTS ----------------------------------
 
-void Engine::OnWindowResize(const WindowResizedEvent& e) {
+void Engine::on_window_resize(const WindowResizedEvent& e) {
     K_INFO("Window size changed to {}x{}", e.m_width, e.m_height);
 }
 
-void Engine::OnWindowQuit(const WindowQuitEvent& e) {
+void Engine::on_window_quit(const WindowQuitEvent& e) {
     K_INFO("Shutting down Klein");
     m_window->running = false;
 }

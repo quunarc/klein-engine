@@ -1,11 +1,5 @@
 #include <Klein.hpp>
 
-void Dispatch(std::function<void()> func) {
-    func();
-}
-
-// void hello(const WindowResizedEvent& e) { std::cout << "Calling this from GAME\n"; }
-
 GAME_BEGIN(Game)
 
 void on_create() override {

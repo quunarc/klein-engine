@@ -1,9 +1,11 @@
+#pragma once
 #include <engine/engine.hpp>
 #include <core/math/math.hpp>
 #include <core/config.hpp>
 #include <core/window.hpp>
 #include <core/sandbox.hpp>
 #include <core/entry.hpp>
+#include <core/input.hpp>
 #include <events/windowEvents.hpp>
 #include <events/event.hpp>
 #include <events/eventBus.hpp>
