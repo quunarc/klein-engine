@@ -10,6 +10,7 @@ class Time;
 class Input;
 class Sandbox;
 class EventBus;
+class TimerManager;
 
 // Events fwd
 class WindowResizedEvent;
@@ -25,8 +26,10 @@ public:
 
     struct MetaData;
 
-    KLogger&    get_logger();
-    EventBus&   get_event_bus();
+    // Singletons
+    KLogger&        get_logger();
+    EventBus&       get_event_bus();
+    TimerManager&   get_timer_manager();
 
     inline Config&     get_config()        { return *m_engine_config; }
     inline Input&      get_input()         { return *m_input; }

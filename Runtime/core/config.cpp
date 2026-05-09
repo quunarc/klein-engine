@@ -11,7 +11,8 @@ Config::Config(std::filesystem::path path)
 
     if (!FileSystem::exists(file_path)) {
         std::cout << path.string() << " doesn't seem to exist at searched path: " << file_path << std::endl;
-        return;
+        FileSystem::new_file(file_path);
+        std::cout << path.string() << " has been created at searched path: " << file_path << std::endl;
     }
     // K_DEBUG("{} found at {}", path.string(), file_path);
 

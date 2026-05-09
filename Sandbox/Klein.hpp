@@ -6,8 +6,10 @@
 #include <core/sandbox.hpp>
 #include <core/entry.hpp>
 #include <core/input.hpp>
-#include <events/windowEvents.hpp>
+#include <core/time/time.hpp>
+#include <core/time/timer_manager.hpp>
+#include <events/window_events.hpp>
 #include <events/event.hpp>
-#include <events/eventBus.hpp>
+#include <events/event_bus.hpp>
 #include <platform/logger.hpp>
 #include <platform/filesystem.hpp>

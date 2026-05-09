@@ -2,18 +2,17 @@
 
 #include <core/config.hpp>
 #include <core/window.hpp>
-#include <core/time.hpp>
+#include <core/time/time.hpp>
+#include <core/time/timer_manager.hpp>
 #include <core/input.hpp>
 #include <core/sandbox.hpp>
-#include <events/eventBus.hpp>
-#include <events/keyEvents.hpp>
-#include <events/windowEvents.hpp>
-#include <events/mouseEvents.hpp>
+#include <events/event.hpp>
+#include <events/event_bus.hpp>
+#include <events/key_events.hpp>
+#include <events/window_events.hpp>
+#include <events/mouse_events.hpp>
 #include <platform/filesystem.hpp>
 #include <platform/logger.hpp>
-#include <events/event.hpp>
-#include <events/windowEvents.hpp>
-#include <thread>
 
 #include "engine.hpp"
 
@@ -63,7 +62,9 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
     std::cout << "----------------------------------------------------------------------\n";
     std::cout << "----------------------------------------------------------------------\n";
 
-    Timer hello_timer(0.5f, []() { K_INFO("Timer goes off!! HELLOO!"); }, TimerMode::Repeat);
+    Timer engine_total_time(5.0f, [this]()
+            { K_INFO("Engine has been running for {:.0f}s", m_time->engine_total_running_time());
+        }, TimerMode::Repeat);
 
     while (running) {
         m_time->tick();
@@ -72,7 +73,7 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
         glClearColor(K_HEX_RGB(0xFFB09E));
         glClear(GL_COLOR_BUFFER_BIT);
 
-        hello_timer.update(dt);
+        get_timer_manager().tick(dt);
 
         m_input->poll_events();
         sandbox->on_update();
@@ -92,6 +93,10 @@ KLogger& Engine::get_logger() {
 
 EventBus& Engine::get_event_bus() {
     return EventBus::Get();
+}
+
+TimerManager& Engine::get_timer_manager() {
+    return TimerManager::Get();
 }
 
 void Engine::init_logger()

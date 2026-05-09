@@ -1,10 +1,12 @@
 #pragma once
 
-#include "events/keyEvents.hpp"
-#include "events/mouseEvents.hpp"
 #include <core/keycodes.hpp>
 
 namespace Klein {
+
+class KeyPressedEvent;
+class KeyReleasedEvent;
+class MouseMovedEvent;
 
 class Input {
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <events/event.hpp>
+#include "event.hpp"
 
 namespace Klein {
 

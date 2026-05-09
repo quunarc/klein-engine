@@ -1,9 +1,5 @@
 #pragma once
 
-#include <SDL3/SDL.h>
-#include <memory>
-#include <string>
-
 namespace Klein {
 
 // Since SDL_Window is an incomplete type and just a pointer. The compiler doesn't know how to destruct the

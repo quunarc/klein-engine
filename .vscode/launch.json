@@ -1,7 +1,41 @@
+
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
-    "configurations": []
+    "configurations": [
+        {
+            "name": "CMake Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            // This command automatically finds the current active CMake target path
+            "program": "${command:cmake.launchTargetPath}", 
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb", // or "lldb" / "cppvsdbg"
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            // Use the CMake build task as a pre-launch step
+            "preLaunchTask": "CMake: build" 
+        },
+        {
+            "name": "CMake: Release Run",
+            "type": "cppdbg", // Use "cppvsdbg" on Windows with MSVC
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb", // Use "lldb" for macOS/Clang
+            "preLaunchTask": "CMake: build" // Optional: ensures project builds before running
+        }
+    ]
 }

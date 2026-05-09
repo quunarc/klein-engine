@@ -89,7 +89,19 @@ std::optional<fs::path> get_absolute_path(fs::path file)
 
 bool exists(fs::path file)
 {
-    return fs::exists(FileSystem::get_absolute_path(file).value_or(""));
+    return fs::exists(get_absolute_path(file).value_or(""));
+}
+
+void new_file(std::string name) {
+    std::ofstream file(get_absolute_path(name)->string());
+}
+
+void new_directory(std::string name) {
+    if (fs::create_directories(get_absolute_path(name)->string())) {
+        std::cout << "Directory created successfully\n";
+    } else {
+        std::cout << "Directory already exists or could not be created\n";
+    }
 }
 
 

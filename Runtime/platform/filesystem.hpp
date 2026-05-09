@@ -15,6 +15,10 @@ namespace FileSystem
     std::optional<fs::path>     get_executable_directory();
     bool                        exists(fs::path file);
 
+    void                        new_file(std::string name);
+    void                        new_directory(std::string name);
+
+
     // TODO: Implement this method
     void        write(std::string path, std::string content);
 }

@@ -1,10 +1,12 @@
+#include <engine/engine.hpp>
+#include <events/key_events.hpp>
+#include <events/event_bus.hpp>
+#include <events/window_events.hpp>
+#include <events/mouse_events.hpp>
+#include <platform/logger.hpp>
+
 #include "input.hpp"
 #include "keycodes.hpp"
-#include "platform/logger.hpp"
-#include "engine/engine.hpp"
-#include <events/eventBus.hpp>
-#include <events/windowEvents.hpp>
-#include <events/mouseEvents.hpp>
 
 namespace Klein {
 

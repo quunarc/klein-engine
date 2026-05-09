@@ -2,7 +2,6 @@
 #include <external/toml_klein.hpp>
 #include <filesystem>
 #include <fstream>
-#include <platform/filesystem.hpp>
 
 namespace Klein {
 

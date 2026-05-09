@@ -6,11 +6,10 @@ width = 1200
 max_files = 2
 max_size = 10485760
 
-
 [paths]
 log_file = 'logs.txt'
 project_directory = ''
 
 [metadata]
 engine_name = "Klein Engine"
-version = '0.0.5'           # Events Update
+version = '0.0.6'           # Timer Update
