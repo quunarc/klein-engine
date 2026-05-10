@@ -12,9 +12,9 @@ namespace Klein {
 
 Input::Input()
 {
-    EventBus::Get().add_listener<KeyPressedEvent>(BIND_FN(Input::on_key_pressed));
+    // EventBus::Get().add_listener<KeyPressedEvent>(BIND_FN(Input::on_key_pressed));
     // EventBus::Get().add_listener<KeyPressedEvent>([](const KeyPressedEvent& e) { K_INFO("Pressing key {}", keycode_to_string((int)e.get_keycode())); });
-    EventBus::Get().add_listener<KeyReleasedEvent>(BIND_FN(Input::on_key_released));
+    // EventBus::Get().add_listener<KeyReleasedEvent>(BIND_FN(Input::on_key_released));
     EventBus::Get().add_listener<MouseMovedEvent>(BIND_FN(Input::on_mouse_moved));
 }
 
@@ -24,7 +24,7 @@ void Input::poll_events()
     // SDL_Gamepad* gamepad;
 
     EventBus& event_bus = Engine::Get().get_event_bus();
-    Window& window = Engine::Get().get_window();
+    // Window& window = Engine::Get().get_window();
 
     keystate_prev = keystate_curr;
 
@@ -32,9 +32,11 @@ void Input::poll_events()
         event_bus.emit(SDLGeneralEvent{e});
 
         if (e.type == SDL_EVENT_KEY_DOWN) {
+            keystate_curr[static_cast<Key>(e.key.scancode)] = true;
             event_bus.emit(KeyPressedEvent{static_cast<Key>(e.key.scancode)});
         }
         if (e.type == SDL_EVENT_KEY_UP) {
+            keystate_curr[static_cast<Key>(e.key.scancode)] = false;
             event_bus.emit(KeyReleasedEvent{static_cast<Key>(e.key.scancode)});
         }
         if (e.type == SDL_EVENT_MOUSE_MOTION) {
@@ -55,15 +57,16 @@ void Input::poll_events()
     if (is_key_pressed(Key::ESCAPE)) event_bus.emit(WindowQuitEvent{});
 }
 
-void Input::on_key_pressed(const KeyPressedEvent& e) {
-    set_key_pressed(static_cast<Key>(e.get_keycode()));
-}
+// void Input::on_key_pressed(const KeyPressedEvent& e) {
+//     set_key_pressed(static_cast<Key>(e.get_keycode()));
+// }
+//
+// void Input::on_key_released(const KeyReleasedEvent& e) {
+//     set_key_released(static_cast<Key>(e.get_keycode()));
+// }
 
-void Input::on_key_released(const KeyReleasedEvent& e) {
-    set_key_released(static_cast<Key>(e.get_keycode()));
-}
-
-void Input::on_mouse_moved(const MouseMovedEvent& e) {
+void Input::on_mouse_moved(const MouseMovedEvent&) {
+    // do nothing
 }
 
 std::string Input::keycode_to_string(int keycode)

@@ -9,6 +9,7 @@
 #include <core/window.hpp>
 #include <events/event.hpp>
 #include <events/event_bus.hpp>
+#include <core/time/time.hpp>
 
 namespace Klein
 {
@@ -17,6 +18,7 @@ void ImGuiSTM::init()
 {
     Engine& engine = Engine::Get();
 
+    StopWatch imgui_start;
     // IMGUI_CHECKVERSION();
     K_INFO("[ImGui] Creating ImGui Context");
     ImGui::CreateContext();
@@ -30,7 +32,7 @@ void ImGuiSTM::init()
     float scale = 1.25f;
     config.OversampleH = 3; // Horizontal oversampling
     config.OversampleV = 3; // Vertical oversampling (usually 1 is enough)
-    ImFont* im_font = io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/FiraCodeNerdFont-Regular.ttf", 15.0f, &config);
+    io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", 15.0f, &config);
     ImGuiStyle& style = ImGui::GetStyle();
     style.ScaleAllSizes(scale);
 
@@ -42,6 +44,7 @@ void ImGuiSTM::init()
     EventBus::Get().add_listener<SDLGeneralEvent>([](const SDLGeneralEvent& e) {
             ImGui_ImplSDL3_ProcessEvent(&e.m_event);
     });
+    K_INFO("ImGui initialised in {:.2f}ms", imgui_start.elapsed_time_ms());
 }
 
 void ImGuiSTM::begin()

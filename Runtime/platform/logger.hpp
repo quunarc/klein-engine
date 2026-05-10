@@ -66,7 +66,7 @@ private:
 // We will use macros to access the logger
 #define K_INFO(...)         Klein::KLogger::Get().info(__VA_ARGS__)
 #define K_WARN(...)         Klein::KLogger::Get().warn(__VA_ARGS__)
-#define K_ERROR(...)        Klein::KLogger::Get().error("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
+#define K_ERROR(...)        Klein::KLogger::Get().error(__VA_ARGS__)
 #define K_CRITICAL(...)     Klein::KLogger::Get().critical("[{}:{}] {}", __FILE__, __LINE__, fmt::format(__VA_ARGS__))
 #define K_DEBUG(...)        Klein::KLogger::Get().debug(__VA_ARGS__)
 

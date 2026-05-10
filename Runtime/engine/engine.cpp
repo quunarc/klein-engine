@@ -13,6 +13,7 @@
 #include <events/mouse_events.hpp>
 #include <platform/filesystem.hpp>
 #include <platform/logger.hpp>
+#include <renderer/shader_loader.hpp>
 #include <imgui/imgui_stm.hpp>
 
 #include <imgui.h>
@@ -55,11 +56,33 @@ void Engine::init()
     m_time = std::make_unique<Time>();
 
     // std::bind converts a function of N args to few so that it can be passed to someone expecting only one argument. in this case std::function
-    ListenerID WindowResizedEvent_id    = get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::on_window_resize));
-    ListenerID WindowQuitEvent_id       = get_event_bus().add_listener<WindowQuitEvent>(BIND_FN(Engine::on_window_quit));
+    get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::on_window_resize));
+    get_event_bus().add_listener<WindowQuitEvent>(BIND_FN(Engine::on_window_quit));
+
+    std::string_view vert = R"(
+        #version 330 core
+        layout (location = 0) in vec3 aPos; // Position attribute
+
+        void main() {
+            // Set position, 1.0 for w-component
+            gl_Position = vec4(aPos.x, aPos.y, aPos.z);
+        }
+    )";
+
+    std::string_view frag = R"(
+        #version 330 core
+        out vec4 FragColor; // Output color
+
+        void main() {
+            // Set color to white
+            FragColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+        }
+    )";
+
+    Shader shad1(vert, frag);
 
     K_INFO("Klein Started");
-    K_INFO("Engine Started in: {}ms", engine_start_timer.elapsed_time_ms());
+    K_INFO("Engine Started in: {:.2f}ms", engine_start_timer.elapsed_time_ms());
 }
 
 void Engine::run(std::unique_ptr<Sandbox> sandbox)
@@ -77,6 +100,8 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
     while (running) {
         m_time->tick();
         float dt = m_time->delta_time();
+
+        m_input->poll_events();
 
         glClearColor(K_HEX_RGB(0xFFB09E));
         glClear(GL_COLOR_BUFFER_BIT);
@@ -128,7 +153,7 @@ void Engine::setup_metadata()
     m_metadata.engine_version = m_engine_config->get_or("metadata.version", std::string("0.0.0"));
     m_metadata.project_directory = FileSystem::get_project_directory().value();
 
-    m_metadata.target_fps = 60;
+    m_metadata.target_fps = 144;
 }
 
 // --------------------------- EVENTS ----------------------------------
@@ -137,7 +162,7 @@ void Engine::on_window_resize(const WindowResizedEvent& e) {
     K_INFO("Window size changed to {}x{}", e.m_width, e.m_height);
 }
 
-void Engine::on_window_quit(const WindowQuitEvent& e) {
+void Engine::on_window_quit(const WindowQuitEvent&) {
     K_INFO("Shutting down Klein");
     m_window->running = false;
 }

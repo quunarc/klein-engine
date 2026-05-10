@@ -48,7 +48,7 @@ target_precompile_headers(${engine_target}
         ${source_dir}/pch.hpp
 )
 
-# target_compile_options(KleinRuntime PRIVATE -Wall -Wextra)
+target_compile_options(KleinRuntime PRIVATE -Wall -Wextra)
 
 # ---------------------------- DEBUG SETTINGS ---------------------------------------
 if(DEBUG_TEST)
