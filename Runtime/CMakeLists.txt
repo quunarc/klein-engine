@@ -19,15 +19,17 @@ target_include_directories(${engine_target}
 
 # ------------------------------- LIBRARIES -----------------------------------------
 #
-find_package(SDL3       REQUIRED)
-find_package(OpenGL     REQUIRED)
-find_package(spdlog     REQUIRED)
+find_package(SDL3           REQUIRED)
+find_package(OpenGL         REQUIRED)
+find_package(spdlog         REQUIRED)
+find_package(imgui CONFIG   REQUIRED)
 
 target_link_libraries(${engine_target}
     PUBLIC
         SDL3::SDL3
         spdlog::spdlog
         OpenGL::GL
+        imgui::imgui
 )
 
 # -----------------------------------------------------------------------------------

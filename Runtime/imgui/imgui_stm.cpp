@@ -1,0 +1,68 @@
+#include <imgui.h>
+#include <imgui_impl_sdl3.h>
+#include <imgui_impl_opengl3.h>
+
+#include "imgui_stm.hpp"
+#include "events/window_events.hpp"
+#include <platform/logger.hpp>
+#include <engine/engine.hpp>
+#include <core/window.hpp>
+#include <events/event.hpp>
+#include <events/event_bus.hpp>
+
+namespace Klein
+{
+
+void ImGuiSTM::init()
+{
+    Engine& engine = Engine::Get();
+
+    // IMGUI_CHECKVERSION();
+    K_INFO("[ImGui] Creating ImGui Context");
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // IF using Docking Branch
+    io.ConfigViewportsNoAutoMerge = true;
+
+    ImFontConfig config;
+    float scale = 1.25f;
+    config.OversampleH = 3; // Horizontal oversampling
+    config.OversampleV = 3; // Vertical oversampling (usually 1 is enough)
+    ImFont* im_font = io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/FiraCodeNerdFont-Regular.ttf", 15.0f, &config);
+    ImGuiStyle& style = ImGui::GetStyle();
+    style.ScaleAllSizes(scale);
+
+    // Setup Platform/Renderer backends
+    K_INFO("[ImGui] Initialising OpenGL");
+    ImGui_ImplSDL3_InitForOpenGL(engine.get_window().get_sdl_window_ptr(), engine.get_window().get_sdl_gl_context());
+    ImGui_ImplOpenGL3_Init();
+
+    EventBus::Get().add_listener<SDLGeneralEvent>([](const SDLGeneralEvent& e) {
+            ImGui_ImplSDL3_ProcessEvent(&e.m_event);
+    });
+}
+
+void ImGuiSTM::begin()
+{
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplSDL3_NewFrame();
+    ImGui::NewFrame();
+    ImGui::ShowDemoWindow();
+}
+
+void ImGuiSTM::update()
+{
+    ImGui::Render();
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+
+void ImGuiSTM::end()
+{
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplSDL3_Shutdown();
+    ImGui::DestroyContext();
+}
+
+}

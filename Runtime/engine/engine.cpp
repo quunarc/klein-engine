@@ -13,6 +13,9 @@
 #include <events/mouse_events.hpp>
 #include <platform/filesystem.hpp>
 #include <platform/logger.hpp>
+#include <imgui/imgui_stm.hpp>
+
+#include <imgui.h>
 
 #include "engine.hpp"
 
@@ -22,9 +25,14 @@ Engine& Engine::Get()
 {
     static Engine instance;
     return instance;
+
 }
 
-Engine::Engine()
+Engine::Engine() {}
+
+Engine::~Engine() = default;
+
+void Engine::init()
 {
     m_engine_config = std::make_unique<Config>("engine.toml");
 
@@ -38,8 +46,11 @@ Engine::Engine()
     K_INFO("Klein Version: {}", m_metadata.engine_version);
 
     m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
-                                                    m_engine_config->get_or("window.width", 1200),
-                                                    m_engine_config->get_or("window.height", 800)));
+                m_engine_config->get_or("window.width", 1200),
+                m_engine_config->get_or("window.height", 800)));
+
+    m_imgui->init();
+
     m_input = std::make_unique<Input>();
     m_time = std::make_unique<Time>();
 
@@ -51,20 +62,17 @@ Engine::Engine()
     K_INFO("Engine Started in: {}ms", engine_start_timer.elapsed_time_ms());
 }
 
-Engine::~Engine() = default;
-
 void Engine::run(std::unique_ptr<Sandbox> sandbox)
 {
-
     bool& running = m_window->running;
 
     sandbox->on_create();
     std::cout << "----------------------------------------------------------------------\n";
     std::cout << "----------------------------------------------------------------------\n";
 
-    Timer engine_total_time(5.0f, [this]()
-            { K_INFO("Engine has been running for {:.0f}s", m_time->engine_total_running_time());
-        }, TimerMode::Repeat);
+    // Timer engine_total_time(5.0f, [this]()
+    //         { K_INFO("Engine has been running for {:.0f}s", m_time->engine_total_running_time());
+    //     }, TimerMode::Repeat);
 
     while (running) {
         m_time->tick();
@@ -76,11 +84,17 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
         get_timer_manager().tick(dt);
 
         m_input->poll_events();
+
+        m_imgui->begin();
+        m_imgui->update();
+
         sandbox->on_update();
         m_window->swap_window();
 
         std::this_thread::sleep_for(std::chrono::milliseconds(1000 / m_metadata.target_fps));
     }
+
+    m_imgui->end();
 }
 
 void Engine::set_fps(uint8_t target_fps) {

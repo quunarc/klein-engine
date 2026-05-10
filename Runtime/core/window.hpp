@@ -27,6 +27,7 @@ public:
     static std::unique_ptr<Window> CreateWindow(WindowCreationSpec&&);
 
     SDL_Window*         get_sdl_window_ptr()    {   return m_sdl_window.get(); }
+    SDL_GLContext       get_sdl_gl_context()    {   return m_sdl_glcontext; }
 
     const std::string&  get_title()             {   return m_window_properties.title; }
     uint                get_width()             {   return m_window_properties.width; }

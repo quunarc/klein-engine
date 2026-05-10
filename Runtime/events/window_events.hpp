@@ -27,5 +27,16 @@ private:
 
 };
 
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+class SDLGeneralEvent : public Event
+{
+public:
+    SDLGeneralEvent(SDL_Event& e) : m_event(e) {}
+
+    EVENT_TYPE(SDLGeneral)
+
+    SDL_Event m_event;
+};
 
 }

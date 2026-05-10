@@ -13,6 +13,7 @@ enum class EventType
     // Window
     WindowResize,
     WindowQuit,
+    SDLGeneral,
 
     // Key
     KeyPress,

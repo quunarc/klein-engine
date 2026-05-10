@@ -29,6 +29,8 @@ void Input::poll_events()
     keystate_prev = keystate_curr;
 
     while (SDL_PollEvent(&e)) {
+        event_bus.emit(SDLGeneralEvent{e});
+
         if (e.type == SDL_EVENT_KEY_DOWN) {
             event_bus.emit(KeyPressedEvent{static_cast<Key>(e.key.scancode)});
         }

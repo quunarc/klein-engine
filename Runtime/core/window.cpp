@@ -18,7 +18,7 @@ Window::Window(WindowCreationSpec&& spec)
     // we did this way because SDL_Window is an incomplete type and the function returns a raw pointer.
     // This is the common way to deal with C APIs.
     K_INFO("Creating SDL Window");
-    m_sdl_window.reset( SDL_CreateWindow(spec.title.c_str(), spec.width, spec.height, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE) );
+    m_sdl_window.reset( SDL_CreateWindow(spec.title.c_str(), spec.width, spec.height, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY) );
     if (!m_sdl_window) {
         K_ERROR("Window Creation Failed MISERABLY: {}", SDL_GetError());
         SDL_Quit();
