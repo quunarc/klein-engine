@@ -18,6 +18,7 @@ public:
     // default_value is a forwarding reference which means it can reference both lvalues and
     // rvalues. Helpful if we do something like get_or("field", 20). 20 is passed as a reference
     // and then forwarded to table preserving its rvalue. Same with lvalues.
+    // FIXME: Not reading floats for some reason.
     template <typename T>
     T get_or(std::string_view key, T&& default_value) const {
         return m_table.at_path(key).value_or(std::forward<T>(default_value));

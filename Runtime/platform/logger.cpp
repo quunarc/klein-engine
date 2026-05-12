@@ -11,12 +11,9 @@
 
 namespace Klein {
 
-KLogger::KLogger(const std::string& log_file_path, const int max_size, const int max_files)
-{
-    Init(log_file_path, max_size, max_files);
-}
+KLogger::KLogger() {}
 
-void KLogger::Init(const std::string& log_file_path, const int max_size, const int max_files)
+void KLogger::init(const std::string& log_file_path, const int max_size, const int max_files)
 {
     log_file_rotating = log_file_path;
 
