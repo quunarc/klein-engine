@@ -3,10 +3,7 @@
 #include <glm/geometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
-// stealing glm's credit by wrapping it in my own namespace ;)
-// ---- AryaBhattaMath ----
-namespace ABMath {
-
+namespace Math {
 
 // Template majik
 template <int C, int R, typename T = float>

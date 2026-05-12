@@ -7,22 +7,16 @@ namespace Klein {
 
 class KLogger {
 public:
-    static KLogger& Get(const std::string& log_file_path, const int max_size, const int max_files)
+    KLogger();
+    static KLogger& Get()
     {
-        static int called{0};
-        if (called == 0) {
-            std::cout << "\033[32m[INFO]\033[0m Constructing logger with max_size: " << max_size <<
-                        " and max_files: " << max_files << std::endl;
-        }
-        static KLogger instance(log_file_path, max_size, max_files);
-        called++;
+        static KLogger instance;
         return instance;
     }
 
     K_DISABLE_COPY(KLogger);
 
-    // only used to access the instance. This must NEVER be called BEFORE the above Get
-    static KLogger& Get() { return Get("", 0, 0); }
+    void init(const std::string&, const int, const int);
 
     // Templates do not work when declared inside cpp files so we have to init them here
     template<typename... Args>
@@ -35,7 +29,6 @@ public:
         klogger->warn(fmt, std::forward<Args>(args)...);
     }
 
-    // FIXME: add file and loc support
     template<typename... Args>
     void error(spdlog::format_string_t<Args...> fmt, Args&&... args) {
         klogger->error(fmt, std::forward<Args>(args)...);
@@ -56,11 +49,6 @@ public:
 private:
     std::shared_ptr<spdlog::logger> klogger;
     std::filesystem::path           log_file_rotating;
-
-    void Init(const std::string&, const int, const int);
-
-    KLogger(const std::string&, const int, const int);
-    ~KLogger() {}
 };
 
 // We will use macros to access the logger

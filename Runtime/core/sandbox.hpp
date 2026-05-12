@@ -8,7 +8,7 @@ public:
     virtual ~Sandbox() = default;
 
     virtual void on_create() {}
-    virtual void on_update() {}
+    virtual void on_update(float dt) {}
 
 };
 

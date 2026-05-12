@@ -1,0 +1,11 @@
+[player]
+health = 100
+vel_x = 80
+vel_y = 80
+size = 1
+
+[enemy]
+health = 100
+size = 1
+vel_x = 2
+vel_y = 2

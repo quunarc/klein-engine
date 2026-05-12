@@ -6,16 +6,14 @@ namespace Klein {
 Timer::Timer(float duration, std::function<void()> on_complete, TimerMode mode)
             : m_id(generate_id())
             , m_duration(duration)
-            , m_elapsed(0.0f)
             , m_on_complete(on_complete)
             , m_mode(mode)
+            , m_elapsed(0.0f)
             , m_done(false)
 {
-    TimerManager::Get().register_timer(this);
 }
 
 Timer::~Timer() {
-    TimerManager::Get().deregister_timer(m_id);
 }
 
 // we use delta_time to add to elapsed time because engine could be running at

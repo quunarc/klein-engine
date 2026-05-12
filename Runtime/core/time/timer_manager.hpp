@@ -12,13 +12,15 @@ public:
         return instance;
     }
 
-    void register_timer(Timer* timer) {
-        m_timers[timer->get_id()] = timer;
+    Timer& create_timer(float duration, std::function<void()> on_complete, TimerMode mode = TimerMode::OneShot)
+    {
+        auto timer = std::make_unique<Timer>(duration, on_complete, mode);
+        Timer* ptr = timer.get(); // Return raw pointer for the user to keep track of if they want
+        m_timers[ptr->get_id()] = std::move(timer);
+        return *ptr;
     }
 
-    void deregister_timer(TimerID id) {
-        m_timers.erase(id);
-    }
+    Timer& get_timer(TimerID id) { return *m_timers[id]; }
 
     void tick(float dt) {
         std::vector<TimerID> finished;
@@ -39,7 +41,7 @@ public:
 private:
     TimerManager() = default;
 
-    std::unordered_map<TimerID, Timer*> m_timers;
+    std::unordered_map<TimerID, std::unique_ptr<Timer>> m_timers;
 };
 
 }

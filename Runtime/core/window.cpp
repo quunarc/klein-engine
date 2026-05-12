@@ -13,6 +13,9 @@ std::unique_ptr<Window> Window::CreateWindow(WindowCreationSpec&& spec) {
 Window::Window(WindowCreationSpec&& spec)
 {
     K_INFO("Creating Window");
+    m_window_properties.title = spec.title;
+    m_window_properties.width = spec.width;
+    m_window_properties.height = spec.height;
     init_sdl();
 
     // we did this way because SDL_Window is an incomplete type and the function returns a raw pointer.

@@ -29,9 +29,12 @@ public:
     SDL_Window*         get_sdl_window_ptr()    {   return m_sdl_window.get(); }
     SDL_GLContext       get_sdl_gl_context()    {   return m_sdl_glcontext; }
 
-    const std::string&  get_title()             {   return m_window_properties.title; }
-    uint                get_width()             {   return m_window_properties.width; }
-    uint                get_height()            {   return m_window_properties.height; }
+    const std::string&  get_title() const       {   return m_window_properties.title; }
+    uint                get_width() const       {   return m_window_properties.width; }
+    uint                get_height() const      {   return m_window_properties.height; }
+    uint32_t            get_bg_color() const    {   return m_window_properties.bg_color; }
+
+    uint32_t&           set_bg_color()          {   return m_window_properties.bg_color; }
 
     void swap_window();
 
@@ -49,6 +52,7 @@ private:
         std::string title;
         uint        width;
         uint        height;
+        uint32_t    bg_color = 0xFFB09E;
     };
 
 private:

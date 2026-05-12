@@ -13,3 +13,4 @@
 #include <events/event_bus.hpp>
 #include <platform/logger.hpp>
 #include <platform/filesystem.hpp>
+#include <renderer/shader_loader.hpp>

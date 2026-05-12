@@ -28,14 +28,14 @@ public:
     struct MetaData;
 
     // Singletons
-    KLogger&        get_logger();
     EventBus&       get_event_bus();
     TimerManager&   get_timer_manager();
 
-    inline Config&     get_config()        { return *m_engine_config; }
-    inline Input&      get_input()         { return *m_input; }
-    inline Window&     get_window()        { return *m_window; }
-    inline MetaData&   get_metadata()      { return m_metadata; }
+    KLogger&     get_logger();
+    inline Config&      get_config()        { return *m_engine_config; }
+    inline Input&       get_input()         { return *m_input; }
+    inline Window&      get_window()        { return *m_window; }
+    inline MetaData&    get_metadata()      { return m_metadata; }
 
     void init();
     void run(std::unique_ptr<Klein::Sandbox>);
