@@ -62,7 +62,7 @@ void Window::init_sdl()
 void Window::init_glad()
 {
     K_INFO("Initializating GLAD");
-    if (!gladLoadGL(SDL_GL_GetProcAddress)) {
+    if (!gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) {
         fprintf(stderr, "Failed to initialize GLAD\n");
         SDL_GL_DestroyContext(m_sdl_glcontext);
         SDL_DestroyWindow(m_sdl_window.get());

@@ -84,8 +84,8 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
         m_input->poll_events();
         sandbox->on_update(dt);
 
-        // m_imgui->begin();
-        // m_imgui->update();
+        m_imgui->begin();
+        m_imgui->update();
 
         m_window->swap_window();
 

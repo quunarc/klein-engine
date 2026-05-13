@@ -29,12 +29,12 @@ void ImGuiSTM::init()
     io.ConfigViewportsNoAutoMerge = true;
 
     ImFontConfig config;
-    float scale = 1.25f;
     config.OversampleH = 3; // Horizontal oversampling
     config.OversampleV = 3; // Vertical oversampling (usually 1 is enough)
     io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", 15.0f, &config);
+
     ImGuiStyle& style = ImGui::GetStyle();
-    style.ScaleAllSizes(scale);
+    style.FontScaleDpi = 1.25f;
 
     // Setup Platform/Renderer backends
     K_INFO("[ImGui] Initialising OpenGL");
@@ -52,6 +52,7 @@ void ImGuiSTM::begin()
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
+    // ImGui::DockSpaceOverViewport();
     ImGui::ShowDemoWindow();
 }
 

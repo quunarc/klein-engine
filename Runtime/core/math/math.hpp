@@ -3,7 +3,7 @@
 #include <glm/geometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
-namespace Math {
+namespace Klein::Math {
 
 // Template majik
 template <int C, int R, typename T = float>

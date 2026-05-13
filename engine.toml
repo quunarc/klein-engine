@@ -12,4 +12,6 @@ project_directory = ''
 
 [metadata]
 engine_name = "Klein Engine"
-version = '0.0.6'           # Timer Update
+renderer_name = "Civita"
+renderer_version = 0.1      # Hardcoded Vertex Buffers Layout
+version = '0.0.7'           # Renderer

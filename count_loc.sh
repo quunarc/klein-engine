@@ -1,2 +1,1 @@
-cloc --include-lang="C/C++ Header" --fullpath --not-match-d="src/external" --not-match-f='glad\.h$' .
-
+fd -e hpp -e cpp . ./ --exclude external | xargs wc -l
