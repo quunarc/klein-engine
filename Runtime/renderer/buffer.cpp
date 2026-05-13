@@ -1,5 +1,6 @@
 #include <glad.h>
 #include "buffer.hpp"
+#include "platform/logger.hpp"
 #include "renderer/debug.hpp"
 #include <core/math/math.hpp>
 
@@ -13,6 +14,7 @@ VertexBuffer::VertexBuffer(std::vector<float>& data, DrawType draw_type)
     GLCALL(glCreateBuffers(1, &vbo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
     GLCALL(glBufferData(GL_ARRAY_BUFFER, data.size() * sizeof(float), data.data(), draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW));
+    K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
 }
 
 VertexBuffer::VertexBuffer(uint32_t size, DrawType draw_type)
@@ -20,6 +22,7 @@ VertexBuffer::VertexBuffer(uint32_t size, DrawType draw_type)
     GLCALL(glCreateBuffers(1, &vbo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
     GLCALL(glBufferData(GL_ARRAY_BUFFER, size, nullptr, draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW));
+    K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
 }
 
 VertexBuffer::VertexBuffer(std::vector<Vertex>& vertices, DrawType draw_type)
@@ -27,16 +30,18 @@ VertexBuffer::VertexBuffer(std::vector<Vertex>& vertices, DrawType draw_type)
     GLCALL(glCreateBuffers(1, &vbo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
     GLCALL(glBufferData(GL_ARRAY_BUFFER, sizeof(Vertex) * vertices.size(), vertices.data(), draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW));
+    K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
 }
 
 VertexBuffer::VertexBuffer(VertexBuffer&& other) noexcept
     : vbo_id(other.vbo_id)
 {
-    other.vbo_id = 0; // Reset the old object so its destructor does nothing
+    other.vbo_id = 0; // reset the old object so destructor does nothing
 }
 
 VertexBuffer& VertexBuffer::operator=(VertexBuffer&& other) noexcept
 {
+    K_WARN("Makeing a copy of Vertex Buffer {1} -> {0}", vbo_id, other.vbo_id);
     if (this != &other) {
         if (vbo_id) {
             GLCALL(glDeleteBuffers(1, &vbo_id));
@@ -49,6 +54,7 @@ VertexBuffer& VertexBuffer::operator=(VertexBuffer&& other) noexcept
 }
 
 VertexBuffer::~VertexBuffer() {
+    K_DEBUG("Deleting Vertex Buffer: {}", vbo_id);
     GLCALL(glDeleteBuffers(1, &vbo_id));
 }
 
@@ -69,12 +75,33 @@ void VertexBuffer::unbind() {
 // VERTEX ARRAY
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+// In case you forgot, static function in global namespace means its not visible to other translation units
+// except this one (where it is defined)
+static GLenum gltype_of_buffer_datatype(BufferDataType type)
+{
+    switch (type)
+    {
+        case BufferDataType::Float:     return GL_FLOAT;
+        case BufferDataType::Vec2:      return GL_FLOAT;
+        case BufferDataType::Vec3:      return GL_FLOAT;
+        case BufferDataType::Vec4:      return GL_FLOAT;
+        case BufferDataType::Mat3:      return GL_FLOAT;
+        case BufferDataType::Mat4:      return GL_FLOAT;
+        case BufferDataType::Int:       return GL_INT;
+        default:;
+    }
+
+    return 0;
+}
+
 VertexArray::VertexArray() {
+    K_DEBUG("Generating Vertex Array: {}", vao_id);
     GLCALL(glCreateVertexArrays(1, &vao_id));
 }
 
 VertexArray::~VertexArray()
 {
+    K_DEBUG("Deleting Vertex Array: {}", vao_id);
     GLCALL(glDeleteVertexArrays(1, &vao_id));
 }
 
@@ -88,10 +115,85 @@ void VertexArray::unbind() {
 
 void VertexArray::attrib_pointer(VertexBuffer& vertex_buffer)
 {
-    glBindVertexArray(vao_id);
+    GLCALL(glBindVertexArray(vao_id));
     vertex_buffer.bind();
-    GLCALL(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, position)));
-    GLCALL(glEnableVertexAttribArray(0));
+
+    const auto& layout = vertex_buffer.get_layout();
+    for (const auto& element : layout)
+    {
+        switch (element.type)
+        {
+            case BufferDataType::Float:
+            case BufferDataType::Vec2:
+            case BufferDataType::Vec3:
+            {
+                GLCALL(glEnableVertexAttribArray(vbo_index));
+                GLCALL(glVertexAttribPointer(vbo_index, element.get_datatype_elements_number(),
+                                            gltype_of_buffer_datatype(element.type),
+                                            element.normalised ? GL_TRUE : GL_FALSE,
+                                            layout.get_stride(),
+                                            (const void*)element.offset));
+
+                K_DEBUG("Attributes set for Vertex Array: {}", vao_id);
+                K_DEBUG("       Element Index:      {}", vbo_index);
+                K_DEBUG("       Element Offset:     {}", element.offset);
+                K_DEBUG("       Element normalised: {}", element.normalised);
+                K_DEBUG("       DataType:           {}", (int)element.type);
+                K_DEBUG("       DataType Elements:  {}", element.get_datatype_elements_number());
+                K_DEBUG("       Layout Stride:      {}", layout.get_stride());
+                vbo_index++;
+                break;
+            }
+            case BufferDataType::Vec4:
+            {
+                GLCALL(glEnableVertexAttribArray(vbo_index));
+                GLCALL(glVertexAttribPointer(vbo_index, element.get_datatype_elements_number(),
+                                            gltype_of_buffer_datatype(element.type),
+                                            element.normalised ? GL_TRUE : GL_FALSE,
+                                            layout.get_stride(),
+                                            (const void*)element.offset));
+
+                K_DEBUG("Attributes set for Vertex Array: {}", vao_id);
+                K_DEBUG("       Element Index:      {}", vbo_index);
+                K_DEBUG("       Element Offset:     {}", element.offset);
+                K_DEBUG("       Element normalised: {}", element.normalised);
+                K_DEBUG("       DataType:           {}", (int)element.type);
+                K_DEBUG("       DataType Elements:  {}", element.get_datatype_elements_number());
+                K_DEBUG("       Layout Stride:      {}", layout.get_stride());
+                vbo_index++;
+                break;
+            }
+            case BufferDataType::Int:
+            case BufferDataType::Mat3:
+            case BufferDataType::Mat4:
+            {
+                K_DEBUG("Attributes set for Vertex Array: {}", vao_id);
+                uint8_t count = element.get_datatype_elements_number();
+                for (uint8_t i = 0; i < count; i++)
+                {
+                    GLCALL(glEnableVertexAttribArray(vbo_index));
+                    GLCALL(glVertexAttribPointer(vbo_index, count,
+                                                gltype_of_buffer_datatype(element.type),
+                                                element.normalised ? GL_TRUE : GL_FALSE,
+                                                layout.get_stride(),
+                                                (const void*)(element.offset + sizeof(float) * count * i)));
+
+                    K_DEBUG("       Element Index:      {}", vbo_index);
+                    GLCALL(glVertexAttribDivisor(vbo_index, 1));
+                    vbo_index++;
+                }
+
+                K_DEBUG("       Element Offset:     {}", element.offset);
+                K_DEBUG("       Element normalised: {}", element.normalised);
+                K_DEBUG("       DataType:           {}", (int)element.type);
+                K_DEBUG("       DataType Elements:  {}", element.get_datatype_elements_number());
+                K_DEBUG("       Layout Stride:      {}", layout.get_stride());
+                break;
+            }
+            default:;
+        }
+    }
+
 }
 
 }

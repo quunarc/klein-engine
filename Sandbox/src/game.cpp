@@ -48,6 +48,11 @@ void on_create() override
         }
     )";
 
+    VertexBufferLayout tri_layout;
+    tri_layout.add_element("position");
+
+    tri_vbo.set_layout(tri_layout);
+
     shad = std::make_unique<Shader>(vert, frag);
 
     tri_vao.attrib_pointer(tri_vbo);

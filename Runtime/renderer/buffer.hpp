@@ -2,6 +2,7 @@
 
 #include <glm/geometric.hpp>
 #include <glm/fwd.hpp>
+#include "buffer_layout.hpp"
 
 namespace Klein
 {
@@ -10,8 +11,6 @@ struct Vertex
 {
     glm::vec3 position;
 };
-
-class BufferLayout;
 
 enum class DrawType : uint8_t
 {
@@ -35,7 +34,10 @@ public:
     VertexBuffer(VertexBuffer&& other) noexcept;
     VertexBuffer& operator=(VertexBuffer&& other) noexcept;
 
-    inline uint32_t     get_id()    { return vbo_id; }
+    inline uint32_t             get_id()        { return vbo_id; }
+    inline VertexBufferLayout   get_layout()    { return m_layout; }
+
+    void    set_layout(const VertexBufferLayout& layout)    { m_layout = layout; }
 
     void update(uint32_t, std::vector<float>&);
     void bind();
@@ -43,6 +45,7 @@ public:
 
 private:
     uint32_t vbo_id;
+    VertexBufferLayout m_layout;
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -55,6 +58,7 @@ private:
 
 
 };
+
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -73,6 +77,7 @@ public:
 
 private:
     uint32_t vao_id;
+    uint32_t vbo_index;
 
 };
 
