@@ -11,25 +11,28 @@ using namespace Klein::Math;
 
 VertexBuffer::VertexBuffer(std::vector<float>& data, DrawType draw_type)
 {
+    auto usage = draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW;
     GLCALL(glCreateBuffers(1, &vbo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
-    GLCALL(glBufferData(GL_ARRAY_BUFFER, data.size() * sizeof(float), data.data(), draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW));
+    GLCALL(glBufferData(GL_ARRAY_BUFFER, data.size() * sizeof(float), data.data(), usage));
     K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
 }
 
 VertexBuffer::VertexBuffer(uint32_t size, DrawType draw_type)
 {
+    auto usage = draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW;
     GLCALL(glCreateBuffers(1, &vbo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
-    GLCALL(glBufferData(GL_ARRAY_BUFFER, size, nullptr, draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW));
+    GLCALL(glBufferData(GL_ARRAY_BUFFER, size, nullptr, usage));
     K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
 }
 
 VertexBuffer::VertexBuffer(std::vector<Vertex>& vertices, DrawType draw_type)
 {
+    auto usage = draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW;
     GLCALL(glCreateBuffers(1, &vbo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
-    GLCALL(glBufferData(GL_ARRAY_BUFFER, sizeof(Vertex) * vertices.size(), vertices.data(), draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW));
+    GLCALL(glBufferData(GL_ARRAY_BUFFER, sizeof(Vertex) * vertices.size(), vertices.data(), usage));
     K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
 }
 
@@ -105,20 +108,20 @@ VertexArray::~VertexArray()
     GLCALL(glDeleteVertexArrays(1, &vao_id));
 }
 
-void VertexArray::bind() {
+void VertexArray::bind() const {
     GLCALL(glBindVertexArray(vao_id));
 }
 
-void VertexArray::unbind() {
+void VertexArray::unbind() const {
     GLCALL(glBindVertexArray(0));
 }
 
-void VertexArray::attrib_pointer(VertexBuffer& vertex_buffer)
+void VertexArray::set_vertex_buffer(const std::shared_ptr<VertexBuffer>& vertex_buffer)
 {
     GLCALL(glBindVertexArray(vao_id));
-    vertex_buffer.bind();
+    vertex_buffer->bind();
 
-    const auto& layout = vertex_buffer.get_layout();
+    const auto& layout = vertex_buffer->get_layout();
     for (const auto& element : layout)
     {
         switch (element.type)
@@ -196,4 +199,31 @@ void VertexArray::attrib_pointer(VertexBuffer& vertex_buffer)
 
 }
 
+void VertexArray::set_index_buffer(const std::shared_ptr<IndexBuffer>& index_buffer)
+{
+    glBindVertexArray(vao_id);
+    index_buffer->bind();
+
+    m_index_buffer = index_buffer;
 }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+IndexBuffer::IndexBuffer(std::vector<uint32_t>& indices, uint32_t count, DrawType draw_type)
+{
+    auto usage = draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW;
+    GLCALL(glCreateBuffers(1, &ibo_id));
+    GLCALL(glBindBuffer(GL_ARRAY_BUFFER, ibo_id));
+    GLCALL(glBufferData(GL_ARRAY_BUFFER, count * sizeof(uint32_t), indices.data(), usage));
+}
+
+void IndexBuffer::bind() {
+    GLCALL(glBindBuffer(GL_ARRAY_BUFFER, ibo_id));
+}
+
+void IndexBuffer::unbind() {
+    GLCALL(glBindBuffer(GL_ARRAY_BUFFER, 0));
+}
+
+}
+

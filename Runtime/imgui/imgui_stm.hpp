@@ -3,7 +3,7 @@
 namespace Klein
 {
 
-class [[nodiscard]] ImGuiSTM {
+class ImGuiSTM {
 public:
     ImGuiSTM() {}    
 

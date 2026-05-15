@@ -14,6 +14,7 @@
 #include <platform/filesystem.hpp>
 #include <platform/logger.hpp>
 #include <renderer/shader_loader.hpp>
+#include <renderer/renderer.hpp>
 #include <imgui/imgui_stm.hpp>
 
 #include <imgui.h>
@@ -76,7 +77,7 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
         m_time->tick();
         float dt = m_time->delta_time();
 
-        glClearColor(K_HEX_RGB(m_window->get_bg_color()));
+        Renderer::get_api().clear_window(m_window->get_bg_color());
         glClear(GL_COLOR_BUFFER_BIT);
 
         get_timer_manager().tick(dt);

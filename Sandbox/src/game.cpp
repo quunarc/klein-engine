@@ -3,6 +3,7 @@
 
 #include "renderer/buffer.hpp"
 #include "renderer/debug.hpp"
+#include "renderer/renderer.hpp"
 #include <core/math/math.hpp>
 
 using namespace Klein;
@@ -10,6 +11,17 @@ using namespace Klein;
 using namespace Math;
 
 GAME_BEGIN(Game)
+
+std::vector<Vertex> vertices = {
+    {{-0.5f, -0.5f, 0.0f}}, // 0: Bottom-left
+    {{ 0.5f, -0.5f, 0.0f}}, // 1: Bottom-right
+    {{-0.5f,  0.5f, 0.0f}}, // 2: Top-left
+    {{ 0.5f,  0.5f, 0.0f}}  // 3: Top-right
+};
+
+VertexArray tri_vao;
+std::shared_ptr<VertexBuffer> tri_vbo;
+std::unique_ptr<Shader> shad;
 
 void on_create() override
 {
@@ -25,6 +37,8 @@ void on_create() override
         ++color_index;
 
     }, TimerMode::Repeat);
+
+    Renderer::init();
 
     //---------------------
 
@@ -48,14 +62,15 @@ void on_create() override
         }
     )";
 
+    tri_vbo = std::make_shared<VertexBuffer>(vertices);
     VertexBufferLayout tri_layout;
     tri_layout.add_element("position");
 
-    tri_vbo.set_layout(tri_layout);
+    tri_vbo->set_layout(tri_layout);
 
     shad = std::make_unique<Shader>(vert, frag);
 
-    tri_vao.attrib_pointer(tri_vbo);
+    tri_vao.set_vertex_buffer(tri_vbo);
 }
 
 void on_update(float dt) override
@@ -65,23 +80,12 @@ void on_update(float dt) override
 
     float time = sin(SDL_GetTicks() / 1000.0f);
     std::vector<float> vtx = {-0.5f * time, -0.5f * time, 0.0f * time};
-    tri_vbo.update(0, vtx);
+    tri_vbo->update(0, vtx);
 
     shad->use();
     tri_vao.bind();
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 }
-
-std::vector<Vertex> vertices = {
-    {{-0.5f, -0.5f, 0.0f}}, // 0: Bottom-left
-    {{ 0.5f, -0.5f, 0.0f}}, // 1: Bottom-right
-    {{-0.5f,  0.5f, 0.0f}}, // 2: Top-left
-    {{ 0.5f,  0.5f, 0.0f}}  // 3: Top-right
-};
-
-VertexArray tri_vao;
-VertexBuffer tri_vbo{vertices};
-std::unique_ptr<Shader> shad;
 
 GAME_END
 

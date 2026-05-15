@@ -21,11 +21,12 @@ enum class DrawType : uint8_t
 
 struct Vertex;
 
-class VertexBuffer {
+class VertexBuffer
+{
 public:
     VertexBuffer() = default;
-    VertexBuffer(std::vector<float>&, DrawType = DrawType::STATIC);
     VertexBuffer(uint32_t size, DrawType = DrawType::STATIC);
+    VertexBuffer(std::vector<float>&, DrawType = DrawType::STATIC);
     VertexBuffer(std::vector<Vertex>&, DrawType = DrawType::STATIC);
     ~VertexBuffer();
 
@@ -50,34 +51,49 @@ private:
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class IndexBuffer {
+class IndexBuffer
+{
 public:
+    IndexBuffer(std::vector<uint32_t>&, uint32_t count, DrawType = DrawType::STATIC);
 
+    void bind();
+    void unbind();
+
+    inline uint32_t    get_count()     { return m_count; }
 
 private:
-
-
+    uint32_t ibo_id;
+    uint32_t m_count;
 };
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class VertexArray {
+class VertexArray
+{
 public:
     VertexArray();
     ~VertexArray();
 
     K_DISABLE_COPY(VertexArray)
 
-    uint32_t    get_id()    { return vao_id; }
+    inline uint32_t    get_id()    { return vao_id; }
 
-    void bind();
-    void unbind();
-    void attrib_pointer(VertexBuffer&);
+    inline const std::vector<std::shared_ptr<VertexBuffer>> get_vertex_buffers() const  { return m_vertex_buffers; }
+    inline const std::shared_ptr<IndexBuffer>&              get_index_buffer() const    { return m_index_buffer; }
+
+    void bind() const;
+    void unbind() const;
+
+    void set_vertex_buffer(const std::shared_ptr<VertexBuffer>&);
+    void set_index_buffer(const std::shared_ptr<IndexBuffer>&);
 
 private:
     uint32_t vao_id;
     uint32_t vbo_index;
+
+    std::vector<std::shared_ptr<VertexBuffer>>  m_vertex_buffers;
+    std::shared_ptr<IndexBuffer>                m_index_buffer;
 
 };
 
