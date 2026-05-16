@@ -3,7 +3,9 @@
 #include "renderer/debug.hpp"
 #include "renderer/buffer.hpp"
 #include "renderer/renderer.hpp"
+#include "renderer/camera.hpp"
 #include <core/math/math.hpp>
+#include <core/math/math_io.hpp>
 
 using namespace Klein;
 
@@ -31,6 +33,8 @@ std::shared_ptr<VertexArray> tri_vao;
 std::shared_ptr<VertexBuffer> tri_vbo;
 std::unique_ptr<Shader> shad;
 
+Camera player_cam;
+
 void on_create() override
 {
     Engine& engine = Engine::Get();
@@ -47,6 +51,7 @@ void on_create() override
     }, TimerMode::Repeat);
 
     Renderer::init();
+    player_cam = Camera::CreateOrthographic(-1.6f, 1.6f, -0.9f, 0.9f);
 
     //---------------------
 
@@ -55,11 +60,13 @@ void on_create() override
         layout (location = 0) in vec3 aPos; // Input vertex data from CPU
         layout (location = 1) in vec4 aColor;
 
+        uniform mat4 view_proj;
+
         out vec4 oColor;
 
         void main() {
             // Transform local vertex position to screen space
-            gl_Position = vec4(aPos, 1.0);
+            gl_Position = view_proj * vec4(aPos, 1.0);
             oColor = aColor;
         }
     )";
@@ -77,6 +84,8 @@ void on_create() override
         }
     )";
 
+    std::cout << player_cam.get_view_x_proj()[3][1] << std::endl;
+
     tri_vao = std::make_shared<VertexArray>();
     tri_vbo = std::make_shared<VertexBuffer>(vertices);
     tri_ibo = std::make_shared<IndexBuffer>(tri_indices, sizeof(tri_indices) / sizeof(uint32_t));
@@ -91,8 +100,9 @@ void on_create() override
 
     tri_vao->set_vertex_buffer(tri_vbo);
     tri_vao->set_index_buffer(tri_ibo);
-
 }
+
+float posx{0.0f};
 
 void on_update(float dt) override
 {
@@ -103,7 +113,18 @@ void on_update(float dt) override
     std::vector<float> vtx = {-0.5f * time, -0.5f * time, 0.0f * time};
     tri_vbo->update(0, vtx);
 
+    if (Engine::Get().get_input().is_key_pressed(Key::A)) {
+        posx -= 0.2f * dt * 5;
+    }
+
+    if (Engine::Get().get_input().is_key_pressed(Key::D)) {
+        posx += 0.2f * dt * 5;
+    }
+
+    player_cam.set_position({posx, 0.0f, 0.0f});
+
     shad->use();
+    shad->set("view_proj", player_cam.get_view_x_proj());
     Renderer::submit(tri_vao);
 }
 
