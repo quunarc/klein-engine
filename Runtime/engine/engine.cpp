@@ -78,7 +78,7 @@ void Engine::run(std::unique_ptr<Sandbox> sandbox)
         float dt = m_time->delta_time();
 
         Renderer::get_api().clear_window(m_window->get_bg_color());
-        glClear(GL_COLOR_BUFFER_BIT);
+        Renderer::get_api().clear_buffer();
 
         get_timer_manager().tick(dt);
 

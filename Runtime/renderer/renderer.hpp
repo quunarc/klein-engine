@@ -13,7 +13,7 @@ public:
     static void begin_scene();
     static void end_scene();
 
-    static void submit();
+    static void submit(const std::shared_ptr<VertexArray>&);
 
     static RendererAPI&     get_api()   { return *s_rapi; }
 

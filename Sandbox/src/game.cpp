@@ -1,8 +1,7 @@
 #include <Klein.hpp>
-#include <glad.h>
 
-#include "renderer/buffer.hpp"
 #include "renderer/debug.hpp"
+#include "renderer/buffer.hpp"
 #include "renderer/renderer.hpp"
 #include <core/math/math.hpp>
 
@@ -12,14 +11,23 @@ using namespace Math;
 
 GAME_BEGIN(Game)
 
-std::vector<Vertex> vertices = {
-    {{-0.5f, -0.5f, 0.0f}}, // 0: Bottom-left
-    {{ 0.5f, -0.5f, 0.0f}}, // 1: Bottom-right
-    {{-0.5f,  0.5f, 0.0f}}, // 2: Top-left
-    {{ 0.5f,  0.5f, 0.0f}}  // 3: Top-right
+// std::vector<Vertex> vertices = {
+//     {{-0.5f, -0.5f, 0.0f}}, // 0: Bottom-left
+//     {{ 0.5f, -0.5f, 0.0f}}, // 1: Bottom-right
+//     {{-0.5f,  0.5f, 0.0f}}, // 2: Top-left
+//     // {{ 0.5f,  0.5f, 0.0f}}  // 3: Top-right
+// };
+//
+std::vector<float> vertices = {
+    -0.5f, -0.5f, 0.0f, K_HEX_RGBA(0xa5f2d1),
+     0.5f, -0.5f, 0.0f, K_HEX_RGBA(0x11f182),
+    -0.5f,  0.5f, 0.0f, K_HEX_RGBA(0xe3a6da),
 };
 
-VertexArray tri_vao;
+std::vector<uint32_t> tri_indices = { 1, 0, 2};
+
+std::shared_ptr<IndexBuffer> tri_ibo;
+std::shared_ptr<VertexArray> tri_vao;
 std::shared_ptr<VertexBuffer> tri_vbo;
 std::unique_ptr<Shader> shad;
 
@@ -45,10 +53,14 @@ void on_create() override
     std::string_view vert = R"(
         #version 330 core
         layout (location = 0) in vec3 aPos; // Input vertex data from CPU
+        layout (location = 1) in vec4 aColor;
+
+        out vec4 oColor;
 
         void main() {
             // Transform local vertex position to screen space
             gl_Position = vec4(aPos, 1.0);
+            oColor = aColor;
         }
     )";
 
@@ -56,21 +68,30 @@ void on_create() override
         #version 330 core
         out vec4 FragColor; // Output color to the screen
 
+        in vec4 oColor;
+
         void main() {
             // Output a simple solid red color (RGBA)
-            FragColor = vec4(0.7, 0.3, 0.3, 1.0);
+            // FragColor = vec4(0.7, 0.3, 0.3, 1.0);
+            FragColor = oColor;
         }
     )";
 
+    tri_vao = std::make_shared<VertexArray>();
     tri_vbo = std::make_shared<VertexBuffer>(vertices);
+    tri_ibo = std::make_shared<IndexBuffer>(tri_indices, sizeof(tri_indices) / sizeof(uint32_t));
+
     VertexBufferLayout tri_layout;
     tri_layout.add_element("position");
+    tri_layout.add_element("color", BufferDataType::Vec4);
 
     tri_vbo->set_layout(tri_layout);
 
     shad = std::make_unique<Shader>(vert, frag);
 
-    tri_vao.set_vertex_buffer(tri_vbo);
+    tri_vao->set_vertex_buffer(tri_vbo);
+    tri_vao->set_index_buffer(tri_ibo);
+
 }
 
 void on_update(float dt) override
@@ -83,8 +104,7 @@ void on_update(float dt) override
     tri_vbo->update(0, vtx);
 
     shad->use();
-    tri_vao.bind();
-    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    Renderer::submit(tri_vao);
 }
 
 GAME_END

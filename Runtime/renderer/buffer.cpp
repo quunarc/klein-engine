@@ -212,17 +212,19 @@ void VertexArray::set_index_buffer(const std::shared_ptr<IndexBuffer>& index_buf
 IndexBuffer::IndexBuffer(std::vector<uint32_t>& indices, uint32_t count, DrawType draw_type)
 {
     auto usage = draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW;
+    m_count = count;
     GLCALL(glCreateBuffers(1, &ibo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, ibo_id));
     GLCALL(glBufferData(GL_ARRAY_BUFFER, count * sizeof(uint32_t), indices.data(), usage));
+    K_DEBUG("Generated Index Buffer: {}", ibo_id);
 }
 
 void IndexBuffer::bind() {
-    GLCALL(glBindBuffer(GL_ARRAY_BUFFER, ibo_id));
+    GLCALL(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo_id));
 }
 
 void IndexBuffer::unbind() {
-    GLCALL(glBindBuffer(GL_ARRAY_BUFFER, 0));
+    GLCALL(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0));
 }
 
 }

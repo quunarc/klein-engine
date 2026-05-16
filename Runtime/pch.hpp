@@ -11,6 +11,9 @@
 #include <functional>
 #include <SDL3/SDL.h>
 
+#include <glm/fwd.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+
 #include <global/macros/build.hpp>
 #include <global/macros/utilities.hpp>
 #include <global/defines.hpp>

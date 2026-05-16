@@ -26,6 +26,9 @@ let
         });
     });
 
+    m_cloc = pkgs.writeShellScriptBin "cloc" ''
+        fd -e hpp -e cpp . ./ --exclude external | xargs wc -l
+    '';
 
     pkgs = import nixpkgs { inherit system; overlays = [ imguiOverlay ]; };
 in
@@ -48,7 +51,7 @@ in
         freetype
 
         # utilities
-        cloc
+        m_cloc
     ];
     shellHook = ''
         echo "Welcome to the devShell!"

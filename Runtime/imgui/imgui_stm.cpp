@@ -53,12 +53,36 @@ void ImGuiSTM::begin()
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
     // ImGui::DockSpaceOverViewport();
-    ImGui::ShowDemoWindow();
+    // ImGui::ShowDemoWindow();
 }
 
 void ImGuiSTM::update()
 {
+    // NOTE: Just a test window, will be replaced later
+    ImGui::Begin("My Window", nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoTitleBar);
+
+    if (ImGui::BeginMenuBar()) {
+
+        if (ImGui::BeginMenu("File")) {
+            if (ImGui::MenuItem("New", "Ctrl+N")) {  }
+            if (ImGui::MenuItem("Open", "Ctrl+O")) {  }
+            if (ImGui::MenuItem("Close", "Escape")) { EventBus::Get().emit(WindowQuitEvent{}); }
+
+            if (ImGui::BeginMenu("Recent Projects")) {
+                ImGui::MenuItem("Project1.exe");
+                ImGui::EndMenu();
+            }
+            ImGui::EndMenu();
+        }
+        if (ImGui::MenuItem("Edit")) {
+            ImGui::EndMenu();
+        }
+        ImGui::EndMenuBar();
+    }
+
+    ImGui::End();
     ImGui::Render();
+
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
