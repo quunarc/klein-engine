@@ -5,10 +5,36 @@ set(engine_target KleinRuntime)
 
 #---------------------------------- FILES -------------------------------------------
 
-file(GLOB_RECURSE   engine_sources      ${source_dir}/*.cpp ${source_dir}/*.c)
-file(GLOB_RECURSE   global_headers      ${source_dir}/global/*.hpp)
+file(GLOB_RECURSE   engine_sources CONFIGURE_DEPENDS    ${source_dir}/*.cpp ${source_dir}/*.c)
+list(FILTER         engine_sources EXCLUDE REGEX        "external/imgui")
+file(GLOB_RECURSE   global_headers                      ${source_dir}/global/*.hpp)
+
+# -------- IMGUI --------
+file(GLOB
+        imgui_sources
+    ${source_dir}/external/imgui/*.c
+    ${source_dir}/external/imgui/*.cpp
+
+    ${source_dir}/external/imgui/backends/imgui_impl_opengl3.cpp
+    ${source_dir}/external/imgui/backends/imgui_impl_sdl3.cpp
+)
+
+file(GLOB_RECURSE
+        imgui_misc_sources
+    ${source_dir}/external/imgui/misc/*.cpp
+)
+
+list(APPEND imgui_sources ${imgui_misc_sources})
+# -----------------------
 
 add_library(${engine_target} SHARED ${engine_sources})
+add_library(imgui_static STATIC ${imgui_sources})
+
+target_include_directories(imgui_static
+    PUBLIC
+        ${source_dir}/external/imgui
+        ${source_dir}/external/imgui/backends
+)
 
 target_include_directories(${engine_target}
     PUBLIC
@@ -18,18 +44,19 @@ target_include_directories(${engine_target}
 )
 
 # ------------------------------- LIBRARIES -----------------------------------------
-#
+
 find_package(SDL3           REQUIRED)
 find_package(OpenGL         REQUIRED)
 find_package(spdlog         REQUIRED)
-find_package(imgui CONFIG   REQUIRED)
+find_package(Freetype       REQUIRED)
 
 target_link_libraries(${engine_target}
     PUBLIC
         SDL3::SDL3
         spdlog::spdlog
         OpenGL::GL
-        imgui::imgui
+        Freetype::Freetype
+        imgui_static
 )
 
 # -----------------------------------------------------------------------------------
