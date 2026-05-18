@@ -16,7 +16,7 @@ Camera Camera::CreateOrthographic(float left, float right, float bottom, float t
 
     cam.m_view      = View(cam.m_position, target, cam.m_up);
     cam.m_projection = Orthographic(left, right, bottom, top);
-    cam.m_view_x_projection = cam.m_view * cam.m_projection;
+    cam.m_view_x_projection = cam.m_projection * cam.m_view;
 
     return cam;
 }
@@ -60,7 +60,7 @@ Camera Camera::CreatePerspective(float fov, float aspect, float nearclip, float 
 }
 
 // alright alright i copy pasted this but i kinda have the idea how this works... ig...
-void Camera::recalculate_view()
+void Camera::recalculate_matrices()
 {
     Mat4 transform = Translate(Mat4(1.0f), m_position) * Rotate(Mat4(1.0f), Radians(m_rotation), Vec3(0, 0, 1));
 

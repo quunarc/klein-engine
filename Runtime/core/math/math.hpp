@@ -35,7 +35,7 @@ FORCE_INLINE glm::mat<C, R, float, Q> Inverse(glm::mat<C, R, float, Q> const& x)
 // Perspective Matrix
 template <typename T>
 FORCE_INLINE Mat4 Perspective(T fovy, T aspect, T near, T far) {
-    return glm::perspective(fovy, aspect, near, far);
+    return glm::perspective(glm::radians(fovy), aspect, near, far);
 }
 
 template <typename T>

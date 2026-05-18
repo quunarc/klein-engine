@@ -34,7 +34,7 @@ public:
     uint                get_height() const      {   return m_window_properties.height; }
     uint32_t            get_bg_color() const    {   return m_window_properties.bg_color; }
 
-    uint32_t&           set_bg_color()          {   return m_window_properties.bg_color; }
+    float&              set_bg_color()          {   return m_window_properties.bg_color; }
 
     void swap_window();
 
@@ -52,7 +52,7 @@ private:
         std::string title;
         uint        width;
         uint        height;
-        uint32_t    bg_color = 0xFFB09E;
+        float       bg_color = 0xFFB09E;
     };
 
 private:

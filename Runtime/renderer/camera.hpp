@@ -26,11 +26,11 @@ public:
     const Vec3&     get_position() const    { return m_position; }
     const float&    get_rotation() const    { return m_rotation; }
 
-    void    set_position(const Vec3& position)      { m_position = position; recalculate_view(); }
-    void    set_rotation(const float& rotation)     { m_rotation = rotation; recalculate_view(); }
+    void    set_position(const Vec3& position)      { m_position = position; recalculate_matrices(); }
+    void    set_rotation(const float& rotation)     { m_rotation = rotation; recalculate_matrices(); }
 
 private:
-    void recalculate_view();
+    void recalculate_matrices();
 
 private:
     // up, right, forward might not be necessary to store and might be removed later

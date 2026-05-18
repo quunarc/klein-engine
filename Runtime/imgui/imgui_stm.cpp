@@ -23,14 +23,14 @@ void ImGuiSTM::init()
     K_INFO("[ImGui] Creating ImGui Context");
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
-    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
-    io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // IF using Docking Branch
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
     io.ConfigViewportsNoAutoMerge = true;
 
     ImFontConfig config;
-    config.OversampleH = 3; // Horizontal oversampling
-    config.OversampleV = 3; // Vertical oversampling (usually 1 is enough)
+    config.OversampleH = 3;
+    config.OversampleV = 3;
     io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", 15.0f, &config);
 
     ImGuiStyle& style = ImGui::GetStyle();
@@ -53,7 +53,15 @@ void ImGuiSTM::begin()
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
     // ImGui::DockSpaceOverViewport();
-    // ImGui::ShowDemoWindow();
+    ImGui::ShowDemoWindow();
+}
+
+static void AlignTextRight(const char* text)
+{
+    int end_spacing = 5;
+    float text_width = ImGui::CalcTextSize(text).x;
+    ImGui::SameLine(ImGui::GetWindowWidth() - text_width - ImGui::GetStyle().ItemSpacing.x - end_spacing);
+    ImGui::Text("%s", text);
 }
 
 void ImGuiSTM::update()
@@ -77,6 +85,9 @@ void ImGuiSTM::update()
         if (ImGui::MenuItem("Edit")) {
             ImGui::EndMenu();
         }
+
+        AlignTextRight("Editor");
+
         ImGui::EndMenuBar();
     }
 
