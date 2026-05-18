@@ -1,49 +1,46 @@
 #pragma once
+#include "math_types.hpp"
 #include <glm/fwd.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
 namespace Klein::Math {
 
-// Template majik
-template <int C, int R, typename T = float>
-using Matrix = glm::mat<C, R, T, glm::defaultp>;
-
-// Template majik 2
-template <int L, typename T = float>
-using Vector = glm::vec<L, T, glm::defaultp>;
-
-using Vec4 = Vector<4>;
-using Vec3 = Vector<3>;
-using Vec2 = Vector<2>;
-using Vec1 = Vector<1>;
-
-using Mat4 = Matrix<4,4>;
-using Mat3 = Matrix<3,3>;
-using Mat2 = Matrix<2,2>;
-using Mat1 = Matrix<1,1>;
+FORCE_INLINE float Radians(float angle) {
+    return glm::radians(angle);
+}
 
 // Dot product
-template <glm::length_t L, typename T, glm::qualifier Q>
-FORCE_INLINE T Dot(glm::vec<L, T, Q> const& a, glm::vec<L, T, Q> const& b) {
+template <glm::length_t L, glm::qualifier Q>
+FORCE_INLINE float Dot(glm::vec<L, float, Q> const& a, glm::vec<L, float, Q> const& b) {
     return glm::dot(a, b);
 }
 
 // Normalize
-template <glm::length_t L, typename T, glm::qualifier Q>
-FORCE_INLINE glm::vec<L, T, Q> Normalize(glm::vec<L, T, Q> const& v) {
+template <glm::length_t L, glm::qualifier Q>
+FORCE_INLINE glm::vec<L, float, Q> Normalize(glm::vec<L, float, Q> const& v) {
     return glm::normalize(v);
 }
 
 // Cross Product
-template <typename T, glm::qualifier Q>
-FORCE_INLINE glm::vec<3, T, Q> Cross(glm::vec<3, T, Q> const& x, glm::vec<3, T, Q> const& y) {
+template <glm::qualifier Q>
+FORCE_INLINE glm::vec<3, float, Q> Cross(glm::vec<3, float, Q> const& x, glm::vec<3, float, Q> const& y) {
     return glm::cross(x, y);
+}
+
+template <glm::length_t C, glm::length_t R, glm::qualifier Q>
+FORCE_INLINE glm::mat<C, R, float, Q> Inverse(glm::mat<C, R, float, Q> const& x) {
+    return glm::inverse(x);
 }
 
 // Perspective Matrix
 template <typename T>
 FORCE_INLINE Mat4 Perspective(T fovy, T aspect, T near, T far) {
-    return glm::perspective(fovy, aspect, near, far);
+    return glm::perspective(glm::radians(fovy), aspect, near, far);
+}
+
+template <typename T>
+FORCE_INLINE Mat4 Orthographic(T left, T right, T bottom, T up, T znear = -1.0f, T zfar = 1.0f) {
+    return glm::ortho(left, right, bottom, up, znear, zfar);
 }
 
 // Linearly interpolate between two vectors
@@ -72,10 +69,19 @@ FORCE_INLINE Mat4 View(Vec3 cameraPos, Vec3 cameraFront, Vec3 cameraUp) {
 FORCE_INLINE Mat4 Translate(const Mat4& m, const Vec3& v) {
     return glm::translate(m, v);
 }
+FORCE_INLINE Mat4 Translate(const Vec3& v) {
+    return glm::translate(Mat4(1.0f), v);
+}
 
 // Rotate about the third vector axis
 FORCE_INLINE Mat4 Rotate(const Mat4& m, float angleRadians, const Vec3& axis) {
     return glm::rotate(m, angleRadians, axis);
+}
+FORCE_INLINE Mat4 Rotate(float angleRadians, const Vec3& axis) {
+    return glm::rotate(Mat4(1.0f), angleRadians, axis);
+}
+FORCE_INLINE Mat4 Rotate(float angleRadians) {
+    return glm::rotate(Mat4(1.0f), angleRadians, Vec3(0.0f,0.0f,1.0f));
 }
 
 FORCE_INLINE Mat4 Scale(const Mat4& m, const Vec3& v) {

@@ -13,5 +13,5 @@ project_directory = ''
 [metadata]
 engine_name = "Klein Engine"
 renderer_name = "Civita"
-renderer_version = 0.1      # Hardcoded Vertex Buffers Layout
-version = '0.0.7'           # Renderer
+renderer_version = 0.2
+version = '0.0.8'           # Renderer : Camera

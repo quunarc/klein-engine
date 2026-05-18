@@ -2,12 +2,15 @@
 #include <string>
 
 #include "shader_loader.hpp"
+#include "core/math/math_types.hpp"
 #include <platform/logger.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 namespace Klein
 {
 
 using namespace FileSystem;
+using namespace Math;
 
 // file based shader loading
 Shader::Shader(fs::path vertex_path, fs::path fragment_path)
@@ -191,8 +194,126 @@ Shader::Shader(std::string_view vertex_source, std::string_view fragment_source)
     glDetachShader(program, fragmentShader);
 }
 
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// METHODS
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 void Shader::use() {
     glUseProgram(m_shaderid);
+}
+
+void Shader::set(const std::string& name, bool value)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform1i(location, value ? 1 : 0);
+}
+
+void Shader::set(const std::string& name, int value)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform1i(location, value);
+}
+
+void Shader::set(const std::string& name, int v1, int v2)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform2i(location, v1, v2);
+}
+
+void Shader::set(const std::string& name, int v1, int v2, int v3)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform3i(location, v1, v2, v3);
+}
+
+void Shader::set(const std::string& name, int v1, int v2, int v3, int v4)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform4i(location, v1, v2, v3, v4);
+}
+
+void Shader::set(const std::string& name, uint32_t value)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform1ui(location, value);
+}
+
+void Shader::set(const std::string& name, uint32_t v1, uint32_t v2)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform2ui(location, v1, v2);
+}
+
+void Shader::set(const std::string& name, uint32_t v1, uint32_t v2, uint32_t v3)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform3ui(location, v1, v2, v3);
+}
+
+void Shader::set(const std::string& name, uint32_t v1, uint32_t v2, uint32_t v3, uint32_t v4)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform4ui(location, v1, v2, v3, v4);
+}
+
+void Shader::set(const std::string& name, float value)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform1f(location, value);
+}
+
+void Shader::set(const std::string& name, float v1, float v2)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform2f(location, v1, v2);
+}
+
+void Shader::set(const std::string& name, float v1, float v2, float v3)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform3f(location, v1, v2, v3);
+}
+
+void Shader::set(const std::string& name, float v1, float v2, float v3, float v4)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform4f(location, v1, v2, v3, v4);
+}
+
+void Shader::set(const std::string& name, const glm::vec2& vector)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform2fv(location, 1, glm::value_ptr(vector));
+}
+
+void Shader::set(const std::string& name, const glm::vec3& vector)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform3fv(location, 1, glm::value_ptr(vector));
+}
+
+void Shader::set(const std::string& name, const glm::vec4& vector)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform4fv(location, 1, glm::value_ptr(vector));
+}
+
+void Shader::set(const std::string& name, const glm::mat2& matrix)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniformMatrix2fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
+}
+
+void Shader::set(const std::string& name, const glm::mat3& matrix)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniformMatrix3fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
+}
+
+void Shader::set(const std::string& name, const glm::mat4& matrix)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
 }
 
 }

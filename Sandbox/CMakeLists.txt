@@ -2,8 +2,6 @@ project(KleinGame)
 
 set(game_target KleinGame)
 
-#---------------------------------- FILES -------------------------------------------
-
 file(GLOB_RECURSE sandbox_sources src/*.cpp)
 
 add_executable(${game_target} ${sandbox_sources})

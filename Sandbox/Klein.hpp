@@ -1,16 +1,31 @@
 #pragma once
 #include <engine/engine.hpp>
+
+// Core
 #include <core/math/math.hpp>
+#include <core/math/math.hpp>
+#include <core/math/math_io.hpp>
+#include <core/time/time.hpp>
+#include <core/time/timer_manager.hpp>
 #include <core/config.hpp>
 #include <core/window.hpp>
 #include <core/sandbox.hpp>
 #include <core/entry.hpp>
 #include <core/input.hpp>
-#include <core/time/time.hpp>
-#include <core/time/timer_manager.hpp>
+
+// Event
 #include <events/window_events.hpp>
 #include <events/event.hpp>
 #include <events/event_bus.hpp>
+
+// Renderer
+#include <renderer/shader_loader.hpp>
+#include <renderer/debug.hpp>
+#include <renderer/buffer.hpp>
+#include <renderer/renderer.hpp>
+#include <renderer/camera.hpp>
+
+// Platform
 #include <platform/logger.hpp>
 #include <platform/filesystem.hpp>
-#include <renderer/shader_loader.hpp>
+

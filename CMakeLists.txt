@@ -12,7 +12,7 @@ set(ColourReset "${Esc}[m")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ---------------------------- PROGRAM DETECTION -----------------------------------
-#
+
 find_program(MOLD_EXECUTABLE mold)
 
 # Use the mold linker

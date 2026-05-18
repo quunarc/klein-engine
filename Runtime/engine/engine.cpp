@@ -134,7 +134,7 @@ void Engine::setup_metadata()
 ////////////////////////////// EVENTS //////////////////////////////////
 
 void Engine::on_window_resize(const WindowResizedEvent& e) {
-    K_INFO("Window size changed to {}x{}", e.m_width, e.m_height);
+    glViewport(0, 0, e.m_width, e.m_height);
 }
 
 void Engine::on_window_quit(const WindowQuitEvent&) {

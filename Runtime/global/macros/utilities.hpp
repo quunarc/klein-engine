@@ -2,7 +2,7 @@
         Class(const Class&) = delete;                                                               \
         Class& operator=(const Class&) = delete;
 
-#define REGISTER_GAME(x)                                                                         \
+#define REGISTER_GAME(x)                                                                            \
         std::unique_ptr<Klein::Sandbox> Klein::CreateSandbox() { return std::make_unique<x>(); }
 
 #define GAME_BEGIN(name) class name : public Klein::Sandbox {
@@ -21,8 +21,8 @@
 
 // Color Operations
 //
-#define K_RGBA_256(r, g, b, a) (r) / 255.0f, (g) / 255.0f, (b) / 255.0f, (a) / 255.0f
-#define K_RGB_256(r, g, b) (r) / 255.0f, (g) / 255.0f, (b) / 255.0f, 1.0f
+#define K_256_RGBA(r, g, b, a) (r) / 255.0f, (g) / 255.0f, (b) / 255.0f, (a) / 255.0f
+#define K_256_RGB(r, g, b) (r) / 255.0f, (g) / 255.0f, (b) / 255.0f, 1.0f
 
 #define K_HEX_RGBA(hex) \
     ((float)((hex >> 24) & 0xFF) / 255.0f), \

@@ -1,44 +1,45 @@
 #include <Klein.hpp>
 
-#include "renderer/debug.hpp"
-#include "renderer/buffer.hpp"
-#include "renderer/renderer.hpp"
-#include <core/math/math.hpp>
-
 using namespace Klein;
-
 using namespace Math;
 
 GAME_BEGIN(Game)
 
-// std::vector<Vertex> vertices = {
-//     {{-0.5f, -0.5f, 0.0f}}, // 0: Bottom-left
-//     {{ 0.5f, -0.5f, 0.0f}}, // 1: Bottom-right
-//     {{-0.5f,  0.5f, 0.0f}}, // 2: Top-left
-//     // {{ 0.5f,  0.5f, 0.0f}}  // 3: Top-right
-// };
-//
+private:
+
 std::vector<float> vertices = {
     -0.5f, -0.5f, 0.0f, K_HEX_RGBA(0xa5f2d1),
      0.5f, -0.5f, 0.0f, K_HEX_RGBA(0x11f182),
     -0.5f,  0.5f, 0.0f, K_HEX_RGBA(0xe3a6da),
 };
 
-std::vector<uint32_t> tri_indices = { 1, 0, 2};
+float camera_posx{0.0f};
+float angle_to_rotate{0.0f};
+
+Mat4 rotater{1.0f};
+
+std::vector<uint32_t> tri_indices = { 1, 0, 2 };
 
 std::shared_ptr<IndexBuffer> tri_ibo;
 std::shared_ptr<VertexArray> tri_vao;
 std::shared_ptr<VertexBuffer> tri_vbo;
-std::unique_ptr<Shader> shad;
+std::shared_ptr<Shader> shad;
+
+Camera player_cam;
+
+Engine& engine = Engine::Get();
+Input& input = engine.get_input();
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+public:
 
 void on_create() override
 {
-    Engine& engine = Engine::Get();
     std::cout << "Game has been created!!!\n";
 
     // Timer showcase : changing background colors
-    std::vector<uint32_t> color_list = { 0xe5f5ab, 0xa5f2d1, 0xa0c1f2, 0xbba4e0, 0xe3a6da, 0xe09494};
-    Timer& t1 = engine.get_timer_manager().create_timer(2.0f, [colors = std::move(color_list), &engine]() {
+    std::vector<float> color_list = { 0xe5f5ab, 0xa5f2d1, 0xa0c1f2, 0xbba4e0, 0xe3a6da, 0xe09494};
+    Timer& t1 = engine.get_timer_manager().create_timer(2.0f, [colors = std::move(color_list), this]() {
 
         static int color_index = 0;
         engine.get_window().set_bg_color() = colors[ color_index % colors.size()];
@@ -47,6 +48,7 @@ void on_create() override
     }, TimerMode::Repeat);
 
     Renderer::init();
+    player_cam = Camera::CreateOrthographic(-1.6f, 1.6f, -0.9f, 0.9f);
 
     //---------------------
 
@@ -55,11 +57,14 @@ void on_create() override
         layout (location = 0) in vec3 aPos; // Input vertex data from CPU
         layout (location = 1) in vec4 aColor;
 
+        uniform mat4 view_proj;
+        uniform mat4 rotater;
+
         out vec4 oColor;
 
         void main() {
             // Transform local vertex position to screen space
-            gl_Position = vec4(aPos, 1.0);
+            gl_Position = view_proj * rotater * vec4(aPos, 1.0);
             oColor = aColor;
         }
     )";
@@ -91,22 +96,50 @@ void on_create() override
 
     tri_vao->set_vertex_buffer(tri_vbo);
     tri_vao->set_index_buffer(tri_ibo);
-
 }
 
 void on_update(float dt) override
 {
-    if (Engine::Get().get_input().is_key_pressed_once(Key::C))
+    if (input.is_key_pressed_once(Key::C))
         Engine::Get().get_timer_manager().get_timer(1).stop();
 
-    float time = sin(SDL_GetTicks() / 1000.0f);
-    std::vector<float> vtx = {-0.5f * time, -0.5f * time, 0.0f * time};
-    tri_vbo->update(0, vtx);
+    // float time = sin(SDL_GetTicks() / 1000.0f);
+    // std::vector<float> vtx = {-0.5f * time, -0.5f * time, 0.0f * time};
+    // tri_vbo->update(0, vtx);
+
+    angle_to_rotate += 0.005f;
+
+    rotater = Rotate(angle_to_rotate, {1.0f, 1.0f, 1.0f});
+    rotater = Scale(rotater, {1 + 0.5 * sin(angle_to_rotate), 1 + 0.5 * sin(angle_to_rotate), 1 + 0.5 * sin(angle_to_rotate)});
+
+    move_camera(dt);
+
+    Renderer::begin_scene(player_cam);
 
     shad->use();
-    Renderer::submit(tri_vao);
+    shad->set("rotater", rotater);
+    Renderer::submit(shad, tri_vao);
+
+    Renderer::end_scene();
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+private:
+
+void move_camera(float dt)
+{
+    if (input.is_key_pressed(Key::A)) {
+        camera_posx -= 0.2f * dt * 5;
+    }
+
+    if (input.is_key_pressed(Key::D)) {
+        camera_posx += 0.2f * dt * 5;
+    }
+
+    player_cam.set_position({camera_posx, 0.0f, 0.0f});
 }
 
 GAME_END
+
 
 REGISTER_GAME(Game)
