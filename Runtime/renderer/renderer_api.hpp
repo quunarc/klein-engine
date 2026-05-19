@@ -6,6 +6,12 @@ namespace Klein
 
 class VertexArray;
 
+enum class Backend
+{
+    None = 0,
+    OpenGL
+};
+
 class RendererAPI
 {
 public:
@@ -17,6 +23,12 @@ public:
     virtual void clear_buffer() = 0;
 
     virtual void draw_indexed(const Ref<VertexArray>&, uint32_t index_count = 0) = 0;
+
+    inline static Backend   get_backend()                   { return backend_type; }
+    inline static void      set_backend(Backend backend)    { backend_type = backend; }
+
+private:
+    static Backend backend_type;
 
 };
 

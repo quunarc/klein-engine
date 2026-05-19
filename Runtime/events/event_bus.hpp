@@ -6,7 +6,7 @@
 
 namespace Klein {
 
-using ListenerID = uint64;
+using ListenerID = uint64_t;
 
 #define BIND_FN(x) std::bind(&x, this, std::placeholders::_1)
 

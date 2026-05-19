@@ -1,4 +1,5 @@
 #include "renderer.hpp"
+#include "platform/logger.hpp"
 #include "renderer/buffer.hpp"
 #include <renderer/opengl/gl_renderer_api.hpp>
 #include <renderer/shader_loader.hpp>
@@ -10,10 +11,23 @@ namespace Klein
 Uptr<RendererAPI> Renderer::s_rapi = nullptr;
 Math::Mat4 Renderer::camera_view_proj = Math::Mat4(1.0f);
 
-void Renderer::init()
+void Renderer::init(Backend backend)
 {
-    s_rapi = std::make_unique<GLRendererAPI>();
-    s_rapi->init();
+    RendererAPI::set_backend(backend);
+
+    switch (backend)
+    {
+        case Backend::OpenGL:
+            s_rapi = std::make_unique<GLRendererAPI>();
+            break;
+
+        case Backend::None:
+            K_CRITICAL("Cannot initialize Renderer with no Backend!");
+            std::terminate();
+            break;
+    }
+
+    if (s_rapi) s_rapi->init();
 }
 
 void Renderer::begin_scene(Camera& camera)
