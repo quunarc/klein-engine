@@ -7,7 +7,7 @@ set(engine_target KleinRuntime)
 
 file(GLOB_RECURSE   engine_sources CONFIGURE_DEPENDS    ${source_dir}/*.cpp ${source_dir}/*.c)
 list(FILTER         engine_sources EXCLUDE REGEX        "external/imgui")
-file(GLOB_RECURSE   global_headers                      ${source_dir}/global/*.hpp)
+file(GLOB_RECURSE   global_headers CONFIGURE_DEPENDS    ${source_dir}/global/*.hpp)
 
 # -------- IMGUI --------
 file(GLOB
@@ -25,10 +25,11 @@ file(GLOB_RECURSE
 )
 
 list(APPEND imgui_sources ${imgui_misc_sources})
+
+add_library(imgui_static        STATIC  ${imgui_sources})
 # -----------------------
 
-add_library(${engine_target} SHARED ${engine_sources})
-add_library(imgui_static STATIC ${imgui_sources})
+add_library(${engine_target}    SHARED  ${engine_sources})
 
 target_include_directories(imgui_static
     PUBLIC

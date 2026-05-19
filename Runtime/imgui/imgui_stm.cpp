@@ -10,9 +10,34 @@
 #include <events/event.hpp>
 #include <events/event_bus.hpp>
 #include <core/time/time.hpp>
+#include <fstream>
 
 namespace Klein
 {
+
+// NOTE: These two functions need to go the files of their domain
+int parseLine(char* line){
+    int i = strlen(line);
+    const char* p = line;
+    while (*p <'0' || *p > '9') p++;
+    line[i-3] = '\0';
+    i = atoi(p);
+    return i;
+}
+int get_ram_usage(){
+    FILE* file = fopen("/proc/self/status", "r");
+    int result = -1;
+    char line[128];
+
+    while (fgets(line, 128, file) != NULL){
+        if (strncmp(line, "VmSize:", 7) == 0){
+            result = parseLine(line);
+            break;
+        }
+    }
+    fclose(file);
+    return result;
+}
 
 void ImGuiSTM::init()
 {
@@ -58,16 +83,24 @@ void ImGuiSTM::begin()
 
 static void AlignTextRight(const char* text)
 {
-    int end_spacing = 5;
+    int end_spacing = 9;
     float text_width = ImGui::CalcTextSize(text).x;
     ImGui::SameLine(ImGui::GetWindowWidth() - text_width - ImGui::GetStyle().ItemSpacing.x - end_spacing);
     ImGui::Text("%s", text);
 }
 
+namespace {
+
+bool show_style = false;
+bool no_move = true;
+int window_flags = ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoTitleBar;
+
+}
+
 void ImGuiSTM::update()
 {
     // NOTE: Just a test window, will be replaced later
-    ImGui::Begin("My Window", nullptr, ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoTitleBar);
+    ImGui::Begin("My Window", nullptr, window_flags);
 
     if (ImGui::BeginMenuBar()) {
 
@@ -90,6 +123,17 @@ void ImGuiSTM::update()
 
         ImGui::EndMenuBar();
     }
+
+    ImGui::Checkbox("Show Style Editor", &show_style);
+    if (show_style) {
+        ImGui::Begin("Style Editor", &show_style);
+        ImGui::ShowStyleEditor();
+        ImGui::End();
+    }
+    ImGui::Checkbox("No Move", &no_move);
+    if (no_move) window_flags |= ImGuiWindowFlags_NoMove;
+    ImGui::Separator();
+    ImGui::Text("RAM Usage: %dMB", get_ram_usage() / 10240);
 
     ImGui::End();
     ImGui::Render();

@@ -39,7 +39,7 @@ void on_create() override
 
     // Timer showcase : changing background colors
     std::vector<float> color_list = { 0xe5f5ab, 0xa5f2d1, 0xa0c1f2, 0xbba4e0, 0xe3a6da, 0xe09494};
-    Timer& t1 = engine.get_timer_manager().create_timer(2.0f, [colors = std::move(color_list), this]() {
+    Timer& t1 = engine.get_timer_manager().create_timer(0.5f, [colors = std::move(color_list), this]() {
 
         static int color_index = 0;
         engine.get_window().set_bg_color() = colors[ color_index % colors.size()];
