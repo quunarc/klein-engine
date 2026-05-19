@@ -47,7 +47,7 @@ public:
     void change_rotating_log_file(std::string&);
 
 private:
-    std::shared_ptr<spdlog::logger> klogger;
+    Ref<spdlog::logger> klogger;
     std::filesystem::path           log_file_rotating;
 };
 

@@ -17,12 +17,12 @@ public:
     static void begin_scene(Camera& camera);
     static void end_scene();
 
-    static void submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>&);
+    static void submit(const Ref<Shader>& shader, const Ref<VertexArray>&);
 
     static RendererAPI&     get_api()   { return *s_rapi; }
 
 private:
-    static std::unique_ptr<RendererAPI> s_rapi;
+    static Uptr<RendererAPI> s_rapi;
     static Math::Mat4 camera_view_proj;
 
 };

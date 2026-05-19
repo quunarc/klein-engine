@@ -41,7 +41,7 @@ public:
 private:
     TimerManager() = default;
 
-    std::unordered_map<TimerID, std::unique_ptr<Timer>> m_timers;
+    std::unordered_map<TimerID, Uptr<Timer>> m_timers;
 };
 
 }

@@ -65,7 +65,7 @@ void Engine::init()
     K_INFO("Engine Started in: {:.2f}ms", engine_start_timer.elapsed_time_ms());
 }
 
-void Engine::run(std::unique_ptr<Sandbox> sandbox)
+void Engine::run(Uptr<Sandbox> sandbox)
 {
     bool& running = m_window->running;
 

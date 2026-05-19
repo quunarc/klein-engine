@@ -3,7 +3,7 @@
 namespace Klein {
 
 class Sandbox;
-extern std::unique_ptr<Sandbox> CreateSandbox();
+extern Uptr<Sandbox> CreateSandbox();
 
 }
 

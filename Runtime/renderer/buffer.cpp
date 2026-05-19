@@ -116,7 +116,7 @@ void VertexArray::unbind() const {
     GLCALL(glBindVertexArray(0));
 }
 
-void VertexArray::set_vertex_buffer(const std::shared_ptr<VertexBuffer>& vertex_buffer)
+void VertexArray::set_vertex_buffer(const Ref<VertexBuffer>& vertex_buffer)
 {
     GLCALL(glBindVertexArray(vao_id));
     vertex_buffer->bind();
@@ -199,7 +199,7 @@ void VertexArray::set_vertex_buffer(const std::shared_ptr<VertexBuffer>& vertex_
 
 }
 
-void VertexArray::set_index_buffer(const std::shared_ptr<IndexBuffer>& index_buffer)
+void VertexArray::set_index_buffer(const Ref<IndexBuffer>& index_buffer)
 {
     glBindVertexArray(vao_id);
     index_buffer->bind();

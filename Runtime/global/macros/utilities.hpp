@@ -3,7 +3,7 @@
         Class& operator=(const Class&) = delete;
 
 #define REGISTER_GAME(x)                                                                            \
-        std::unique_ptr<Klein::Sandbox> Klein::CreateSandbox() { return std::make_unique<x>(); }
+        Uptr<Klein::Sandbox> Klein::CreateSandbox() { return std::make_unique<x>(); }
 
 #define GAME_BEGIN(name) class name : public Klein::Sandbox {
 #define GAME_END };

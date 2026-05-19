@@ -13,7 +13,7 @@ namespace Klein {
 Input::Input()
 {
     // EventBus::Get().add_listener<KeyPressedEvent>(BIND_FN(Input::on_key_pressed));
-    EventBus::Get().add_listener<KeyPressedEvent>([](const KeyPressedEvent& e) { K_INFO("Pressing key {}", keycode_to_string((int)e.get_keycode())); });
+    // EventBus::Get().add_listener<KeyPressedEvent>([](const KeyPressedEvent& e) { K_INFO("Pressing key {}", keycode_to_string((int)e.get_keycode())); });
     // EventBus::Get().add_listener<KeyReleasedEvent>(BIND_FN(Input::on_key_released));
     EventBus::Get().add_listener<MouseMovedEvent>(BIND_FN(Input::on_mouse_moved));
 }
@@ -32,7 +32,7 @@ void Input::poll_events()
         event_bus.emit(SDLGeneralEvent{e});
 
         if (e.type == SDL_EVENT_KEY_DOWN) {
-            // keystate_curr[static_cast<Key>(e.key.scancode)] = true;
+            keystate_curr[static_cast<Key>(e.key.scancode)] = true;
             event_bus.emit(KeyPressedEvent{static_cast<Key>(e.key.scancode)});
         }
         if (e.type == SDL_EVENT_KEY_UP) {
