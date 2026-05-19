@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -euo pipefail
 
 # haha colors
@@ -96,12 +97,18 @@ echo -e "${Magenta}════════════════════�
 # Start timer
 SECONDS=0
 
-echo -e "${Cyan}-- Configuring CMake...${Color_Off}"
-if ! cmake .. "$debug_flag" -DCMAKE_BUILD_TYPE="$build_type"; then
-    echo -e "${Red}XX CMake configuration failed${Color_Off}"
-    exit 1
+# --- SMART CONFIGURATION CHECK ---
+# Only run cmake .. if the build system hasn't been configured yet
+if [ ! -f "CMakeCache.txt" ]; then
+    echo -e "${Cyan}-- Configuring CMake (First time setup)...${Color_Off}"
+    if ! cmake .. "$debug_flag" -DCMAKE_BUILD_TYPE="$build_type"; then
+        echo -e "${Red}XX CMake configuration failed${Color_Off}"
+        exit 1
+    fi
+    echo -e "${Green}-- Configuration complete${Color_Off}\n"
+else
+    echo -e "${Yellow}-- Skipping CMake configuration (Using cached build files)...${Color_Off}\n"
 fi
-echo -e "${Green}-- Configuration complete${Color_Off}\n"
 
 # Build
 echo -e "${Cyan}-- Building project...${Color_Off}"

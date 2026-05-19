@@ -12,7 +12,7 @@ public:
         return instance;
     }
 
-    Timer& create_timer(float duration, std::function<void()> on_complete, TimerMode mode = TimerMode::OneShot)
+    Timer& create_timer(float duration, const std::function<void()>& on_complete, TimerMode mode = TimerMode::OneShot)
     {
         auto timer = std::make_unique<Timer>(duration, on_complete, mode);
         Timer* ptr = timer.get(); // Return raw pointer for the user to keep track of if they want
