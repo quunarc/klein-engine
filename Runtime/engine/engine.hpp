@@ -38,7 +38,7 @@ public:
     inline MetaData&    get_metadata()      { return m_metadata; }
 
     void init();
-    void run(std::unique_ptr<Klein::Sandbox>);
+    void run(Uptr<Klein::Sandbox>);
     void set_fps(uint8_t);
 
 public:
@@ -60,11 +60,11 @@ private:
     void on_window_quit(const WindowQuitEvent& e);
 
 private:
-    std::unique_ptr<Config>     m_engine_config;
-    std::unique_ptr<Window>     m_window;
-    std::unique_ptr<Input>      m_input;
-    std::unique_ptr<Time>       m_time;
-    std::unique_ptr<ImGuiSTM>   m_imgui;
+    Uptr<Config>     m_engine_config;
+    Uptr<Window>     m_window;
+    Uptr<Input>      m_input;
+    Uptr<Time>       m_time;
+    Uptr<ImGuiSTM>   m_imgui;
 
     MetaData m_metadata;
 

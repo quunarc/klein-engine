@@ -79,21 +79,21 @@ public:
 
     inline uint32_t    get_id()    { return vao_id; }
 
-    inline const std::vector<std::shared_ptr<VertexBuffer>> get_vertex_buffers() const  { return m_vertex_buffers; }
-    inline const std::shared_ptr<IndexBuffer>&              get_index_buffer() const    { return m_index_buffer; }
+    inline const std::vector<Ref<VertexBuffer>> get_vertex_buffers() const  { return m_vertex_buffers; }
+    inline const Ref<IndexBuffer>&              get_index_buffer() const    { return m_index_buffer; }
 
     void bind() const;
     void unbind() const;
 
-    void set_vertex_buffer(const std::shared_ptr<VertexBuffer>&);
-    void set_index_buffer(const std::shared_ptr<IndexBuffer>&);
+    void set_vertex_buffer(const Ref<VertexBuffer>&);
+    void set_index_buffer(const Ref<IndexBuffer>&);
 
 private:
     uint32_t vao_id;
     uint32_t vbo_index;
 
-    std::vector<std::shared_ptr<VertexBuffer>>  m_vertex_buffers;
-    std::shared_ptr<IndexBuffer>                m_index_buffer;
+    std::vector<Ref<VertexBuffer>>  m_vertex_buffers;
+    Ref<IndexBuffer>                m_index_buffer;
 
 };
 

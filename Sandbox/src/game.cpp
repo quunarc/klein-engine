@@ -20,10 +20,10 @@ Mat4 rotater{1.0f};
 
 std::vector<uint32_t> tri_indices = { 1, 0, 2 };
 
-std::shared_ptr<IndexBuffer> tri_ibo;
-std::shared_ptr<VertexArray> tri_vao;
-std::shared_ptr<VertexBuffer> tri_vbo;
-std::shared_ptr<Shader> shad;
+Ref<IndexBuffer> tri_ibo;
+Ref<VertexArray> tri_vao;
+Ref<VertexBuffer> tri_vbo;
+Ref<Shader> shad;
 
 Camera player_cam;
 

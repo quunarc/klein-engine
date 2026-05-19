@@ -5,9 +5,9 @@
 
 namespace Klein {
 
-std::unique_ptr<Window> Window::CreateWindow(WindowCreationSpec&& spec) {
+Uptr<Window> Window::CreateWindow(WindowCreationSpec&& spec) {
     // Since the constructor is private we will just give it the raw pointer
-    return std::unique_ptr<Window>(new Window(std::move(spec)));
+    return Uptr<Window>(new Window(std::move(spec)));
 }
 
 Window::Window(WindowCreationSpec&& spec)

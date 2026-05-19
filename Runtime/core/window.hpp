@@ -24,7 +24,7 @@ struct WindowCreationSpec
 class Window
 {
 public:
-    static std::unique_ptr<Window> CreateWindow(WindowCreationSpec&&);
+    static Uptr<Window> CreateWindow(WindowCreationSpec&&);
 
     SDL_Window*         get_sdl_window_ptr()    {   return m_sdl_window.get(); }
     SDL_GLContext       get_sdl_gl_context()    {   return m_sdl_glcontext; }
