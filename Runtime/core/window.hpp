@@ -15,8 +15,8 @@ struct SDL_WindowDeleter {
 struct WindowCreationSpec
 {
     std::string  title;
-    uint width;
-    uint height;
+    uint32_t width;
+    uint32_t height;
 
     WindowCreationSpec(std::string title, int width, int height) : title(title), width(width), height(height) {}
 };
@@ -30,8 +30,8 @@ public:
     SDL_GLContext       get_sdl_gl_context()    {   return m_sdl_glcontext; }
 
     const std::string&  get_title() const       {   return m_window_properties.title; }
-    uint                get_width() const       {   return m_window_properties.width; }
-    uint                get_height() const      {   return m_window_properties.height; }
+    uint32_t                get_width() const       {   return m_window_properties.width; }
+    uint32_t                get_height() const      {   return m_window_properties.height; }
     uint32_t            get_bg_color() const    {   return m_window_properties.bg_color; }
 
     float&              set_bg_color()          {   return m_window_properties.bg_color; }
@@ -50,8 +50,8 @@ private:
     struct WindowProperties
     {
         std::string title;
-        uint        width;
-        uint        height;
+        uint32_t        width;
+        uint32_t        height;
         float       bg_color = 0xFFB09E;
     };
 

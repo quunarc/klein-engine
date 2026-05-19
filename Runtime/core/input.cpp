@@ -50,7 +50,7 @@ void Input::poll_events()
             event_bus.emit(WindowQuitEvent{});
         }
         if (e.type == SDL_EVENT_WINDOW_RESIZED) {
-            event_bus.emit(WindowResizedEvent{(uint)e.window.data1, (uint)e.window.data2});
+            event_bus.emit(WindowResizedEvent{(uint32_t)e.window.data1, (uint32_t)e.window.data2});
         }
     }
 
