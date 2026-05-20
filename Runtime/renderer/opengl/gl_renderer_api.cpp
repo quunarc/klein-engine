@@ -24,7 +24,7 @@ void GLRendererAPI::clear_buffer() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void GLRendererAPI::draw_indexed(const Ref<VertexArray>& vtx_array, uint32_t)
+void GLRendererAPI::draw_elements(const Ref<VertexArray>& vtx_array, uint32_t)
 {
     glDrawElements(GL_TRIANGLES, vtx_array->get_index_buffer()->get_count(), GL_UNSIGNED_INT, nullptr);
 }

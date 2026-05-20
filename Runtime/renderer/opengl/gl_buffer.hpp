@@ -75,7 +75,6 @@ private:
     uint32_t vao_id;
     uint32_t vbo_index;
 
-    // NOTE: careful here
     std::vector<Ref<VertexBuffer>>  m_vertex_buffers;
     Ref<IndexBuffer>                m_index_buffer;
 

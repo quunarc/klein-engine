@@ -45,7 +45,7 @@ void Renderer::submit(const Ref<Shader>& shader, const Ref<VertexArray>& vtx_arr
     vtx_array->bind();
     shader->use();
     shader->set("view_proj", camera_view_proj);
-    s_rapi->draw_indexed(vtx_array);
+    s_rapi->draw_elements(vtx_array);
 }
 
 }
