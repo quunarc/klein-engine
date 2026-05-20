@@ -92,7 +92,7 @@ void on_create() override
 
     tri_vbo->set_layout(tri_layout);
 
-    shad = std::make_unique<Shader>(vert, frag);
+    shad = MakeUptr<Shader>(vert, frag);
 
     tri_vao->set_vertex_buffer(tri_vbo);
     tri_vao->set_index_buffer(tri_ibo);

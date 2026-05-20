@@ -18,7 +18,7 @@ void Renderer::init(Backend backend)
     switch (backend)
     {
         case Backend::OpenGL:
-            s_rapi = std::make_unique<GLRendererAPI>();
+            s_rapi = MakeUptr<GLRendererAPI>();
             break;
 
         case Backend::None:

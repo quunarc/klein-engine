@@ -36,7 +36,7 @@ Engine::~Engine() = default;
 
 void Engine::init()
 {
-    m_engine_config = std::make_unique<Config>("engine.toml");
+    m_engine_config = MakeUptr<Config>("engine.toml");
 
     init_logger();
 
@@ -53,8 +53,8 @@ void Engine::init()
 
     m_imgui->init();
 
-    m_input = std::make_unique<Input>();
-    m_time = std::make_unique<Time>();
+    m_input = MakeUptr<Input>();
+    m_time = MakeUptr<Time>();
 
     // std::bind converts a function of N args to few so that it can be passed to someone expecting only one argument. in this case std::function
     get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::on_window_resize));
