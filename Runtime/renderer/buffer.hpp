@@ -25,28 +25,22 @@ class VertexBuffer
 {
 public:
     VertexBuffer() = default;
-    VertexBuffer(uint32_t size, DrawType = DrawType::STATIC);
-    VertexBuffer(std::vector<float>&, DrawType = DrawType::STATIC);
-    VertexBuffer(std::vector<Vertex>&, DrawType = DrawType::STATIC);
-    ~VertexBuffer();
+    virtual ~VertexBuffer() = default;
+
+    static Ref<VertexBuffer> Create(uint32_t size, DrawType = DrawType::STATIC);
+    static Ref<VertexBuffer> Create(std::vector<float>&, DrawType = DrawType::STATIC);
+    static Ref<VertexBuffer> Create(std::vector<Vertex>&, DrawType = DrawType::STATIC);
 
     K_DISABLE_COPY(VertexBuffer)
 
-    VertexBuffer(VertexBuffer&& other) noexcept;
-    VertexBuffer& operator=(VertexBuffer&& other) noexcept;
+    virtual uint32_t get_id() const = 0;
+    virtual const VertexBufferLayout   get_layout() const = 0;
 
-    inline uint32_t             get_id()        { return vbo_id; }
-    inline VertexBufferLayout   get_layout()    { return m_layout; }
+    virtual void set_layout(const VertexBufferLayout& layout) = 0;
 
-    void    set_layout(const VertexBufferLayout& layout)    { m_layout = layout; }
-
-    void update(uint32_t, std::vector<float>&);
-    void bind();
-    void unbind();
-
-private:
-    uint32_t vbo_id;
-    VertexBufferLayout m_layout;
+    virtual void update(uint32_t, std::vector<float>&) = 0;
+    virtual void bind()     = 0;
+    virtual void unbind()   = 0;
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -54,46 +48,41 @@ private:
 class IndexBuffer
 {
 public:
-    IndexBuffer(std::vector<uint32_t>&, uint32_t count, DrawType = DrawType::STATIC);
+    IndexBuffer() = default;
+    virtual ~IndexBuffer() = default;
 
-    void bind();
-    void unbind();
+    static Ref<IndexBuffer> Create(std::vector<uint32_t>&, uint32_t count, DrawType = DrawType::STATIC);
 
-    inline uint32_t    get_count()     { return m_count; }
+    K_DISABLE_COPY(IndexBuffer)
 
-private:
-    uint32_t ibo_id;
-    uint32_t m_count;
+    virtual void bind()     = 0;
+    virtual void unbind()   = 0;
+
+    virtual uint32_t get_count() const = 0;
 };
-
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 class VertexArray
 {
 public:
-    VertexArray();
-    ~VertexArray();
+    VertexArray() = default;
+    virtual ~VertexArray() = default;
+
+    static Ref<VertexArray> Create();
 
     K_DISABLE_COPY(VertexArray)
 
-    inline uint32_t    get_id()    { return vao_id; }
+    virtual uint32_t get_id() const = 0;
 
-    inline const std::vector<Ref<VertexBuffer>> get_vertex_buffers() const  { return m_vertex_buffers; }
-    inline const Ref<IndexBuffer>&              get_index_buffer() const    { return m_index_buffer; }
+    virtual const std::vector<Ref<VertexBuffer>> get_vertex_buffers() const = 0;
+    virtual const Ref<IndexBuffer>&              get_index_buffer() const = 0;
 
-    void bind() const;
-    void unbind() const;
+    virtual void bind() = 0;
+    virtual void unbind() = 0;
 
-    void set_vertex_buffer(const Ref<VertexBuffer>&);
-    void set_index_buffer(const Ref<IndexBuffer>&);
-
-private:
-    uint32_t vao_id;
-    uint32_t vbo_index;
-
-    std::vector<Ref<VertexBuffer>>  m_vertex_buffers;
-    Ref<IndexBuffer>                m_index_buffer;
+    virtual void set_vertex_buffer(const Ref<VertexBuffer>&) = 0;
+    virtual void set_index_buffer(const Ref<IndexBuffer>&) = 0;
 
 };
 

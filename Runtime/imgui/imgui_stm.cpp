@@ -92,7 +92,7 @@ static void AlignTextRight(const char* text)
 namespace {
 
 bool show_style = false;
-bool no_move = true;
+bool no_move = false;
 int window_flags = ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoTitleBar;
 
 }
