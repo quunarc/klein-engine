@@ -21,8 +21,9 @@ Ref<VertexBuffer> VertexBuffer::Create(std::vector<float>& data, DrawType draw_t
 {
     switch (RendererAPI::get_backend())
     {
-        case Backend::None: break;
+        case Backend::None:
             K_CRITICAL("Cannot initialize Vertex Buffer with no Backend!");
+            break;
 
         case Backend::OpenGL:
             return MakeRef<GLVertexBuffer>(data, draw_type);
@@ -35,8 +36,9 @@ Ref<VertexBuffer> VertexBuffer::Create(uint32_t size, DrawType draw_type)
 {
     switch (RendererAPI::get_backend())
     {
-        case Backend::None: break;
+        case Backend::None:
             K_CRITICAL("Cannot initialize Vertex Buffer with no Backend!");
+            break;
 
         case Backend::OpenGL:
             return MakeRef<GLVertexBuffer>(size, draw_type);
@@ -49,8 +51,9 @@ Ref<VertexBuffer> VertexBuffer::Create(std::vector<Vertex>& vertices, DrawType d
 {
     switch (RendererAPI::get_backend())
     {
-        case Backend::None: break;
+        case Backend::None:
             K_CRITICAL("Cannot initialize Vertex Buffer with no Backend!");
+            break;
 
         case Backend::OpenGL:
             return MakeRef<GLVertexBuffer>(vertices, draw_type);
@@ -66,8 +69,9 @@ Ref<VertexArray> VertexArray::Create()
 {
     switch (RendererAPI::get_backend())
     {
-        case Backend::None: break;
+        case Backend::None:
             K_CRITICAL("Cannot initialize Vertex Array with no Backend!");
+            break;
 
         case Backend::OpenGL:
             return MakeRef<GLVertexArray>();
@@ -84,8 +88,9 @@ Ref<IndexBuffer> IndexBuffer::Create(std::vector<uint32_t>& indices, uint32_t co
 {
     switch (RendererAPI::get_backend())
     {
-        case Backend::None: break;
+        case Backend::None:
             K_CRITICAL("Cannot initialize Index Buffer with no Backend!");
+            break;
 
         case Backend::OpenGL:
             return MakeRef<GLIndexBuffer>(indices, count, draw_type);
