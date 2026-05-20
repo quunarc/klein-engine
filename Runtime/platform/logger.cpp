@@ -6,8 +6,8 @@
 #include <spdlog/sinks/rotating_file_sink.h>
 
 #include "logger.hpp"
-#include "core/config.hpp"
-#include "platform/filesystem.hpp"
+#include <core/config.hpp>
+#include <platform/filesystem.hpp>
 
 namespace Klein {
 

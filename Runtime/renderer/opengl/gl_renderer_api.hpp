@@ -13,7 +13,7 @@ public:
     virtual void clear_window(uint32_t) override;
     virtual void clear_buffer() override;
 
-    virtual void draw_indexed(const Ref<VertexArray>&, uint32_t index_count = 0) override;
+    virtual void draw_elements(const Ref<VertexArray>&, uint32_t index_count = 0) override;
 };
 
 }

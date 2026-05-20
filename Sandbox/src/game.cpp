@@ -8,9 +8,11 @@ GAME_BEGIN(Game)
 private:
 
 std::vector<float> vertices = {
-    -0.5f, -0.5f, 0.0f, K_HEX_RGBA(0xa5f2d1),
-     .5f, -0.5f, 0.0f, K_HEX_RGBA(0x11f182),
-    -0.5f,  0.5f, 0.0f, K_HEX_RGBA(0xe3a6da),
+    // positions (x, y, z)    colors (RGBA)         texture coords (u, v)
+    -0.5f, -0.5f, 0.0f,       K_HEX_RGBA(0xa5f2d1), 0.0f, 0.0f,  // bottom-left
+     0.5f, -0.5f, 0.0f,       K_HEX_RGBA(0x11f182), 1.0f, 0.0f,  // bottom-right
+     0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xe3a6da), 1.0f, 1.0f,  // top-right
+    -0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xe3a6da), 0.0f, 1.0f,  // top-left
 };
 
 float camera_posx{0.0f};
@@ -18,12 +20,13 @@ float angle_to_rotate{0.0f};
 
 Mat4 rotater{1.0f};
 
-std::vector<uint32_t> tri_indices = { 1, 0, 2 };
+std::vector<uint32_t> tri_indices = { 1, 0, 2, 2, 3, 0};
 
 Ref<IndexBuffer> tri_ibo;
 Ref<VertexArray> tri_vao;
 Ref<VertexBuffer> tri_vbo;
 Ref<Shader> shad;
+Ref<Texture> tex;
 
 Camera player_cam;
 
@@ -56,16 +59,18 @@ void on_create() override
         #version 330 core
         layout (location = 0) in vec3 aPos; // Input vertex data from CPU
         layout (location = 1) in vec4 aColor;
+        layout (location = 2) in vec2 aTexCoord;
 
         uniform mat4 view_proj;
         uniform mat4 rotater;
 
         out vec4 oColor;
+        out vec2 oTexCoord;
 
         void main() {
             // Transform local vertex position to screen space
             gl_Position = view_proj * rotater * vec4(aPos, 1.0);
-            oColor = aColor;
+            oTexCoord = aTexCoord;
         }
     )";
 
@@ -74,11 +79,11 @@ void on_create() override
         out vec4 FragColor; // Output color to the screen
 
         in vec4 oColor;
+        in vec2 oTexCoord;
+        uniform sampler2D u_tex;
 
         void main() {
-            // Output a simple solid red color (RGBA)
-            // FragColor = vec4(0.7, 0.3, 0.3, 1.0);
-            FragColor = oColor;
+            FragColor = texture(u_tex, oTexCoord);
         }
     )";
 
@@ -89,13 +94,19 @@ void on_create() override
     VertexBufferLayout tri_layout;
     tri_layout.add_element("position");
     tri_layout.add_element("color", BufferDataType::Vec4);
+    tri_layout.add_element("texture", BufferDataType::Vec2);
 
     tri_vbo->set_layout(tri_layout);
 
     shad = MakeUptr<Shader>(vert, frag);
 
+    tex = Texture::Create("assets/textures/rain_world.jpeg");
+
     tri_vao->set_vertex_buffer(tri_vbo);
     tri_vao->set_index_buffer(tri_ibo);
+
+    tex->bind();
+    shad->set("u_tex", 0);
 }
 
 void on_update(float dt) override
@@ -117,6 +128,7 @@ void on_update(float dt) override
     Renderer::begin_scene(player_cam);
 
     shad->use();
+    tex->bind();
     shad->set("rotater", rotater);
     Renderer::submit(shad, tri_vao);
 

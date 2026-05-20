@@ -20,6 +20,7 @@
 
 // Renderer
 #include <renderer/shader_loader.hpp>
+#include <renderer/texture.hpp>
 #include <renderer/debug.hpp>
 #include <renderer/buffer.hpp>
 #include <renderer/renderer.hpp>

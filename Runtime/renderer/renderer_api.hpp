@@ -22,7 +22,7 @@ public:
     virtual void clear_window(uint32_t) = 0;
     virtual void clear_buffer() = 0;
 
-    virtual void draw_indexed(const Ref<VertexArray>&, uint32_t index_count = 0) = 0;
+    virtual void draw_elements(const Ref<VertexArray>&, uint32_t index_count = 0) = 0;
 
     inline static Backend   get_backend()                   { return backend_type; }
     inline static void      set_backend(Backend backend)    { backend_type = backend; }
