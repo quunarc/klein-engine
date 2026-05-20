@@ -82,9 +82,9 @@ void on_create() override
         }
     )";
 
-    tri_vao = std::make_shared<VertexArray>();
-    tri_vbo = std::make_shared<VertexBuffer>(vertices);
-    tri_ibo = std::make_shared<IndexBuffer>(tri_indices, sizeof(tri_indices) / sizeof(uint32_t));
+    tri_vao = VertexArray::Create();
+    tri_vbo = VertexBuffer::Create(vertices);
+    tri_ibo = IndexBuffer::Create(tri_indices, sizeof(tri_indices) / sizeof(uint32_t));
 
     VertexBufferLayout tri_layout;
     tri_layout.add_element("position");

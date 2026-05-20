@@ -18,10 +18,10 @@ void KLogger::init(const std::string& log_file_path, const int max_size, const i
     log_file_rotating = log_file_path;
 
     std::vector<spdlog::sink_ptr> sinks;
-    sinks.push_back(std::make_shared<spdlog::sinks::stdout_color_sink_mt>());
-    sinks.push_back(std::make_shared<spdlog::sinks::rotating_file_sink_mt>(FileSystem::get_absolute_path(log_file_path).value(), max_size, max_files));
+    sinks.push_back(MakeRef<spdlog::sinks::stdout_color_sink_mt>());
+    sinks.push_back(MakeRef<spdlog::sinks::rotating_file_sink_mt>(FileSystem::get_absolute_path(log_file_path).value(), max_size, max_files));
 
-    klogger = std::make_shared<spdlog::logger>("Klogger", begin(sinks), end(sinks));
+    klogger = MakeRef<spdlog::logger>("Klogger", begin(sinks), end(sinks));
 
 #ifdef DEBUG
     klogger->set_level(spdlog::level::debug);
