@@ -9,7 +9,7 @@ namespace Klein
 class Shader
 {
 public:
-    Shader(FileSystem::fs::path, FileSystem::fs::path);
+    Shader(const FileSystem::fs::path&, const FileSystem::fs::path&);
     Shader(std::string_view, std::string_view);
 
     uint32_t get_id() { return m_shaderid; }

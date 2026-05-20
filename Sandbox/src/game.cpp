@@ -55,38 +55,6 @@ void on_create() override
 
     //---------------------
 
-    std::string_view vert = R"(
-        #version 330 core
-        layout (location = 0) in vec3 aPos; // Input vertex data from CPU
-        layout (location = 1) in vec4 aColor;
-        layout (location = 2) in vec2 aTexCoord;
-
-        uniform mat4 view_proj;
-        uniform mat4 rotater;
-
-        out vec4 oColor;
-        out vec2 oTexCoord;
-
-        void main() {
-            // Transform local vertex position to screen space
-            gl_Position = view_proj * rotater * vec4(aPos, 1.0);
-            oTexCoord = aTexCoord;
-        }
-    )";
-
-    std::string_view frag = R"(
-        #version 330 core
-        out vec4 FragColor; // Output color to the screen
-
-        in vec4 oColor;
-        in vec2 oTexCoord;
-        uniform sampler2D u_tex;
-
-        void main() {
-            FragColor = texture(u_tex, oTexCoord);
-        }
-    )";
-
     tri_vao = VertexArray::Create();
     tri_vbo = VertexBuffer::Create(vertices);
     tri_ibo = IndexBuffer::Create(tri_indices, sizeof(tri_indices) / sizeof(uint32_t));
@@ -98,7 +66,9 @@ void on_create() override
 
     tri_vbo->set_layout(tri_layout);
 
-    shad = MakeUptr<Shader>(vert, frag);
+    fs::path vert_path = "assets/shaders/base.vs.glsl";
+    fs::path frag_path = "assets/shaders/base.fs.glsl";
+    shad = MakeUptr<Shader>(vert_path, frag_path);
 
     tex = Texture::Create("assets/textures/rain_world.jpeg");
 

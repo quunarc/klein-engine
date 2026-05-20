@@ -13,7 +13,7 @@ using namespace FileSystem;
 using namespace Math;
 
 // file based shader loading
-Shader::Shader(fs::path vertex_path, fs::path fragment_path)
+Shader::Shader(const fs::path& vertex_path,const fs::path& fragment_path)
 {
     std::string vertexSource = FileSystem::get_file_contents(vertex_path.string()).value();
     std::string fragmentSource = FileSystem::get_file_contents(fragment_path.string()).value();
