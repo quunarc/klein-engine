@@ -12,100 +12,37 @@ namespace Klein
 using namespace FileSystem;
 using namespace Math;
 
-// file based shader loading
-Shader::Shader(const fs::path& vertex_path,const fs::path& fragment_path)
+ShaderSource Shader::extract_shaders(const fs::path& combined_source_path)
 {
-    std::string vertexSource = FileSystem::get_file_contents(vertex_path.string()).value();
-    std::string fragmentSource = FileSystem::get_file_contents(fragment_path.string()).value();
+    std::string combined_source = FileSystem::read(combined_source_path).value_or("");
+    std::stringstream stream(combined_source);
+    std::string line;
 
-    GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
+    std::stringstream vertex_stream;
+    std::stringstream fragment_stream;
 
-    const GLchar *source = (const GLchar *)vertexSource.c_str();
-    glShaderSource(vertexShader, 1, &source, 0);
+    int current_type = 0;
 
-    glCompileShader(vertexShader);
-
-    // Error handling : Vertex Shader
-    GLint isCompiled = 0;
-    glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &isCompiled);
-    if(isCompiled == GL_FALSE)
-    {
-        GLint maxLength = 0;
-        glGetShaderiv(vertexShader, GL_INFO_LOG_LENGTH, &maxLength);
-
-        std::vector<GLchar> infoLog(maxLength);
-        glGetShaderInfoLog(vertexShader, maxLength, &maxLength, &infoLog[0]);
-
-        K_ERROR("Vertex shader failed to load: {} ", vertex_path.string());
-        K_ERROR("   {}", infoLog.data());
-
-        glDeleteShader(vertexShader);
-        return;
+    while (std::getline(stream, line)) {
+        if (line.find("@shad_type") != std::string::npos) {
+            if (line.find("vertex") != std::string::npos) {
+                current_type = 1;
+            } else if (line.find("fragment") != std::string::npos) {
+                current_type = 2;
+            }
+        } else {
+            if (current_type == 1) {
+                vertex_stream << line << "\n";
+            } else if (current_type == 2) {
+                fragment_stream << line << "\n";
+            }
+        }
     }
 
-    GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-
-    source = (const GLchar *)fragmentSource.c_str();
-    glShaderSource(fragmentShader, 1, &source, 0);
-
-    glCompileShader(fragmentShader);
-
-    // Error handling : Fragment Shader
-    glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &isCompiled);
-    if (isCompiled == GL_FALSE)
-    {
-        GLint maxLength = 0;
-        glGetShaderiv(fragmentShader, GL_INFO_LOG_LENGTH, &maxLength);
-
-        std::vector<GLchar> infoLog(maxLength);
-        glGetShaderInfoLog(fragmentShader, maxLength, &maxLength, &infoLog[0]);
-
-        K_ERROR("Fragment shader failed to load: {} ", fragment_path.string());
-        K_ERROR("   {}", infoLog.data());
-
-        glDeleteShader(fragmentShader);
-        glDeleteShader(vertexShader);
-
-        return;
-    }
-
-    m_shaderid = glCreateProgram();
-    GLuint program = m_shaderid;
-
-    glAttachShader(program, vertexShader);
-    glAttachShader(program, fragmentShader);
-
-    glLinkProgram(program);
-
-    // Error handling : Shader Program
-    GLint isLinked = 0;
-    glGetProgramiv(program, GL_LINK_STATUS, (int *)&isLinked);
-    if (isLinked == GL_FALSE)
-    {
-        GLint maxLength = 0;
-        glGetProgramiv(program, GL_INFO_LOG_LENGTH, &maxLength);
-
-        std::vector<GLchar> infoLog(maxLength);
-        glGetProgramInfoLog(program, maxLength, &maxLength, &infoLog[0]);
-        K_ERROR("Shader program failed to load");
-        K_ERROR("   id: {}", m_shaderid);
-        K_ERROR("   {}", infoLog.data());
-
-        glDeleteProgram(program);
-        glDeleteShader(vertexShader);
-        glDeleteShader(fragmentShader);
-
-        return;
-    }
-
-    glDetachShader(program, vertexShader);
-    glDetachShader(program, fragmentShader);
+    return { vertex_stream.str(), fragment_stream.str() };
 }
 
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-// direct string based shader loading
-Shader::Shader(std::string_view vertex_source, std::string_view fragment_source)
+void Shader::process_shader(const std::string& vertex_source, const std::string& fragment_source)
 {
     std::string vertexSource = std::string(vertex_source);
     std::string fragmentSource = std::string(fragment_source);
@@ -192,6 +129,101 @@ Shader::Shader(std::string_view vertex_source, std::string_view fragment_source)
 
     glDetachShader(program, vertexShader);
     glDetachShader(program, fragmentShader);
+}
+
+void Shader::process_shader(const fs::path& vertex_path,const fs::path& fragment_path)
+{
+    std::string vertexSource = FileSystem::read(vertex_path.string()).value();
+    std::string fragmentSource = FileSystem::read(fragment_path.string()).value();
+
+    GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
+
+    const GLchar *source = (const GLchar *)vertexSource.c_str();
+    glShaderSource(vertexShader, 1, &source, 0);
+
+    glCompileShader(vertexShader);
+
+    // Error handling : Vertex Shader
+    GLint isCompiled = 0;
+    glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &isCompiled);
+    if(isCompiled == GL_FALSE)
+    {
+        GLint maxLength = 0;
+        glGetShaderiv(vertexShader, GL_INFO_LOG_LENGTH, &maxLength);
+
+        std::vector<GLchar> infoLog(maxLength);
+        glGetShaderInfoLog(vertexShader, maxLength, &maxLength, &infoLog[0]);
+
+        K_ERROR("Vertex shader failed to load: {} ", vertex_path.string());
+        K_ERROR("   {}", infoLog.data());
+
+        glDeleteShader(vertexShader);
+        return;
+    }
+
+    GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+
+    source = (const GLchar *)fragmentSource.c_str();
+    glShaderSource(fragmentShader, 1, &source, 0);
+
+    glCompileShader(fragmentShader);
+
+    // Error handling : Fragment Shader
+    glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &isCompiled);
+    if (isCompiled == GL_FALSE)
+    {
+        GLint maxLength = 0;
+        glGetShaderiv(fragmentShader, GL_INFO_LOG_LENGTH, &maxLength);
+
+        std::vector<GLchar> infoLog(maxLength);
+        glGetShaderInfoLog(fragmentShader, maxLength, &maxLength, &infoLog[0]);
+
+        K_ERROR("Fragment shader failed to load: {} ", fragment_path.string());
+        K_ERROR("   {}", infoLog.data());
+
+        glDeleteShader(fragmentShader);
+        glDeleteShader(vertexShader);
+
+        return;
+    }
+
+    m_shaderid = glCreateProgram();
+    GLuint program = m_shaderid;
+
+    glAttachShader(program, vertexShader);
+    glAttachShader(program, fragmentShader);
+
+    glLinkProgram(program);
+
+    // Error handling : Shader Program
+    GLint isLinked = 0;
+    glGetProgramiv(program, GL_LINK_STATUS, (int *)&isLinked);
+    if (isLinked == GL_FALSE)
+    {
+        GLint maxLength = 0;
+        glGetProgramiv(program, GL_INFO_LOG_LENGTH, &maxLength);
+
+        std::vector<GLchar> infoLog(maxLength);
+        glGetProgramInfoLog(program, maxLength, &maxLength, &infoLog[0]);
+        K_ERROR("Shader program failed to load");
+        K_ERROR("   id: {}", m_shaderid);
+        K_ERROR("   {}", infoLog.data());
+
+        glDeleteProgram(program);
+        glDeleteShader(vertexShader);
+        glDeleteShader(fragmentShader);
+
+        return;
+    }
+
+    glDetachShader(program, vertexShader);
+    glDetachShader(program, fragmentShader);
+}
+
+void Shader::load_shader(const fs::path& combined_shader_path)
+{
+    auto [v,f] = extract_shaders(combined_shader_path);
+    process_shader(v, f);
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

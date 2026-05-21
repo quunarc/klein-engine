@@ -6,16 +6,31 @@
 namespace Klein
 {
 
+struct ShaderSource {
+    std::string vertex_source;
+    std::string fragment_source;
+};
+
 class Shader
 {
+
 public:
-    Shader(const FileSystem::fs::path&, const FileSystem::fs::path&);
-    Shader(std::string_view, std::string_view);
+    Shader(){}
+    Shader(const FileSystem::fs::path& path) {
+        auto [v,f] = extract_shaders(path);
+        process_shader(v, f);
+    }
+
+    ShaderSource    extract_shaders(const FileSystem::fs::path&);
+    void            process_shader(const std::string&, const std::string&);
+    void            process_shader(const FileSystem::fs::path&, const FileSystem::fs::path&);
+    void            load_shader(const FileSystem::fs::path&);
 
     uint32_t get_id() { return m_shaderid; }
 
     void use();
 
+    // -------------------------- UNIFORM OVERLOADS ---------------------------
     // boolean
     void set(const std::string& name, bool value);
 
@@ -51,7 +66,6 @@ public:
     void set(const std::string& name, const std::vector<Math::Vec2>& vectors);
     void set(const std::string& name, const std::vector<Math::Vec3>& vectors);
     void set(const std::string& name, const std::vector<Math::Vec4>& vectors);
-
 
 private:
     uint32_t m_shaderid;

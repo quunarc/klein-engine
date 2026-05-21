@@ -10,7 +10,8 @@ namespace FileSystem
 
     // File Handling
     std::optional<fs::path>     get_project_directory();
-    std::optional<std::string>  get_file_contents(std::string path);
+    // return contents of file at path
+    std::optional<std::string>  read(std::string path);
     std::optional<fs::path>     get_absolute_path(fs::path file);
     std::optional<fs::path>     get_executable_directory();
     bool                        exists(fs::path file);

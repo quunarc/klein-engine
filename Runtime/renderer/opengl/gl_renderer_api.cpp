@@ -10,6 +10,8 @@ namespace Klein
 void GLRendererAPI::init()
 {
     K_INFO("OpenGL Renderer created!");
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }
 
 void GLRendererAPI::set_viewport(uint32_t x, uint32_t y, uint32_t width, uint32_t height) {

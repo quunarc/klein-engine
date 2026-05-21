@@ -14,21 +14,25 @@ GLTexture::GLTexture(const fs::path& tex_path, TexType type) : m_path(tex_path)
     case TexType::Type2D:
     {
         int32_t width, height, nr_channels;
+        GLenum internalformat{0}, format{0};
         std::string path_abs = FileSystem::get_absolute_path(tex_path).value_or("");
 
         stbi_set_flip_vertically_on_load(1);
         stbi_uc* data = stbi_load(path_abs.c_str(), &width, &height, &nr_channels, 0);
 
+        // Resolve channels
+        if      (nr_channels == 4) { internalformat = GL_RGBA8; format = GL_RGBA; }
+        else if (nr_channels == 3) { internalformat = GL_RGB8;  format = GL_RGB; }
+
         m_width = width;
         m_height = height;
 
         glCreateTextures(GL_TEXTURE_2D, 1, &m_texid);
-        glTextureStorage2D(m_texid, 1, GL_RGB8, m_width, m_height);
-
+        glTextureStorage2D(m_texid, 1, internalformat, m_width, m_height);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-        glTextureSubImage2D(m_texid, 0, 0, 0, m_width, m_height, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glTextureSubImage2D(m_texid, 0, 0, 0, m_width, m_height, format, GL_UNSIGNED_BYTE, data);
 
         stbi_image_free(data);
         break;

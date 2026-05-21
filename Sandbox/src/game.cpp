@@ -26,7 +26,9 @@ Ref<IndexBuffer> tri_ibo;
 Ref<VertexArray> tri_vao;
 Ref<VertexBuffer> tri_vbo;
 Ref<Shader> shad;
+
 Ref<Texture> tex;
+Ref<Texture> tex2;
 
 Camera player_cam;
 
@@ -50,7 +52,6 @@ void on_create() override
 
     }, TimerMode::Repeat);
 
-    Renderer::init(Backend::OpenGL);
     player_cam = Camera::CreateOrthographic(-1.6f, 1.6f, -0.9f, 0.9f);
 
     //---------------------
@@ -66,16 +67,16 @@ void on_create() override
 
     tri_vbo->set_layout(tri_layout);
 
-    fs::path vert_path = "assets/shaders/base.vs.glsl";
-    fs::path frag_path = "assets/shaders/base.fs.glsl";
-    shad = MakeUptr<Shader>(vert_path, frag_path);
+    shad = MakeRef<Shader>("assets/shaders/base.glsl");
 
     tex = Texture::Create("assets/textures/rain_world.jpeg");
+    tex2 = Texture::Create("assets/textures/shiina_mayuri.jpg");
 
     tri_vao->set_vertex_buffer(tri_vbo);
     tri_vao->set_index_buffer(tri_ibo);
 
     tex->bind();
+    tex2->bind();
     shad->set("u_tex", 0);
 }
 
@@ -83,10 +84,6 @@ void on_update(float dt) override
 {
     if (input.is_key_pressed_once(Key::C))
         Engine::Get().get_timer_manager().get_timer(1).stop();
-
-    // float time = sin(SDL_GetTicks() / 1000.0f);
-    // std::vector<float> vtx = {-0.5f * time, -0.5f * time, 0.0f * time};
-    // tri_vbo->update(0, vtx);
 
     angle_to_rotate += 0.005f;
 
@@ -99,6 +96,11 @@ void on_update(float dt) override
 
     shad->use();
     tex->bind();
+    shad->set("rotater", rotater);
+    Renderer::submit(shad, tri_vao);
+
+    rotater = Translate(rotater, {0.75f, 0.00f, 0.0f});
+    tex2->bind();
     shad->set("rotater", rotater);
     Renderer::submit(shad, tri_vao);
 

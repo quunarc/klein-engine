@@ -41,7 +41,7 @@ std::optional<fs::path> get_project_directory()
     return std::nullopt;
 }
 
-std::optional<std::string> get_file_contents(std::string path)
+std::optional<std::string> read(std::string path)
 {
     fs::path file_path = path;
     fs::path project_directory = get_project_directory().value_or("");
