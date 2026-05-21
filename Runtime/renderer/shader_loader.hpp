@@ -15,60 +15,55 @@ class Shader
 {
 
 public:
-    Shader(){}
-    Shader(const FileSystem::fs::path& path) {
-        auto [v,f] = extract_shaders(path);
-        process_shader(v, f);
-    }
+    virtual ~Shader() = default;
+    static Ref<Shader> Create(const FileSystem::fs::path&);
 
-    ShaderSource    extract_shaders(const FileSystem::fs::path&);
-    void            process_shader(const std::string&, const std::string&);
-    void            process_shader(const FileSystem::fs::path&, const FileSystem::fs::path&);
-    void            load_shader(const FileSystem::fs::path&);
 
-    uint32_t get_id() { return m_shaderid; }
+    virtual ShaderSource    extract_shaders(const FileSystem::fs::path&) const = 0;
+    virtual void            process_shader(const std::string&, const std::string&) = 0;
+    virtual void            process_shader(const FileSystem::fs::path&, const FileSystem::fs::path&) = 0;
+    virtual void            load_shader(const FileSystem::fs::path&) = 0;
 
-    void use();
+    virtual uint32_t get_id() const = 0;
+
+    virtual void use() const = 0;
 
     // -------------------------- UNIFORM OVERLOADS ---------------------------
     // boolean
-    void set(const std::string& name, bool value);
+    virtual void set(const std::string& name, bool value) = 0;
 
     // integers
-    void set(const std::string& name, int value);
-    void set(const std::string& name, int v1, int v2);
-    void set(const std::string& name, int v1, int v2, int v3);
-    void set(const std::string& name, int v1, int v2, int v3, int v4);
+    virtual void set(const std::string& name, int value) = 0;
+    virtual void set(const std::string& name, int v1, int v2) = 0;
+    virtual void set(const std::string& name, int v1, int v2, int v3) = 0;
+    virtual void set(const std::string& name, int v1, int v2, int v3, int v4) = 0;
 
     // uints
-    void set(const std::string& name, uint32_t value);
-    void set(const std::string& name, uint32_t v1, uint32_t v2);
-    void set(const std::string& name, uint32_t v1, uint32_t v2, uint32_t v3);
-    void set(const std::string& name, uint32_t v1, uint32_t v2, uint32_t v3, uint32_t v4);
+    virtual void set(const std::string& name, uint32_t value) = 0;
+    virtual void set(const std::string& name, uint32_t v1, uint32_t v2) = 0;
+    virtual void set(const std::string& name, uint32_t v1, uint32_t v2, uint32_t v3) = 0;
+    virtual void set(const std::string& name, uint32_t v1, uint32_t v2, uint32_t v3, uint32_t v4) = 0;
 
     // floats
-    void set(const std::string& name, float value);
-    void set(const std::string& name, float v1, float v2);
-    void set(const std::string& name, float v1, float v2, float v3);
-    void set(const std::string& name, float v1, float v2, float v3, float v4);
+    virtual void set(const std::string& name, float value) = 0;
+    virtual void set(const std::string& name, float v1, float v2) = 0;
+    virtual void set(const std::string& name, float v1, float v2, float v3) = 0;
+    virtual void set(const std::string& name, float v1, float v2, float v3, float v4) = 0;
 
     // vectors
-    void set(const std::string& name, const Math::Vec2& vector);
-    void set(const std::string& name, const Math::Vec3& vector);
-    void set(const std::string& name, const Math::Vec4& vector);
+    virtual void set(const std::string& name, const Math::Vec2& vector) = 0;
+    virtual void set(const std::string& name, const Math::Vec3& vector) = 0;
+    virtual void set(const std::string& name, const Math::Vec4& vector) = 0;
 
     // matrices
-    void set(const std::string& name, const Math::Mat2& matrix);
-    void set(const std::string& name, const Math::Mat3& matrix);
-    void set(const std::string& name, const Math::Mat4& matrix);
+    virtual void set(const std::string& name, const Math::Mat2& matrix) = 0;
+    virtual void set(const std::string& name, const Math::Mat3& matrix) = 0;
+    virtual void set(const std::string& name, const Math::Mat4& matrix) = 0;
 
     // optional, might be removed later
-    void set(const std::string& name, const std::vector<Math::Vec2>& vectors);
-    void set(const std::string& name, const std::vector<Math::Vec3>& vectors);
-    void set(const std::string& name, const std::vector<Math::Vec4>& vectors);
-
-private:
-    uint32_t m_shaderid;
+    virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec2>& vectors){}
+    virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec3>& vectors){}
+    virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec4>& vectors){}
 
 };
 

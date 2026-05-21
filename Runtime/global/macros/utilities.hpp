@@ -19,6 +19,8 @@
 #define K_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define K_CLAMP(value, min, max) K_MAX(min, K_MIN(value, max))
 
+#define UNUSED [[maybe_unused]]
+
 // Color Operations
 //
 #define K_256_RGBA(r, g, b, a) (r) / 255.0f, (g) / 255.0f, (b) / 255.0f, (a) / 255.0f

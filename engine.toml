@@ -14,4 +14,4 @@ project_directory = ''
 engine_name = "Klein Engine"
 renderer_name = "Civita"
 renderer_version = 0.2
-version = '0.0.12'          # Texture class
+version = '0.0.13'          # Shader class upgrade
