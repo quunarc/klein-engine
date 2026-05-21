@@ -51,6 +51,8 @@ void Engine::init()
                 m_engine_config->get_or("window.width", 1200),
                 m_engine_config->get_or("window.height", 800)));
 
+    Renderer::init(Backend::OpenGL);
+
     m_imgui->init();
 
     m_input = MakeUptr<Input>();
