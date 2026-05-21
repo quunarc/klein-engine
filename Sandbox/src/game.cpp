@@ -67,7 +67,7 @@ void on_create() override
 
     tri_vbo->set_layout(tri_layout);
 
-    shad = MakeRef<Shader>("assets/shaders/base.glsl");
+    shad = Shader::Create("assets/shaders/base.glsl");
 
     tex = Texture::Create("assets/textures/rain_world.jpeg");
     tex2 = Texture::Create("assets/textures/shiina_mayuri.jpg");
