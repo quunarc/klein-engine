@@ -12,9 +12,11 @@ class GLShader : public Shader
 
 public:
     GLShader(){}
+
     GLShader(const FileSystem::fs::path& path) {
         auto [v,f] = extract_shaders(path);
         process_shader(v, f);
+        m_shader_name = isolate_shader_name(path);
     }
 
     virtual ShaderSource    extract_shaders(const FileSystem::fs::path&) const override;
@@ -62,6 +64,9 @@ public:
     virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec2>& vectors) override {}
     virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec3>& vectors) override {}
     virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec4>& vectors) override {}
+
+private:
+    std::string isolate_shader_name(const FileSystem::fs::path&);
 
 private:
     uint32_t m_shaderid;

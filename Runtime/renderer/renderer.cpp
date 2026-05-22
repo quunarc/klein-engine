@@ -3,6 +3,7 @@
 #include "renderer/buffer.hpp"
 #include <renderer/opengl/gl_renderer_api.hpp>
 #include <renderer/shader_loader.hpp>
+#include <core/assert.hpp>
 #include "camera.hpp"
 
 namespace Klein
@@ -22,8 +23,7 @@ void Renderer::init(Backend backend)
             break;
 
         case Backend::None:
-            K_CRITICAL("Cannot initialize Renderer with no Backend!");
-            std::terminate();
+            K_ASSERT_CORE(false, "Cannot initialize Renderer with no Backend!");
             break;
     }
 

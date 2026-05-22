@@ -12,6 +12,7 @@
 #include <core/sandbox.hpp>
 #include <core/entry.hpp>
 #include <core/input.hpp>
+#include <core/assert.hpp>
 
 // Event
 #include <events/window_events.hpp>

@@ -18,13 +18,14 @@ public:
     virtual ~Shader() = default;
     static Ref<Shader> Create(const FileSystem::fs::path&);
 
-
     virtual ShaderSource    extract_shaders(const FileSystem::fs::path&) const = 0;
     virtual void            process_shader(const std::string&, const std::string&) = 0;
     virtual void            process_shader(const FileSystem::fs::path&, const FileSystem::fs::path&) = 0;
     virtual void            load_shader(const FileSystem::fs::path&) = 0;
 
     virtual uint32_t get_id() const = 0;
+
+    const std::string& get_name() const { return m_shader_name; }
 
     virtual void use() const = 0;
 
@@ -64,6 +65,24 @@ public:
     virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec2>& vectors){}
     virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec3>& vectors){}
     virtual void set(UNUSED const std::string& name, UNUSED const std::vector<Math::Vec4>& vectors){}
+
+protected:
+    std::string m_shader_name;
+};
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+class ShaderDepository
+{
+public:
+    void add(const Ref<Shader>&);
+    Ref<Shader> load(const FileSystem::fs::path&);
+    bool exists(const std::string&);
+
+    Ref<Shader> get(const std::string&);
+
+private:
+    std::unordered_map<std::string, Ref<Shader>> m_shader_sources;
 
 };
 

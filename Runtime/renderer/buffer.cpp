@@ -5,6 +5,7 @@
 #include <core/math/math.hpp>
 #include <platform/logger.hpp>
 #include <renderer/renderer_api.hpp>
+#include <core/assert.hpp>
 #include <renderer/opengl/gl_buffer.hpp>
 #include <renderer/debug.hpp>
 
@@ -22,7 +23,7 @@ Ref<VertexBuffer> VertexBuffer::Create(std::vector<float>& data, DrawType draw_t
     switch (RendererAPI::get_backend())
     {
         case Backend::None:
-            K_CRITICAL("Cannot initialize Vertex Buffer with no Backend!");
+            K_ASSERT_CORE(false, "Cannot initialize Vertex Buffer with no Backend!");
             break;
 
         case Backend::OpenGL:
@@ -37,7 +38,7 @@ Ref<VertexBuffer> VertexBuffer::Create(uint32_t size, DrawType draw_type)
     switch (RendererAPI::get_backend())
     {
         case Backend::None:
-            K_CRITICAL("Cannot initialize Vertex Buffer with no Backend!");
+            K_ASSERT_CORE(false, "Cannot initialize Vertex Buffer with no Backend!");
             break;
 
         case Backend::OpenGL:
@@ -52,7 +53,7 @@ Ref<VertexBuffer> VertexBuffer::Create(std::vector<Vertex>& vertices, DrawType d
     switch (RendererAPI::get_backend())
     {
         case Backend::None:
-            K_CRITICAL("Cannot initialize Vertex Buffer with no Backend!");
+            K_ASSERT_CORE(false, "Cannot initialize Vertex Buffer with no Backend!");
             break;
 
         case Backend::OpenGL:
@@ -70,7 +71,7 @@ Ref<VertexArray> VertexArray::Create()
     switch (RendererAPI::get_backend())
     {
         case Backend::None:
-            K_CRITICAL("Cannot initialize Vertex Array with no Backend!");
+            K_ASSERT_CORE(false, "Cannot initialize Vertex Array with no Backend!");
             break;
 
         case Backend::OpenGL:
@@ -89,7 +90,7 @@ Ref<IndexBuffer> IndexBuffer::Create(std::vector<uint32_t>& indices, uint32_t co
     switch (RendererAPI::get_backend())
     {
         case Backend::None:
-            K_CRITICAL("Cannot initialize Index Buffer with no Backend!");
+            K_ASSERT_CORE(false, "Cannot initialize Index Buffer with no Backend!");
             break;
 
         case Backend::OpenGL:
