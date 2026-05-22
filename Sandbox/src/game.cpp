@@ -35,6 +35,8 @@ Camera player_cam;
 Engine& engine = Engine::Get();
 Input& input = engine.get_input();
 
+ShaderDepository game_shaders;
+
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 public:
 
@@ -67,7 +69,7 @@ void on_create() override
 
     tri_vbo->set_layout(tri_layout);
 
-    shad = Shader::Create("assets/shaders/base.glsl");
+    shad = game_shaders.load("assets/shaders/base.glsl");
 
     tex = Texture::Create("assets/textures/rain_world.jpeg");
     tex2 = Texture::Create("assets/textures/shiina_mayuri.jpg");

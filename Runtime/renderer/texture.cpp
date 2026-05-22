@@ -1,5 +1,6 @@
 #include "texture.hpp"
 
+#include <core/assert.hpp>
 #include <renderer/opengl/gl_texture.hpp>
 #include <renderer/renderer_api.hpp>
 #include <platform/logger.hpp>
@@ -16,7 +17,7 @@ Ref<Texture> Texture::Create(const fs::path& tex_path, TexType type)
         break;
 
     case Backend::None:
-        K_CRITICAL("Can't create texture for no backend");
+        K_ASSERT_CORE(false, "Can't create texture for no backend");
         break;
     }
 

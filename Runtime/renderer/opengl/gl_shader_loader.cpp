@@ -1,10 +1,12 @@
 #include <glad.h>
 #include <string>
+#include <glm/gtc/type_ptr.hpp>
 
 #include "gl_shader_loader.hpp"
-#include "core/math/math_types.hpp"
+
+#include <core/assert.hpp>
+#include <core/math/math_types.hpp>
 #include <platform/logger.hpp>
-#include <glm/gtc/type_ptr.hpp>
 
 namespace Klein
 {
@@ -27,10 +29,14 @@ ShaderSource GLShader::extract_shaders(const fs::path& combined_source_path) con
         if (line.find("@shad_type") != std::string::npos) {
             if (line.find("vertex") != std::string::npos) {
                 current_type = 1;
-            } else if (line.find("fragment") != std::string::npos) {
+            }
+            else if (line.find("fragment") != std::string::npos) {
                 current_type = 2;
             }
-        } else {
+            // we can use more else ifs for more shader types in the future. Not needed rn tho
+        }
+        else
+        {
             if (current_type == 1) {
                 vertex_stream << line << "\n";
             } else if (current_type == 2) {
@@ -41,6 +47,10 @@ ShaderSource GLShader::extract_shaders(const fs::path& combined_source_path) con
 
     return { vertex_stream.str(), fragment_stream.str() };
 }
+
+// Currently processing shaders only supports 2 shaders in a single file, a vertex and a fragment. This is what
+// we will use most of the time. In the future we can use an array to store shaders inside of it and process
+// them by iterating over the array.
 
 void GLShader::process_shader(const std::string& vertex_source, const std::string& fragment_source)
 {
@@ -224,6 +234,11 @@ void GLShader::load_shader(const fs::path& combined_shader_path)
 {
     auto [v,f] = extract_shaders(combined_shader_path);
     process_shader(v, f);
+}
+
+std::string GLShader::isolate_shader_name(const fs::path& path) {
+    K_ASSERT_CORE_SOFT(!path.string().empty(), return "", "Empty shader file path provided");
+    return path.stem().string();
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
