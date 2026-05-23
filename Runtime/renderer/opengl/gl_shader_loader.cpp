@@ -49,8 +49,8 @@ ShaderSource GLShader::extract_shaders(const fs::path& combined_source_path) con
 }
 
 // Currently processing shaders only supports 2 shaders in a single file, a vertex and a fragment. This is what
-// we will use most of the time. In the future we can use an array to store shaders inside of it and process
-// them by iterating over the array.
+// we will use most of the time. In the future we can use an array to store shaders and process
+// them by iterating over it.
 
 void GLShader::process_shader(const std::string& vertex_source, const std::string& fragment_source)
 {

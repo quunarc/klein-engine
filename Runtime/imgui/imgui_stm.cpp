@@ -5,6 +5,7 @@
 #include "imgui_stm.hpp"
 #include "events/window_events.hpp"
 #include <platform/logger.hpp>
+#include <platform/filesystem.hpp>
 #include <engine/engine.hpp>
 #include <core/window.hpp>
 #include <events/event.hpp>
@@ -56,7 +57,10 @@ void ImGuiSTM::init()
     ImFontConfig config;
     config.OversampleH = 3;
     config.OversampleV = 3;
+    // auto font_path = FileSystem::get_absolute_path("assets/fonts/Hack-Regular.ttf").value_or("");
+    // io.Fonts->AddFontFromFileTTF(font_path.c_str(), 15.0f, &config);
     io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", 15.0f, &config);
+    // io.Fonts->AddFontFromFileTTF("../../assets/fonts/Hack-Regular.ttf", 15.0f, &config);
 
     ImGuiStyle& style = ImGui::GetStyle();
     style.FontScaleDpi = 1.25f;

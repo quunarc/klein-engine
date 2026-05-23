@@ -42,6 +42,9 @@ void Input::poll_events()
         if (e.type == SDL_EVENT_MOUSE_MOTION) {
             event_bus.emit(MouseMovedEvent{e.motion.x, e.motion.y});
         }
+        if (e.type == SDL_EVENT_MOUSE_WHEEL) {
+            event_bus.emit(MouseScrollEvent{e.wheel.x, e.wheel.y});
+        }
         // if (e.type == SDL_EVENT_GAMEPAD_ADDED) {
         //     gamepad = SDL_OpenGamepad(e.gdevice.which);
         //     K_INFO("Gamepad detected!");
