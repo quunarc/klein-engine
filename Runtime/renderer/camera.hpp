@@ -55,13 +55,13 @@ public:
     static Camera CreatePerspective(float aspect_ratio);
     static Camera CreatePerspective(float aspect_ratio, const Math::Vec3& pos, const Math::Vec3& target);
 
-    const Math::Vec3&     get_position() const    { return m_camera_state.m_position; }
-    const float&    get_rotation() const    { return m_camera_state.m_rotation; }
+    const Math::Vec3&   get_position() const    { return m_camera_state.m_position; }
+    const float&        get_rotation() const    { return m_camera_state.m_rotation; }
 
-    const Math::Mat4&     get_view_x_proj() const { return m_camera_state.m_view_x_projection; }
+    const Math::Mat4&   get_view_x_proj() const { return m_camera_state.m_view_x_projection; }
 
-    void    set_position(const Math::Vec3& position)      { m_camera_state.m_position = position; m_camera_state.recalculate_matrices(); }
-    void    set_rotation(const float& rotation)     { m_camera_state.m_rotation = rotation; m_camera_state.recalculate_matrices(); }
+    void    set_position(const Math::Vec3& position)    { m_camera_state.m_position = position; m_camera_state.recalculate_matrices(); }
+    void    set_rotation(const float& rotation)         { m_camera_state.m_rotation = rotation; m_camera_state.recalculate_matrices(); }
 
     void update(float dt);
     void setup_events();
@@ -71,6 +71,7 @@ private:
 
 private:
     CameraState m_camera_state;
+    float m_camera_speed{2.0f};
     float m_zoom{1.0f};
     float m_aspect_ratio;
 

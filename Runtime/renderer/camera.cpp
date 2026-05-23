@@ -123,19 +123,19 @@ void Camera::update(float dt)
     Input& input = Engine::Get().get_input();
 
     if (input.is_key_pressed(Key::A)) {
-        m_camera_state.m_position.x -= dt * 2;
+        m_camera_state.m_position.x -= dt * m_camera_speed;
     }
 
     if (input.is_key_pressed(Key::D)) {
-        m_camera_state.m_position.x += dt * 2;
+        m_camera_state.m_position.x += dt * m_camera_speed;
     }
 
     if (input.is_key_pressed(Key::S)) {
-        m_camera_state.m_position.y -= dt * 2;
+        m_camera_state.m_position.y -= dt * m_camera_speed;
     }
 
     if (input.is_key_pressed(Key::W)) {
-        m_camera_state.m_position.y += dt * 2;
+        m_camera_state.m_position.y += dt * m_camera_speed;
     }
 
     set_position(m_camera_state.m_position);
@@ -145,6 +145,7 @@ void Camera::on_mouse_scroll_event(const MouseScrollEvent& e)
 {
     m_zoom -= e.get_scroll_y() * 0.25f;
     m_zoom = std::max(m_zoom, 0.25f);
+    m_camera_speed = m_zoom;
     m_camera_state.set_projection(-m_aspect_ratio * m_zoom, m_aspect_ratio * m_zoom, -m_zoom, m_zoom);
 }
 
