@@ -20,7 +20,8 @@ enum class EventType
     KeyRelease,
 
     // Mouse
-    MouseMove
+    MouseMove,
+    MouseScroll
 };
 
 class Event

@@ -30,7 +30,7 @@ Ref<Shader> shad;
 Ref<Texture> tex;
 Ref<Texture> tex2;
 
-Camera player_cam;
+Ref<Camera> player_cam;
 
 Engine& engine = Engine::Get();
 Input& input = engine.get_input();
@@ -54,7 +54,7 @@ void on_create() override
 
     }, TimerMode::Repeat);
 
-    player_cam = Camera::CreateOrthographic(-1.6f, 1.6f, -0.9f, 0.9f);
+    player_cam = Camera::CreateOrthographic(2560.0f / 1440.0f);
 
     //---------------------
 
@@ -89,19 +89,20 @@ void on_update(float dt) override
 
     angle_to_rotate += 0.005f;
 
-    rotater = Rotate(angle_to_rotate, {1.0f, 1.0f, 1.0f});
-    rotater = Scale(rotater, {1 + 0.5 * sin(angle_to_rotate), 1 + 0.5 * sin(angle_to_rotate), 1 + 0.5 * sin(angle_to_rotate)});
+    // rotater = Rotate(angle_to_rotate, {1.0f, 1.0f, 1.0f});
+    // rotater = Scale(rotater, {1 + 0.5 * sin(angle_to_rotate), 1 + 0.5 * sin(angle_to_rotate), 1 + 0.5 * sin(angle_to_rotate)});
 
-    move_camera(dt);
+    player_cam->update(dt);
 
-    Renderer::begin_scene(player_cam);
+    Renderer::begin_scene(*player_cam);
 
+    rotater = Translate(rotater, {0.75f, 0.00f, 0.0f});
     shad->use();
     tex->bind();
     shad->set("rotater", rotater);
     Renderer::submit(shad, tri_vao);
 
-    rotater = Translate(rotater, {0.75f, 0.00f, 0.0f});
+    rotater = Translate(rotater, {-0.75f, 0.00f, 0.0f});
     tex2->bind();
     shad->set("rotater", rotater);
     Renderer::submit(shad, tri_vao);
@@ -110,20 +111,6 @@ void on_update(float dt) override
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-private:
-
-void move_camera(float dt)
-{
-    if (input.is_key_pressed(Key::A)) {
-        camera_posx -= 0.2f * dt * 5;
-    }
-
-    if (input.is_key_pressed(Key::D)) {
-        camera_posx += 0.2f * dt * 5;
-    }
-
-    player_cam.set_position({camera_posx, 0.0f, 0.0f});
-}
 
 GAME_END
 
