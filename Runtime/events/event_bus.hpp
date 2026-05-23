@@ -15,6 +15,9 @@ struct EventListener {
     std::function<void(const Event&)>   callback;
 };
 
+template <typename E>
+concept EventT = std::derived_from<E, Event>;
+
 class EventBus {
 
 public:
@@ -26,21 +29,21 @@ public:
 
     K_DISABLE_COPY(EventBus)
 
-    template <typename EventT>
-    ListenerID add_listener(std::function<void(const EventT&)> callback)
+    template <EventT E>
+    ListenerID add_listener(std::function<void(const E&)> callback)
     {
         // callback_type-erasured: since EventT is not the same as Event even though it derives
         // from the same class, we need type erasure to make this function act like it accepts Event
         // so it can be pushed into the vector.
         auto callback_te = [callback](const Event& event) {
-            callback(static_cast<const EventT&>(event));
+            callback(static_cast<const E&>(event));
         };
 
         EventListener listener;
         listener.id = generate_id();
         listener.callback = callback_te;
 
-        EventType type = EventT::get_static_type();
+        EventType type = E::get_static_type();
         m_listeners[type].push_back(listener);
 
         return listener.id;

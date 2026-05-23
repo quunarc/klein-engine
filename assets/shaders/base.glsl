@@ -30,7 +30,7 @@ void main() {
     vec2 uv = oTexCoord;
     float distance = length(uv - vec2(0.5));
     float radius = 0.5;
-    float thickness = 0.02;
+    float thickness = 0.001;
 
     float alpha = 1.0 - smoothstep(radius - thickness, radius, distance);
     if (distance > radius) discard;
