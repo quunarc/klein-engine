@@ -20,13 +20,21 @@ Input::Input()
 
 void Input::poll_events()
 {
-    SDL_Event e;
-    // SDL_Gamepad* gamepad;
-
     EventBus& event_bus = Engine::Get().get_event_bus();
-    // Window& window = Engine::Get().get_window();
-
     keystate_prev = keystate_curr;
+
+    poll_sdl();
+
+    // handle keys
+    if (is_key_pressed(Key::ESCAPE)) event_bus.emit(WindowQuitEvent{});
+}
+
+void Input::poll_sdl()
+{
+    SDL_Event e;
+    EventBus& event_bus = Engine::Get().get_event_bus();
+
+    SDL_Gamepad* gamepad;
 
     while (SDL_PollEvent(&e)) {
         event_bus.emit(SDLGeneralEvent{e});
@@ -45,10 +53,10 @@ void Input::poll_events()
         if (e.type == SDL_EVENT_MOUSE_WHEEL) {
             event_bus.emit(MouseScrollEvent{e.wheel.x, e.wheel.y});
         }
-        // if (e.type == SDL_EVENT_GAMEPAD_ADDED) {
-        //     gamepad = SDL_OpenGamepad(e.gdevice.which);
-        //     K_INFO("Gamepad detected!");
-        // }
+        if (e.type == SDL_EVENT_GAMEPAD_ADDED) {
+            gamepad = SDL_OpenGamepad(e.gdevice.which);
+            K_INFO("Gamepad detected!");
+        }
         if (e.type == SDL_EVENT_QUIT) {
             event_bus.emit(WindowQuitEvent{});
         }
@@ -56,21 +64,14 @@ void Input::poll_events()
             event_bus.emit(WindowResizedEvent{(uint32_t)e.window.data1, (uint32_t)e.window.data2});
         }
     }
-
-    if (is_key_pressed(Key::ESCAPE)) event_bus.emit(WindowQuitEvent{});
 }
-
-// void Input::on_key_pressed(const KeyPressedEvent& e) {
-//     set_key_pressed(static_cast<Key>(e.get_keycode()));
-// }
-//
-// void Input::on_key_released(const KeyReleasedEvent& e) {
-//     set_key_released(static_cast<Key>(e.get_keycode()));
-// }
 
 void Input::on_mouse_moved(const MouseMovedEvent&) {
     // do nothing
 }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 std::string Input::keycode_to_string(int keycode)
 {

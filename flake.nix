@@ -13,6 +13,10 @@ let
         fd -e hpp -e cpp . ./ --exclude external | xargs wc -l
     '';
 
+    run = pkgs.writeShellScriptBin "run" "./run.sh";
+    debug = pkgs.writeShellScriptBin "debug" "./run.sh debug";
+    clean = pkgs.writeShellScriptBin "clean" "./run.sh clean";
+
     pkgs = import nixpkgs { inherit system; };
 in
 {
@@ -34,6 +38,7 @@ in
 
         # utilities
         m_cloc
+        run debug clean
     ];
     shellHook = ''
         echo "Welcome to the devShell!"
