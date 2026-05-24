@@ -28,6 +28,7 @@ private:
     void on_key_pressed(const KeyPressedEvent&);
     void on_key_released(const KeyReleasedEvent&);
     void on_mouse_moved(const MouseMovedEvent&);
+    void poll_sdl();
 
     std::unordered_map<Key, bool> keystate_curr;
     std::unordered_map<Key, bool> keystate_prev;

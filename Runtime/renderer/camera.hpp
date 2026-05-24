@@ -6,6 +6,7 @@ namespace Klein
 {
 
 class MouseScrollEvent;
+class WindowResizedEvent;
 
 class CameraState
 {
@@ -68,11 +69,13 @@ public:
 
 private:
     void on_mouse_scroll_event(const MouseScrollEvent&);
+    void on_window_resized_event(const WindowResizedEvent&);
 
 private:
     CameraState m_camera_state;
     float m_camera_speed{2.0f};
     float m_zoom{1.0f};
+    // float m_lerp_target_zoom{1.0f};
     float m_aspect_ratio;
 
 };

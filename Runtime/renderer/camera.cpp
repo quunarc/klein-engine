@@ -3,6 +3,7 @@
 #include <engine/engine.hpp>
 #include <events/event_bus.hpp>
 #include <events/mouse_events.hpp>
+#include <events/window_events.hpp>
 #include <core/math/math.hpp>
 #include <core/input.hpp>
 #include <platform/logger.hpp>
@@ -92,9 +93,7 @@ void CameraState::recalculate_matrices()
 // CAMERA
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-Camera::Camera()
-{
-}
+Camera::Camera(){}
 
 Ref<Camera> Camera::CreateOrthographic(float aspect_ratio)
 {
@@ -104,6 +103,7 @@ Ref<Camera> Camera::CreateOrthographic(float aspect_ratio)
     cam->m_camera_state = CameraState::CreateOrthographicState(-aspect_ratio * cam->m_zoom, aspect_ratio * cam->m_zoom, -cam->m_zoom, cam->m_zoom);
 
     EventBus::Get().add_listener<MouseScrollEvent>( std::bind(&Camera::on_mouse_scroll_event, cam.get(), std::placeholders::_1));
+    EventBus::Get().add_listener<WindowResizedEvent>(std::bind(&Camera::on_window_resized_event, cam.get(), std::placeholders::_1));
 
     return cam;
 }
@@ -139,6 +139,7 @@ void Camera::update(float dt)
     }
 
     set_position(m_camera_state.m_position);
+
 }
 
 void Camera::on_mouse_scroll_event(const MouseScrollEvent& e)
@@ -146,6 +147,12 @@ void Camera::on_mouse_scroll_event(const MouseScrollEvent& e)
     m_zoom -= e.get_scroll_y() * 0.25f;
     m_zoom = std::max(m_zoom, 0.25f);
     m_camera_speed = m_zoom;
+    m_camera_state.set_projection(-m_aspect_ratio * m_zoom, m_aspect_ratio * m_zoom, -m_zoom, m_zoom);
+}
+
+void Camera::on_window_resized_event(const WindowResizedEvent& e)
+{
+    m_aspect_ratio = (float)e.m_width / (float)e.m_height;
     m_camera_state.set_projection(-m_aspect_ratio * m_zoom, m_aspect_ratio * m_zoom, -m_zoom, m_zoom);
 }
 

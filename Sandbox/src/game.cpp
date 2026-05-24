@@ -20,7 +20,7 @@ float angle_to_rotate{0.0f};
 
 Mat4 rotater{1.0f};
 
-std::vector<uint32_t> tri_indices = { 1, 0, 2, 2, 3, 0};
+std::vector<uint32_t> tri_indices = { 1, 0, 2, 2, 3, 0 };
 
 Ref<IndexBuffer> tri_ibo;
 Ref<VertexArray> tri_vao;
@@ -54,7 +54,7 @@ void on_create() override
 
     }, TimerMode::Repeat);
 
-    player_cam = Camera::CreateOrthographic(2560.0f / 1440.0f);
+    player_cam = Camera::CreateOrthographic((float)engine.get_window().get_width() / (float)engine.get_window().get_height());
 
     //---------------------
 
@@ -85,7 +85,7 @@ void on_create() override
 void on_update(float dt) override
 {
     if (input.is_key_pressed_once(Key::C))
-        Engine::Get().get_timer_manager().get_timer(1).stop();
+        engine.get_timer_manager().get_timer(1).stop();
 
     angle_to_rotate += 0.005f;
 

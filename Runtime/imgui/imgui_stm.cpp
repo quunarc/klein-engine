@@ -26,6 +26,7 @@ int parseLine(char* line){
     return i;
 }
 int get_ram_usage(){
+    // NOTE: will not work for windows
     FILE* file = fopen("/proc/self/status", "r");
     int result = -1;
     char line[128];
@@ -59,6 +60,7 @@ void ImGuiSTM::init()
     config.OversampleV = 3;
     // auto font_path = FileSystem::get_absolute_path("assets/fonts/Hack-Regular.ttf").value_or("");
     // io.Fonts->AddFontFromFileTTF(font_path.c_str(), 15.0f, &config);
+    // NOTE: will not work for windows
     io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", 15.0f, &config);
     // io.Fonts->AddFontFromFileTTF("../../assets/fonts/Hack-Regular.ttf", 15.0f, &config);
 
