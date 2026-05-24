@@ -137,24 +137,6 @@ void GLVertexArray::set_vertex_buffer(const Ref<VertexBuffer>& vertex_buffer)
             case BufferDataType::Float:
             case BufferDataType::Vec2:
             case BufferDataType::Vec3:
-            {
-                GLCALL(glEnableVertexAttribArray(vbo_index));
-                GLCALL(glVertexAttribPointer(vbo_index, element.get_datatype_elements_number(),
-                                            gltype_of_buffer_datatype(element.type),
-                                            element.normalised ? GL_TRUE : GL_FALSE,
-                                            layout.get_stride(),
-                                            (const void*)element.offset));
-
-                K_DEBUG("Attributes set for Vertex Array: {}", vao_id);
-                K_DEBUG("       Element Index:      {}", vbo_index);
-                K_DEBUG("       Element Offset:     {}", element.offset);
-                K_DEBUG("       Element normalised: {}", element.normalised);
-                K_DEBUG("       DataType:           {}", (int)element.type);
-                K_DEBUG("       DataType Elements:  {}", element.get_datatype_elements_number());
-                K_DEBUG("       Layout Stride:      {}", layout.get_stride());
-                vbo_index++;
-                break;
-            }
             case BufferDataType::Vec4:
             {
                 GLCALL(glEnableVertexAttribArray(vbo_index));
@@ -204,6 +186,8 @@ void GLVertexArray::set_vertex_buffer(const Ref<VertexBuffer>& vertex_buffer)
             default:;
         }
     }
+
+    m_vertex_buffers.push_back(vertex_buffer);
 }
 
 void GLVertexArray::set_index_buffer(const Ref<IndexBuffer>& index_buffer)

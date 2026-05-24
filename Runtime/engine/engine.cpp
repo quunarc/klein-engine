@@ -15,6 +15,7 @@
 #include <platform/logger.hpp>
 #include <renderer/shader_loader.hpp>
 #include <renderer/renderer.hpp>
+#include <renderer/renderer2d.hpp>
 #include <imgui/imgui_stm.hpp>
 
 #include <imgui.h>
@@ -141,6 +142,7 @@ void Engine::on_window_resize(const WindowResizedEvent& e) {
 
 void Engine::on_window_quit(const WindowQuitEvent&) {
     K_INFO("Shutting down Klein");
+    Renderer2D::shutdown();
     m_window->running = false;
 }
 

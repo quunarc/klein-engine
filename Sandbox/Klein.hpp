@@ -25,6 +25,7 @@
 #include <renderer/debug.hpp>
 #include <renderer/buffer.hpp>
 #include <renderer/renderer.hpp>
+#include <renderer/renderer2d.hpp>
 #include <renderer/camera.hpp>
 
 // Platform
