@@ -46,14 +46,16 @@ void on_update(float dt) override
     Renderer2D::begin_scene(*player_cam);
 
     Renderer2D::draw_quad({0.0f, 0.0f, 0.0f}, {0.25f, 0.25f}, {K_HEX_RGBA(quad_color)});
-    Renderer2D::draw_quad({2.0f, 0.0f, 0.0f});
+    Renderer2D::draw_quad({2.0f, 0.0f, 0.0f}, {1.25f, 0.25f}, {K_HEX_RGBA(0x24a4ffff)});
+    Renderer2D::draw_quad({2.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex2);
+    Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex);
 
     Renderer::end_scene();
 }
 
 void on_quit(const WindowQuitEvent&)
 {
-    Renderer2D::shutdown();
+    // Renderer2D::shutdown();
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
