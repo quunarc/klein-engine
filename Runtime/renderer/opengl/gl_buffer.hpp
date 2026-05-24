@@ -29,7 +29,7 @@ public:
     virtual void unbind()   override;
 
 private:
-    uint32_t vbo_id;
+    uint32_t vbo_id{0};
     VertexBufferLayout m_layout;
 };
 
@@ -47,8 +47,8 @@ public:
     virtual uint32_t get_count() const override     { return m_count; }
 
 private:
-    uint32_t ibo_id;
-    uint32_t m_count;
+    uint32_t ibo_id{0};
+    uint32_t m_count{0};
 };
 
 
@@ -72,8 +72,8 @@ public:
     virtual void set_index_buffer(const Ref<IndexBuffer>&) override;
 
 private:
-    uint32_t vao_id;
-    uint32_t vbo_index;
+    uint32_t vao_id{0};
+    uint32_t vbo_index{0};
 
     std::vector<Ref<VertexBuffer>>  m_vertex_buffers;
     Ref<IndexBuffer>                m_index_buffer;

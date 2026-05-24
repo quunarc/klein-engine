@@ -1,6 +1,6 @@
 [window]
-height = 800
-width = 1200
+height = 1000
+width = 1600
 
 [logger]
 max_files = 2
