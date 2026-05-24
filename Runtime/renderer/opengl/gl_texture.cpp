@@ -3,6 +3,7 @@
 #include "gl_texture.hpp"
 #include "platform/logger.hpp"
 #include <external/stb_image/stb_image.h>
+#include <renderer/debug.hpp>
 
 namespace Klein
 {
@@ -27,12 +28,15 @@ GLTexture::GLTexture(const fs::path& tex_path, TexType type) : m_path(tex_path)
         m_width = width;
         m_height = height;
 
-        glCreateTextures(GL_TEXTURE_2D, 1, &m_texid);
-        glTextureStorage2D(m_texid, 1, internalformat, m_width, m_height);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        GLCALL(glCreateTextures(GL_TEXTURE_2D, 1, &m_texid));
+        GLCALL(glTextureStorage2D(m_texid, 1, internalformat, m_width, m_height));
 
-        glTextureSubImage2D(m_texid, 0, 0, 0, m_width, m_height, format, GL_UNSIGNED_BYTE, data);
+        GLCALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR));
+        GLCALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST));
+        GLCALL(glTextureParameteri(m_texid, GL_TEXTURE_WRAP_S, GL_REPEAT));
+        GLCALL(glTextureParameteri(m_texid, GL_TEXTURE_WRAP_T, GL_REPEAT));
+
+        GLCALL(glTextureSubImage2D(m_texid, 0, 0, 0, m_width, m_height, format, GL_UNSIGNED_BYTE, data));
 
         stbi_image_free(data);
         break;
@@ -49,9 +53,9 @@ GLTexture::GLTexture(const fs::path& tex_path, TexType type) : m_path(tex_path)
 
 void GLTexture::bind()
 {
-    glBindTexture(GL_TEXTURE_2D, m_texid);
+    GLCALL(glBindTexture(GL_TEXTURE_2D, m_texid));
 }
 
-GLTexture::~GLTexture() { glDeleteTextures(1, &m_texid); }
+GLTexture::~GLTexture() { GLCALL(glDeleteTextures(1, &m_texid); )}
 
 }

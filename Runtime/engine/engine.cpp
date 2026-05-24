@@ -97,6 +97,7 @@ void Engine::run(Uptr<Sandbox> sandbox)
     }
 
     m_imgui->end();
+    Renderer2D::shutdown();
 }
 
 void Engine::set_fps(uint8_t target_fps) {
@@ -142,7 +143,7 @@ void Engine::on_window_resize(const WindowResizedEvent& e) {
 
 void Engine::on_window_quit(const WindowQuitEvent&) {
     K_INFO("Shutting down Klein");
-    Renderer2D::shutdown();
+    // Renderer2D::shutdown();
     m_window->running = false;
 }
 
