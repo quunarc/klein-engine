@@ -76,7 +76,7 @@ private:
     float m_camera_speed{2.0f};
     float m_zoom{1.0f};
     // float m_lerp_target_zoom{1.0f};
-    float m_aspect_ratio;
+    float m_aspect_ratio{1.0f};
 
 };
 
