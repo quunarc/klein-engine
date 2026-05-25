@@ -58,7 +58,7 @@ void Input::poll_sdl()
             K_INFO("Gamepad detected!");
         }
         if (e.type == SDL_EVENT_QUIT) {
-            event_bus.emit(WindowQuitEvent{});
+            event_bus.emit_queue<WindowQuitEvent>();
         }
         if (e.type == SDL_EVENT_WINDOW_RESIZED) {
             event_bus.emit(WindowResizedEvent{(uint32_t)e.window.data1, (uint32_t)e.window.data2});

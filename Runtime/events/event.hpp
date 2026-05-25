@@ -2,33 +2,41 @@
 
 namespace Klein {
 
-#define EVENT_TYPE(x) \
-    virtual EventType get_type() const override { return get_static_type(); }                               \
-    static  EventType get_static_type()         { return EventType::x; }                                    \
+using EventTypeID = uint32_t;
 
-enum class EventType
-{
-    None = 0,
+#define NEW_EVENT(event_name) class event_name : public BaseEvent<event_name>
 
-    // Window
-    WindowResize,
-    WindowQuit,
-    SDLGeneral,
+inline EventTypeID register_new_event_type() {
+    static EventTypeID internal_id = 0;
+    return internal_id++;
+}
 
-    // Key
-    KeyPress,
-    KeyRelease,
+template <typename T>
+inline EventTypeID get_event_type_id() {
+    static const EventTypeID type_id = register_new_event_type();
+    return type_id;
+}
 
-    // Mouse
-    MouseMove,
-    MouseScroll
-};
-
-class Event
-{
+class Event {
 public:
     virtual ~Event() = default;
-    virtual EventType get_type() const = 0;     // Incase you forgot, = 0 means it HAS to be implemented
+
+    virtual EventTypeID get_type_id() const = 0;
+    virtual const char* get_name() const = 0;
+
+    /*mutable*/ bool handled{false};
+};
+
+template <typename Derived>
+class BaseEvent : public Event {
+public:
+    EventTypeID get_type_id() const override {
+        return get_event_type_id<Derived>();
+    }
+
+    const char* get_name() const override {
+        return typeid(Derived).name();
+    }
 };
 
 }

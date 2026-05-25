@@ -19,12 +19,20 @@ Ref<Camera> player_cam;
 
 uint32_t quad_color = 0xffdd61ff;
 
+NEW_EVENT(PlayerHealEvent)
+{
+    public: PlayerHealEvent(int health) : m_health(health) {}
+            int m_health;
+};
+
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 public:
 
 void on_create() override
 {
     std::cout << "Game has been created!!!\n";
+
+    EventBus::Get().add_listener<PlayerHealEvent>(BIND_FN(Game::heal_player));
 
     engine.get_window().set_bg_color() = 0x171715;
     player_cam = Camera::CreateOrthographic((float)engine.get_window().get_width() / (float)engine.get_window().get_height());
@@ -41,7 +49,7 @@ void on_create() override
 void on_update(float dt) override
 {
     if (input.is_key_pressed_once(Key::C))
-        engine.get_timer_manager().get_timer(1).stop();
+        EventBus::Get().emit_queue<PlayerHealEvent>(10);
 
     player_cam->update(dt);
 
@@ -56,9 +64,12 @@ void on_update(float dt) override
     Renderer::end_scene();
 }
 
-void on_quit(const WindowQuitEvent&)
+int player_health{100};
+
+void heal_player(const PlayerHealEvent& e)
 {
-    // Renderer2D::shutdown();
+    player_health += e.m_health;
+    K_INFO("Player health: {}", player_health);
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
