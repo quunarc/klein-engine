@@ -86,6 +86,8 @@ void Engine::run(Uptr<Sandbox> sandbox)
         get_timer_manager().tick(dt);
 
         m_input->poll_events();
+        get_event_bus().process_queue();
+
         sandbox->on_update(dt);
 
         m_imgui->begin();

@@ -43,23 +43,39 @@ public:
         listener.id = generate_id();
         listener.callback = callback_te;
 
-        EventType type = E::get_static_type();
-        m_listeners[type].push_back(listener);
+        EventTypeID type_id = get_event_type_id<E>();
+        m_listeners[type_id].push_back(listener);
 
         return listener.id;
     }
 
     void emit(const Event& event)
     {
-        EventType type = event.get_type();
+        EventTypeID type_id = event.get_type_id();
 
-        auto iter = m_listeners.find(type);
+        auto iter = m_listeners.find(type_id);
 
         // .end() because unordered_map returns an iterator to the map's end if no value is found
         if (iter == m_listeners.end()) return;
 
         for (auto& listener : iter->second) {
             listener.callback(event);
+        }
+    }
+
+    template <typename E, typename... Args>
+    void queue_event(Args&&... args) {
+        m_event_queue.push_back(std::make_unique<E>(std::forward<Args>(args)...));
+    }
+
+    void process_queue() {
+        if (m_event_queue.empty()) return;
+
+        std::vector<std::unique_ptr<Event>> processing_buffer;
+        processing_buffer.swap(m_event_queue);
+
+        for (const auto& event : processing_buffer) {
+            emit(*event);
         }
     }
 
@@ -89,7 +105,8 @@ private:
 private:
     EventBus(){}
 
-    std::unordered_map<EventType, std::vector<EventListener>> m_listeners;
+    std::unordered_map<EventTypeID, std::vector<EventListener>> m_listeners;
+    std::vector<std::unique_ptr<Event>> m_event_queue;
 };
 
 }
