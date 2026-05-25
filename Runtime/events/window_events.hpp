@@ -4,24 +4,20 @@
 
 namespace Klein {
 
-class WindowResizedEvent : public Event
+NEW_EVENT(WindowResizedEvent)
 {
 public:
     WindowResizedEvent(uint32_t w, uint32_t h) : m_width(w), m_height(h) {}
-
-    EVENT_TYPE(WindowResize)
 
     uint32_t m_width;
     uint32_t m_height;
 private:
 };
 
-class WindowQuitEvent : public Event
+NEW_EVENT(WindowQuitEvent)
 {
 public:
     WindowQuitEvent() {}
-
-    EVENT_TYPE(WindowQuit)
 
 private:
 
@@ -29,12 +25,10 @@ private:
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-class SDLGeneralEvent : public Event
+NEW_EVENT(SDLGeneralEvent)
 {
 public:
     SDLGeneralEvent(SDL_Event& e) : m_event(e) {}
-
-    EVENT_TYPE(SDLGeneral)
 
     SDL_Event m_event;
 };

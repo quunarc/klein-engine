@@ -6,27 +6,23 @@
 
 namespace Klein {
 
-class KeyPressedEvent : public Event
+NEW_EVENT(KeyPressedEvent)
 {
 public:
     KeyPressedEvent(enum Key keycode) : m_keycode(keycode) {}
 
     enum Key get_keycode() const { return m_keycode; }
 
-    EVENT_TYPE(KeyPress)
-
 private:
     enum Key m_keycode;
 };
 
-class KeyReleasedEvent : public Event
+NEW_EVENT(KeyReleasedEvent)
 {
 public:
     KeyReleasedEvent(enum Key keycode) : m_keycode(keycode) {}
 
     enum Key get_keycode() const { return m_keycode; }
-
-    EVENT_TYPE(KeyRelease)
 
 private:
     enum Key m_keycode;
