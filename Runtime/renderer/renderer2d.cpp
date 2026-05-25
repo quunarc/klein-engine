@@ -26,14 +26,13 @@ void Renderer2D::set_data()
 {
     m_Rstate = MakeUptr<RenderState>();
     m_Rstate->quad_vertex_array = VertexArray::Create();
-    K_INFO("quad_vertex_array id {}", m_Rstate->quad_vertex_array->get_id());
 
     std::vector<float> quad_vertices = {
         // positions (x, y, z)    colors (RGBA)           texture coords (u, v)
         -0.5f, -0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 0.0f, 0.0f,  // bottom-left
-         0.5f, -0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 0.1f, 0.0f,  // bottom-right
-         0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 0.1f, 0.1f,  // top-right
-        -0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 0.0f, 0.1f,  // top-left
+         0.5f, -0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 1.0f, 0.0f,  // bottom-right
+         0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 1.0f, 1.0f,  // top-right
+        -0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 0.0f, 1.0f,  // top-left
     };
 
     Ref<VertexBuffer> quad_data = VertexBuffer::Create(quad_vertices);
