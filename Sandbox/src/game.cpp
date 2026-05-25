@@ -49,7 +49,7 @@ void on_create() override
 void on_update(float dt) override
 {
     if (input.is_key_pressed_once(Key::C))
-        EventBus::Get().queue_event<PlayerHealEvent>(10);
+        EventBus::Get().emit_queue<PlayerHealEvent>(10);
 
     player_cam->update(dt);
 

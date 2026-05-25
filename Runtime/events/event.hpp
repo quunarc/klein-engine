@@ -23,6 +23,8 @@ public:
 
     virtual EventTypeID get_type_id() const = 0;
     virtual const char* get_name() const = 0;
+
+    /*mutable*/ bool handled{false};
 };
 
 template <typename Derived>
