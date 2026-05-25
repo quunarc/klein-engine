@@ -13,6 +13,7 @@ Input& input = engine.get_input();
 
 Ref<Texture> tex;
 Ref<Texture> tex2;
+Ref<Texture> cot;
 
 Ref<Camera> player_cam;
 
@@ -32,6 +33,7 @@ void on_create() override
 
     tex = Texture::Create("assets/textures/rain_world.jpeg");
     tex2 = Texture::Create("assets/textures/shiina_mayuri.jpg");
+    cot = Texture::Create("assets/textures/cot_hk_real.png");
 
     Renderer2D::set_data();
 }
@@ -45,6 +47,7 @@ void on_update(float dt) override
 
     Renderer2D::begin_scene(*player_cam);
 
+    Renderer2D::draw_quad({0.0f, 0.0f, -0.1f}, {12.39f, 7.00f}, cot);
     Renderer2D::draw_quad({0.0f, 0.0f, 0.0f}, {0.25f, 0.25f}, {K_HEX_RGBA(quad_color)});
     Renderer2D::draw_quad({2.0f, 0.0f, 0.0f}, {1.25f, 0.25f}, {K_HEX_RGBA(0x24a4ffff)});
     Renderer2D::draw_quad({2.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex2);

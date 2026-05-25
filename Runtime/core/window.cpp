@@ -29,7 +29,7 @@ Window::Window(WindowCreationSpec&& spec)
 
     K_INFO("Creating SDL_GL Context");
     m_sdl_glcontext = SDL_GL_CreateContext(m_sdl_window.get());
-    if (!m_sdl_window) {
+    if (!m_sdl_glcontext) {
         fprintf(stderr, "OpenGL context creation failed: %s\n", SDL_GetError());
         SDL_DestroyWindow(m_sdl_window.get());
         SDL_Quit();
@@ -43,7 +43,7 @@ Window::Window(WindowCreationSpec&& spec)
 void Window::init_sdl()
 {
     K_INFO("Initializating SDL");
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD) == 0) {
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
         K_ERROR("SDL Video Initialization failed: {}", SDL_GetError());
     }
 
@@ -54,8 +54,8 @@ void Window::init_sdl()
     SDL_GL_SetAttribute(SDL_GL_BLUE_SIZE, 5);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 5);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 }
 

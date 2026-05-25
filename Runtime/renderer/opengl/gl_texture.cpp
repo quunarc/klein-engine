@@ -20,10 +20,41 @@ GLTexture::GLTexture(const fs::path& tex_path, TexType type) : m_path(tex_path)
 
         stbi_set_flip_vertically_on_load(1);
         stbi_uc* data = stbi_load(path_abs.c_str(), &width, &height, &nr_channels, 0);
+        if (!data)
+        {
+            K_ERROR("Failed to load texture: {}", path_abs);
+            K_ERROR("stb reason: {}", stbi_failure_reason());
+            return;
+        }
 
         // Resolve channels
-        if      (nr_channels == 4) { internalformat = GL_RGBA8; format = GL_RGBA; }
-        else if (nr_channels == 3) { internalformat = GL_RGB8;  format = GL_RGB; }
+        switch (nr_channels)
+        {
+        case 1:
+            internalformat = GL_R8;
+            format = GL_RED;
+            break;
+
+        case 2:
+            internalformat = GL_RG8;
+            format = GL_RG;
+            break;
+
+        case 3:
+            internalformat = GL_RGB8;
+            format = GL_RGB;
+            break;
+
+        case 4:
+            internalformat = GL_RGBA8;
+            format = GL_RGBA;
+            break;
+
+        default:
+            K_ERROR("Unsupported channel count: {}", nr_channels);
+            stbi_image_free(data);
+            return;
+        }
 
         m_width = width;
         m_height = height;
