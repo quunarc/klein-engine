@@ -64,7 +64,7 @@ public:
     }
 
     template <typename E, typename... Args>
-    void queue_event(Args&&... args) {
+    void emit_queue(Args&&... args) {
         m_event_queue.push_back(std::make_unique<E>(std::forward<Args>(args)...));
     }
 

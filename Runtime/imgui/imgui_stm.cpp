@@ -113,7 +113,7 @@ void ImGuiSTM::update()
         if (ImGui::BeginMenu("File")) {
             if (ImGui::MenuItem("New", "Ctrl+N")) {  }
             if (ImGui::MenuItem("Open", "Ctrl+O")) {  }
-            if (ImGui::MenuItem("Close", "Escape")) { EventBus::Get().emit(WindowQuitEvent{}); }
+            if (ImGui::MenuItem("Close", "Escape")) { EventBus::Get().emit_queue<WindowQuitEvent>(); }
 
             if (ImGui::BeginMenu("Recent Projects")) {
                 ImGui::MenuItem("Project1.exe");
