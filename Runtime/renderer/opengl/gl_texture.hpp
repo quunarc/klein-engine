@@ -9,6 +9,7 @@ class GLTexture : public Texture
 {
 public:
     GLTexture(const fs::path&, TexType);
+    GLTexture(const uint32_t& width, const uint32_t& height, const uint64_t&, TexType);
     ~GLTexture();
 
     virtual void bind() override;

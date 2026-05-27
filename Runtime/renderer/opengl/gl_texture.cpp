@@ -82,6 +82,37 @@ GLTexture::GLTexture(const fs::path& tex_path, TexType type) : m_path(tex_path)
     }
 }
 
+GLTexture::GLTexture(const uint32_t& width, const uint32_t& height, const uint64_t& color, TexType type)
+{
+    switch (type)
+    {
+    case TexType::Type2D:
+    {
+        m_width = width;
+        m_height = height;
+
+        GLCALL(glCreateTextures(GL_TEXTURE_2D, 1, &m_texid));
+        GLCALL(glTextureStorage2D(m_texid, 1, GL_RGBA8, m_width, m_height));
+
+        GLCALL(glTextureParameteri(m_texid, GL_TEXTURE_MIN_FILTER, GL_LINEAR));
+        GLCALL(glTextureParameteri(m_texid, GL_TEXTURE_MAG_FILTER, GL_NEAREST));
+        GLCALL(glTextureParameteri(m_texid, GL_TEXTURE_WRAP_S, GL_REPEAT));
+        GLCALL(glTextureParameteri(m_texid, GL_TEXTURE_WRAP_T, GL_REPEAT));
+
+        GLCALL(glTextureSubImage2D(m_texid, 0, 0, 0, m_width, m_height, GL_RGBA, GL_UNSIGNED_BYTE, &color))
+
+        break;
+    }
+
+    case TexType::Type3D:
+    {
+        K_WARN("Not Implemented Yet");
+        break;
+    }
+
+    }
+}
+
 void GLTexture::bind()
 {
     GLCALL(glBindTexture(GL_TEXTURE_2D, m_texid));

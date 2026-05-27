@@ -24,4 +24,20 @@ Ref<Texture> Texture::Create(const fs::path& tex_path, TexType type)
     return nullptr;
 }
 
+Ref<Texture> Texture::Create(const uint32_t& width, const uint32_t& height, const uint64_t& color, TexType type)
+{
+    switch (RendererAPI::get_backend())
+    {
+    case Backend::OpenGL:
+        return MakeRef<GLTexture>(width, height, color, type);
+        break;
+
+    case Backend::None:
+        K_ASSERT_CORE(false, "Can't create texture for no backend");
+        break;
+    }
+
+    return nullptr;
+}
+
 }

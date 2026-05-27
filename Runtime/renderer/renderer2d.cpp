@@ -15,9 +15,9 @@ using namespace Math;
 
 struct Renderer2D::RenderState
 {
-    Ref<VertexArray>   quad_vertex_array;
-    Ref<Shader>        quad_solid_color_shader;
-    Ref<Shader>        quad_texture_shader;
+    Ref<VertexArray>    quad_vertex_array;
+    Ref<Shader>         quad_texture_shader;
+    Ref<Texture>        quad_solid_color_texture;
 };
 
 Uptr<Renderer2D::RenderState> Renderer2D::m_Rstate = nullptr;
@@ -47,7 +47,8 @@ void Renderer2D::set_data()
     Ref<IndexBuffer> quad_ibo = IndexBuffer::Create(quad_indices, sizeof(quad_indices) / sizeof(uint32_t));
     m_Rstate->quad_vertex_array->set_index_buffer(quad_ibo);
 
-    m_Rstate->quad_solid_color_shader = Shader::Create("assets/shaders/quad_solid_color.glsl");
+    m_Rstate->quad_solid_color_texture = Texture::Create(1,1);
+
     m_Rstate->quad_texture_shader = Shader::Create("assets/shaders/quad_texture.glsl");
     m_Rstate->quad_texture_shader->use();
     m_Rstate->quad_texture_shader->set("u_Texture", 0);
@@ -55,21 +56,18 @@ void Renderer2D::set_data()
 
 void Renderer2D::begin_scene(const Camera& camera)
 {
-    m_Rstate->quad_solid_color_shader->use();
-    m_Rstate->quad_solid_color_shader->set("u_view_x_projection", camera.get_view_x_proj());
-    m_Rstate->quad_solid_color_shader->set("u_transform", Mat4(1.0f));
-
     m_Rstate->quad_texture_shader->use();
     m_Rstate->quad_texture_shader->set("u_view_x_projection", camera.get_view_x_proj());
 }
 
 void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, [[maybe_unused]] const Math::Vec4 color)
 {
-    m_Rstate->quad_solid_color_shader->use();
+    m_Rstate->quad_texture_shader->use();
+    m_Rstate->quad_solid_color_texture->bind();
 
     Mat4 transform = Translate(glm::mat4(1.0f), position) * Scale(glm::mat4(1.0f), { size.x, size.y, 1.0f });
-    m_Rstate->quad_solid_color_shader->set("u_transform", transform);
-    m_Rstate->quad_solid_color_shader->set("u_Color", color);
+    m_Rstate->quad_texture_shader->set("u_transform", transform);
+    m_Rstate->quad_texture_shader->set("u_Color", color);
 
     m_Rstate->quad_vertex_array->bind();
     Renderer::get_api().draw_elements(m_Rstate->quad_vertex_array);
@@ -78,13 +76,14 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, [[
 void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, const Ref<Texture> texture)
 {
     m_Rstate->quad_texture_shader->use();
+    m_Rstate->quad_texture_shader->set("u_Color", Vec4(1.0f));
 
     Mat4 transform = Translate(glm::mat4(1.0f), position) * Scale(glm::mat4(1.0f), { size.x, size.y, 1.0f });
     m_Rstate->quad_texture_shader->set("u_transform", transform);
 
+    m_Rstate->quad_vertex_array->bind();
     texture->bind();
 
-    m_Rstate->quad_vertex_array->bind();
     Renderer::get_api().draw_elements(m_Rstate->quad_vertex_array);
 }
 
