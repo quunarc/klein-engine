@@ -106,7 +106,7 @@ int window_flags = ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoTitleBar;
 void ImGuiSTM::update()
 {
     // NOTE: Just a test window, will be replaced later
-    ImGui::Begin("My Window", nullptr, window_flags);
+    ImGui::Begin("Debug", nullptr, window_flags);
 
     if (ImGui::BeginMenuBar()) {
 
@@ -142,12 +142,18 @@ void ImGuiSTM::update()
     ImGui::Text("RAM Usage: %dMB", get_ram_usage() / 10240);
 
     ImGui::End();
+
+    EventBus::Get().emit(ImGuiUpdate());
+}
+
+void ImGuiSTM::end()
+{
     ImGui::Render();
 
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
-void ImGuiSTM::end()
+void ImGuiSTM::destroy()
 {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplSDL3_Shutdown();

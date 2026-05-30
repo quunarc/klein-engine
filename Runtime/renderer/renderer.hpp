@@ -19,7 +19,7 @@ public:
 
     static void submit(const Ref<Shader>& shader, const Ref<VertexArray>&);
 
-    static RendererAPI&     get_api()       { return *s_rapi; }
+    static RendererAPI&     api()       { return *s_rapi; }
 
 private:
     static Uptr<RendererAPI> s_rapi;
