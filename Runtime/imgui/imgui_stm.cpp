@@ -84,65 +84,11 @@ void ImGuiSTM::begin()
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
     // ImGui::DockSpaceOverViewport();
-    ImGui::ShowDemoWindow();
-}
-
-static void AlignTextRight(const char* text)
-{
-    int end_spacing = 9;
-    float text_width = ImGui::CalcTextSize(text).x;
-    ImGui::SameLine(ImGui::GetWindowWidth() - text_width - ImGui::GetStyle().ItemSpacing.x - end_spacing);
-    ImGui::Text("%s", text);
-}
-
-namespace {
-
-bool show_style = false;
-bool no_move = false;
-int window_flags = ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoTitleBar;
-
+    // ImGui::ShowDemoWindow();
 }
 
 void ImGuiSTM::update()
 {
-    // NOTE: Just a test window, will be replaced later
-    ImGui::Begin("Debug", nullptr, window_flags);
-
-    if (ImGui::BeginMenuBar()) {
-
-        if (ImGui::BeginMenu("File")) {
-            if (ImGui::MenuItem("New", "Ctrl+N")) {  }
-            if (ImGui::MenuItem("Open", "Ctrl+O")) {  }
-            if (ImGui::MenuItem("Close", "Escape")) { EventBus::Get().emit_queue<WindowQuitEvent>(); }
-
-            if (ImGui::BeginMenu("Recent Projects")) {
-                ImGui::MenuItem("Project1.exe");
-                ImGui::EndMenu();
-            }
-            ImGui::EndMenu();
-        }
-        if (ImGui::MenuItem("Edit")) {
-            ImGui::EndMenu();
-        }
-
-        AlignTextRight("Editor");
-
-        ImGui::EndMenuBar();
-    }
-
-    ImGui::Checkbox("Show Style Editor", &show_style);
-    if (show_style) {
-        ImGui::Begin("Style Editor", &show_style);
-        ImGui::ShowStyleEditor();
-        ImGui::End();
-    }
-    ImGui::Checkbox("No Move", &no_move);
-    if (no_move) window_flags |= ImGuiWindowFlags_NoMove;
-    ImGui::Separator();
-    ImGui::Text("RAM Usage: %dMB", get_ram_usage() / 10240);
-
-    ImGui::End();
-
     EventBus::Get().emit(ImGuiUpdate());
 }
 

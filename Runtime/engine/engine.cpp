@@ -88,6 +88,9 @@ void Engine::run(Uptr<Sandbox> sandbox)
         m_input->poll_events();
         get_event_bus().process_queue();
 
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
         sandbox->on_update(dt);
 
         m_imgui->begin();
