@@ -80,8 +80,8 @@ void Engine::run(Uptr<Sandbox> sandbox)
         m_time->tick();
         float dt = m_time->delta_time();
 
-        Renderer::get_api().clear_window(m_window->get_bg_color());
-        Renderer::get_api().clear_buffer();
+        Renderer::api().clear_window(m_window->get_bg_color());
+        Renderer::api().clear_buffer();
 
         get_timer_manager().tick(dt);
 
@@ -92,13 +92,14 @@ void Engine::run(Uptr<Sandbox> sandbox)
 
         m_imgui->begin();
         m_imgui->update();
+        m_imgui->end();
 
         m_window->swap_window();
 
         std::this_thread::sleep_for(std::chrono::milliseconds(1000 / m_metadata.target_fps));
     }
 
-    m_imgui->end();
+    m_imgui->destroy();
     Renderer2D::shutdown();
 }
 

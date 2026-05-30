@@ -70,7 +70,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, [[
     m_Rstate->quad_texture_shader->set("u_Color", color);
 
     m_Rstate->quad_vertex_array->bind();
-    Renderer::get_api().draw_elements(m_Rstate->quad_vertex_array);
+    Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
 }
 
 void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, const Ref<Texture> texture)
@@ -84,7 +84,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, co
     m_Rstate->quad_vertex_array->bind();
     texture->bind();
 
-    Renderer::get_api().draw_elements(m_Rstate->quad_vertex_array);
+    Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
 }
 
 void Renderer2D::shutdown() {
