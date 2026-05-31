@@ -25,7 +25,17 @@ in vec2 o_TexCoord;
 uniform vec4 u_Color;
 uniform sampler2D u_Texture;
 
+float brightness = 0.0;
+float contrast = 1.0;
+
 void main()
 {
-	color = texture(u_Texture, o_TexCoord) * u_Color;
+    vec4 texColor = texture(u_Texture, o_TexCoord) * u_Color;
+
+    // Contrast adjustment
+    vec3 adjustedColor = (texColor.rgb - 0.5) * contrast + 0.5;
+    adjustedColor += brightness;
+    adjustedColor = clamp(adjustedColor, 0.0, 1.0);
+
+	color = vec4(adjustedColor, texColor.a);
 }

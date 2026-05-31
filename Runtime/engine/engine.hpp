@@ -31,7 +31,8 @@ public:
     EventBus&       get_event_bus();
     TimerManager&   get_timer_manager();
 
-    KLogger&     get_logger();
+    KLogger&            get_logger();
+
     inline Config&      get_config()        { return *m_engine_config; }
     inline Input&       get_input()         { return *m_input; }
     inline Window&      get_window()        { return *m_window; }

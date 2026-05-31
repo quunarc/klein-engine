@@ -14,6 +14,7 @@ Input& input = engine.get_input();
 
 Ref<Texture> mars_tex;
 Ref<Texture> earth_tex;
+Ref<Texture> starry_tex;
 Ref<Camera> player_cam;
 
 float sim_speed = 50.0f;
@@ -38,13 +39,14 @@ void on_create() override
     player_cam->set_zoom(0.33f);
     mars_tex = Texture::Create("assets/textures/mars.png");
     earth_tex = Texture::Create("assets/textures/earth.png");
+    starry_tex = Texture::Create("assets/textures/star_bg.jpg");
     Renderer2D::set_data();
-
 }
 
 void on_update(float dt) override
 {
     player_cam->update(dt);
+
     Renderer2D::begin_scene(*player_cam);
     Renderer2D::draw_quad(Mars.get_position(), {0.40f, 0.40f}, mars_tex);
     Renderer2D::draw_quad(Earth.get_position(), {0.50f, 0.50f}, earth_tex);
