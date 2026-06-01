@@ -10,9 +10,12 @@
 #include <core/config.hpp>
 #include <core/window.hpp>
 #include <core/sandbox.hpp>
-#include <core/entry.hpp>
 #include <core/input.hpp>
 #include <core/assert.hpp>
+
+// ImGui
+#include <imgui/imgui_stm.hpp>
+#include <imgui.h>
 
 // Event
 #include <events/window_events.hpp>

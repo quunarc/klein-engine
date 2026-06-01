@@ -1,6 +1,5 @@
-#include <imgui.h>
-#include <imgui/imgui_stm.hpp>
 #include <Klein.hpp>
+#include <core/entry.hpp>
 
 using namespace Klein;
 using namespace Math;

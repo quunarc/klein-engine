@@ -63,6 +63,7 @@ public:
 
     void    set_position(const Math::Vec3& position)    { m_camera_state.m_position = position; m_camera_state.recalculate_matrices(); }
     void    set_rotation(const float& rotation)         { m_camera_state.m_rotation = rotation; m_camera_state.recalculate_matrices(); }
+    void    set_zoom(float zoom)                        { m_zoom = zoom; }
 
     void update(float dt);
     void setup_events();

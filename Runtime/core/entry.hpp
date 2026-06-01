@@ -1,6 +1,8 @@
+#pragma once
 #include "engine/engine.hpp"
 
-namespace Klein {
+namespace Klein
+{
 
 class Sandbox;
 extern Uptr<Sandbox> CreateSandbox();
