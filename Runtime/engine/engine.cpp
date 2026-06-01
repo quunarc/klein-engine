@@ -53,6 +53,7 @@ void Engine::init()
                 m_engine_config->get_or("window.height", 800)));
 
     Renderer::init(Backend::OpenGL);
+    Renderer2D::set_data();
 
     m_imgui->init();
 

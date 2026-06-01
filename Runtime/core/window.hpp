@@ -52,7 +52,7 @@ private:
         std::string title;
         uint32_t        width;
         uint32_t        height;
-        float       bg_color = 0xFFB09E;
+        float       bg_color = 0x171715;
     };
 
 private:
