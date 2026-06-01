@@ -73,12 +73,47 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, [[
     Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
 }
 
+// Quad with rotation
+void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const Math::Vec2 size, const Math::Vec4 color)
+{
+    m_Rstate->quad_texture_shader->use();
+    m_Rstate->quad_solid_color_texture->bind();
+
+    Mat4 transform = Translate(position);
+    transform = Rotate(transform, angle, { 0.0f, 0.0f, 1.0f });
+    transform = Scale(transform, { size.x, size.y, 1.0f });
+
+    m_Rstate->quad_texture_shader->set("u_transform", transform);
+    m_Rstate->quad_texture_shader->set("u_Color", color);
+
+    m_Rstate->quad_vertex_array->bind();
+    Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
+}
+
 void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2 size, const Ref<Texture> texture)
 {
     m_Rstate->quad_texture_shader->use();
     m_Rstate->quad_texture_shader->set("u_Color", Vec4(1.0f));
 
     Mat4 transform = Translate(glm::mat4(1.0f), position) * Scale(glm::mat4(1.0f), { size.x, size.y, 1.0f });
+    m_Rstate->quad_texture_shader->set("u_transform", transform);
+
+    m_Rstate->quad_vertex_array->bind();
+    texture->bind();
+
+    Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
+}
+
+// Quad with rotation and texture
+void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const Math::Vec2 size, const Ref<Texture> texture)
+{
+    m_Rstate->quad_texture_shader->use();
+    m_Rstate->quad_texture_shader->set("u_Color", Vec4(1.0f));
+
+    Mat4 transform = Translate(position);
+    transform = Rotate(transform, angle, { 0.0f, 0.0f, 1.0f });
+    transform = Scale(transform, { size.x, size.y, 1.0f });
+
     m_Rstate->quad_texture_shader->set("u_transform", transform);
 
     m_Rstate->quad_vertex_array->bind();
