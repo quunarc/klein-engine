@@ -8,6 +8,7 @@
 #include <thread>
 #include <memory>
 #include <cstdint>
+#include <cstddef>
 #include <functional>
 #include <SDL3/SDL.h>
 

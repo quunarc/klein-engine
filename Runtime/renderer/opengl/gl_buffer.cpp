@@ -6,6 +6,7 @@
 #include <platform/logger.hpp>
 #include <renderer/buffer.hpp>
 #include <renderer/debug.hpp>
+#include <renderer/renderer2d.hpp>
 #include <renderer/renderer_api.hpp>
 
 namespace Klein
@@ -13,6 +14,7 @@ namespace Klein
 
 using namespace Klein::Math;
 
+// Create a vertex buffer with the passed data
 GLVertexBuffer::GLVertexBuffer(std::vector<float>& data, DrawType draw_type)
 {
     auto usage = draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW;
@@ -22,13 +24,15 @@ GLVertexBuffer::GLVertexBuffer(std::vector<float>& data, DrawType draw_type)
     K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
 }
 
+// Create an EMPTY vertex buffer of the passed size
 GLVertexBuffer::GLVertexBuffer(uint32_t size, DrawType draw_type)
 {
     auto usage = draw_type == DrawType::DYNAMIC ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW;
     GLCALL(glCreateBuffers(1, &vbo_id));
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
     GLCALL(glBufferData(GL_ARRAY_BUFFER, size, nullptr, usage));
-    K_DEBUG("Generated Vertex Buffer: {}", vbo_id);
+    K_DEBUG("Generated Empty Vertex Buffer: {}", vbo_id);
+    K_DEBUG("                        Size : {}", size);
 }
 
 GLVertexBuffer::GLVertexBuffer(std::vector<Vertex>& vertices, DrawType draw_type)
@@ -53,10 +57,10 @@ void GLVertexBuffer::unbind() {
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, 0));
 }
 
-void GLVertexBuffer::update(uint32_t offset, std::vector<float>& data)
+void GLVertexBuffer::update(uint32_t offset, const void* data, size_t size)
 {
     GLCALL(glBindBuffer(GL_ARRAY_BUFFER, vbo_id));
-    GLCALL(glBufferSubData(GL_ARRAY_BUFFER, offset, data.size() * sizeof(float), data.data()));
+    GLCALL(glBufferSubData(GL_ARRAY_BUFFER, offset, size, data));
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

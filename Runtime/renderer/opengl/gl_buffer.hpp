@@ -23,7 +23,7 @@ public:
 
     virtual void set_layout(const VertexBufferLayout& layout) override { m_layout = layout; }
 
-    void update(uint32_t, std::vector<float>&) override;
+    void update(uint32_t, const void*, size_t) override;
 
     virtual void bind()     override;
     virtual void unbind()   override;
@@ -38,7 +38,7 @@ private:
 class GLIndexBuffer : public IndexBuffer
 {
 public:
-    GLIndexBuffer(std::vector<uint32_t>&, uint32_t, DrawType = DrawType::STATIC);
+    GLIndexBuffer(std::vector<uint32_t>& data, uint32_t, DrawType = DrawType::STATIC); // vector reference because data is copied to VRAM
     ~GLIndexBuffer();
 
     virtual void bind() override;

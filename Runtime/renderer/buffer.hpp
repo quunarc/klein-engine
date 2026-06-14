@@ -3,6 +3,7 @@
 #include <glm/geometric.hpp>
 #include <glm/fwd.hpp>
 #include "buffer_layout.hpp"
+#include <renderer/renderer2d.hpp>
 
 namespace Klein
 {
@@ -38,9 +39,18 @@ public:
 
     virtual void set_layout(const VertexBufferLayout& layout) = 0;
 
-    virtual void update(uint32_t, std::vector<float>&) = 0;
+
     virtual void bind()     = 0;
     virtual void unbind()   = 0;
+
+    // type erasure to pass any vector to update
+    template <typename T>
+    void update(uint32_t offset, std::vector<T> data) {
+        update(offset, data.data(), data.size() * sizeof(T));
+    }
+
+private:
+    virtual void update(uint32_t offset, const void* data, size_t size) = 0;
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
