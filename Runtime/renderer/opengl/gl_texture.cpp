@@ -118,6 +118,11 @@ void GLTexture::bind()
     GLCALL(glBindTexture(GL_TEXTURE_2D, m_texid));
 }
 
+uint32_t GLTexture::get_id()
+{
+    return m_texid;
+}
+
 GLTexture::~GLTexture() { GLCALL(glDeleteTextures(1, &m_texid); )}
 
 }

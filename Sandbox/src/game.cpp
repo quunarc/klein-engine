@@ -65,11 +65,11 @@ void on_update(float dt) override
 
     // Renderer2D::draw_quad({0.0f, 0.0f, -0.1f}, {12.39f, 7.00f}, cot);
     // Renderer2D::draw_quad({0.0f, 0.0f, 0.0f}, {0.50f, 0.50f}, quad_glow);
-    Renderer2D::draw_quad({1.0f * sin(SDL_GetTicks() / 1000.0f), 0.0f, 0.0f}, {0.25f , 0.25f}, {K_HEX_RGBA(quad_color)});
-    Renderer2D::draw_quad({0.0f, 1.0f, 0.0f}, {0.25f, 0.25f}, {K_HEX_RGBA(0x24a4ffff)});
-    Renderer2D::draw_quad({2.0f, 0.0f, 0.0f}, Radians(45.0f), {1.25f, 0.25f}, {K_HEX_RGBA(0x24a4ffff)});
-    // Renderer2D::draw_quad({2.0f, 2.0f, 0.0f}, Radians(SDL_GetTicks() / 100.0f), {1.00f, 1.00f}, tex2);
-    // Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex);
+    Renderer2D::draw_quad({1.0f * 2 * sin(SDL_GetTicks() / 1000.0f), 0.0f, 0.0f}, {1.00f , 1.00f}, {K_HEX_RGBA(quad_color)});
+    Renderer2D::draw_quad({0.0f, 4.0f, 0.0f}, {1.00f, 1.00f}, {K_HEX_RGBA(0x24a4ffff)});
+    Renderer2D::draw_quad({6.0f, 0.0f, 0.0f}, Radians(45.0f), {4.00f, 1.00f}, {K_HEX_RGBA(0x24a4ffff)});
+    Renderer2D::draw_quad({2.0f, 2.0f, 0.0f}, Radians(SDL_GetTicks() / 100.0f), {1.00f, 1.00f}, tex2);
+    Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex);
 
     Renderer2D::end_scene();
 }

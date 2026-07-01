@@ -43,6 +43,7 @@ public:
         Klein::Math::Vec3 position;
         Klein::Math::Vec4 color;
         Klein::Math::Vec2 texture_coords;
+        int               tex_slot_index;
     };
 
 private:

@@ -10,11 +10,6 @@
 
 #include <glad.h>
 
-// TODO:
-// 1. (inside draw_quad) Make a draw command and assign the args into it then push it back into m_command_queue
-// 2. Make a new execute queue function that iterates over all the commands then sets the individual vertices of quads
-// 3. Make a new flush or draw function that glSubData the vertices and draws the batch
-
 namespace Klein
 {
 
@@ -36,12 +31,18 @@ using namespace Math;
 
 struct Renderer2D::RenderState
 {
-    const uint32_t      MAX_QUADS = 1000;
-    const uint32_t      MAX_VERTICES = MAX_QUADS * 4;
-    const uint32_t      MAX_INDICES = MAX_QUADS * 6;
+    static constexpr uint32_t      MAX_QUADS = 1000;
+    static constexpr uint32_t      MAX_VERTICES = MAX_QUADS * 4;
+    static constexpr uint32_t      MAX_INDICES = MAX_QUADS * 6;
+    static constexpr uint32_t      MAX_TEX_SLOTS = 16; // modern gpus usually have much more
 
     uint32_t    vertex_curr{0};
     uint32_t    draw_calls{0};
+    uint32_t    texture_slots_counter;
+
+    // stores the texture id bound to a texture slot.
+    // texture slot 0 always stores the 1x1 colored texture.
+    std::array<uint32_t, MAX_TEX_SLOTS> texture_slot_to_id;
 
     Ref<VertexArray>    quad_vertex_array;
     Ref<VertexBuffer>   quad_vertex_buffer;
@@ -55,15 +56,8 @@ Uptr<Renderer2D::RenderState> Renderer2D::m_Rstate = nullptr;
 void Renderer2D::set_data()
 {
     m_Rstate = MakeUptr<RenderState>();
-    m_Rstate->quad_vertex_array = VertexArray::Create();
 
-    // std::vector<float> base_quad_vertices = {
-    //     // positions (x, y, z)    colors (RGBA)           texture coords (u, v)
-    //     -0.5f, -0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 0.0f, 0.0f,  // bottom-left
-    //      0.5f, -0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 1.0f, 0.0f,  // bottom-right
-    //      0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 1.0f, 1.0f,  // top-right
-    //     -0.5f,  0.5f, 0.0f,       K_HEX_RGBA(0xffdd61ff), 0.0f, 1.0f,  // top-left
-    // };
+    m_Rstate->quad_vertex_array = VertexArray::Create();
 
     // Vertex buffer later to be filled with individual draw calls.
     m_Rstate->quad_vertex_buffer = VertexBuffer::Create(m_Rstate->MAX_VERTICES * sizeof(QuadVertex)); // 4000 vertices per batch
@@ -71,14 +65,18 @@ void Renderer2D::set_data()
     quad_layout.add_element("position");
     quad_layout.add_element("color", BufferDataType::Vec4);
     quad_layout.add_element("texture", BufferDataType::Vec2);
+    quad_layout.add_element("texture_slot_index", BufferDataType::Int);
     m_Rstate->quad_vertex_buffer->set_layout(quad_layout);
     m_Rstate->quad_vertex_array->set_vertex_buffer(m_Rstate->quad_vertex_buffer);
 
     m_vertices.resize(m_Rstate->MAX_VERTICES);
-    // m_command_queue.reserve(m_Rstate->MAX_VERTICES * sizeof(QuadVertex));
 
     std::vector<uint32_t> quad_indices;
     quad_indices.resize(m_Rstate->MAX_INDICES);
+
+    // sampler array storing texture slots indices for the fragment shader
+    std::array<int, RenderState::MAX_TEX_SLOTS> texture_slot_indices;
+    for (int i{0}; i < 16; i++) texture_slot_indices[i] = i;
 
     // Set the indices of the subsequent quads beforehand
     uint32_t offset = 0;
@@ -100,9 +98,10 @@ void Renderer2D::set_data()
 
     // Create 1x1 texture with a solid default color
     m_Rstate->quad_solid_color_texture = Texture::Create(1,1);
+
     m_Rstate->quad_texture_shader = Shader::Create("assets/shaders/quad_texture.glsl");
     m_Rstate->quad_texture_shader->use();
-    m_Rstate->quad_texture_shader->set("u_Texture", 0);
+    m_Rstate->quad_texture_shader->set("u_Textures", texture_slot_indices);
 }
 
 uint32_t Renderer2D::get_draw_calls() { return m_Rstate->draw_calls; }
@@ -122,7 +121,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2& size, c
 
     cmd.transform = transform;
     cmd.color = color;
-    cmd.tex_id = 0;
+    cmd.tex_id = m_Rstate->quad_solid_color_texture->get_id(); // NOTE: this can be cached
     cmd.depth = position.z;
 
     m_command_queue.push_back(cmd);
@@ -139,7 +138,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const 
 
     cmd.transform = transform;
     cmd.color = color;
-    cmd.tex_id = 0;
+    cmd.tex_id = m_Rstate->quad_solid_color_texture->get_id();
     cmd.depth = position.z;
 
     m_command_queue.push_back(cmd);
@@ -148,34 +147,34 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const 
 // Quad with texture
 void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2& size, const Ref<Texture> texture)
 {
-    m_Rstate->quad_texture_shader->use();
-    m_Rstate->quad_texture_shader->set("u_Color", Vec4(1.0f));
+    QuadDrawCommand cmd;
 
-    Mat4 transform = Translate(glm::mat4(1.0f), position) * Scale(glm::mat4(1.0f), { size.x, size.y, 1.0f });
-    m_Rstate->quad_texture_shader->set("u_transform", transform);
+    Mat4 transform = Translate(position);
+    transform = Scale(transform, { size.x, size.y, 1.0f });
 
-    m_Rstate->quad_vertex_array->bind();
-    texture->bind();
+    cmd.transform = transform;
+    cmd.color = Vec4(1.0f);
+    cmd.tex_id = texture->get_id();
+    cmd.depth = position.z;
 
-    Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
+    m_command_queue.push_back(cmd);
 }
 
 // Quad with rotation and texture
 void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const Math::Vec2& size, const Ref<Texture> texture)
 {
-    m_Rstate->quad_texture_shader->use();
-    m_Rstate->quad_texture_shader->set("u_Color", Vec4(1.0f));
+    QuadDrawCommand cmd;
 
     Mat4 transform = Translate(position);
     transform = Rotate(transform, angle, { 0.0f, 0.0f, 1.0f });
     transform = Scale(transform, { size.x, size.y, 1.0f });
 
-    m_Rstate->quad_texture_shader->set("u_transform", transform);
+    cmd.transform = transform;
+    cmd.color = Vec4(1.0f);
+    cmd.tex_id = texture->get_id();
+    cmd.depth = position.z;
 
-    m_Rstate->quad_vertex_array->bind();
-    texture->bind();
-
-    Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
+    m_command_queue.push_back(cmd);
 }
 
 void Renderer2D::flush_batch()
@@ -184,33 +183,57 @@ void Renderer2D::flush_batch()
 
     m_Rstate->quad_texture_shader->use();
     m_Rstate->quad_vertex_array->bind();
-
     m_Rstate->quad_vertex_buffer->bind();
 
-    // glBufferSubData(
-    //     GL_ARRAY_BUFFER,
-    //     0,
-    //     (m_Rstate->vertex_curr) * sizeof(QuadVertex), // Exact byte size!
-    //     m_vertices.data()                       // .data() gives the raw C-array pointer
-    // );
+    for (uint32_t i = 0; i < m_Rstate->texture_slots_counter; i++) {
+        glBindTextureUnit(i, m_Rstate->texture_slot_to_id[i]);
+    }
 
     m_Rstate->quad_vertex_buffer->update(0, m_vertices);
 
     Renderer::api().draw_elements(m_Rstate->quad_vertex_array);
 
     ++m_Rstate->draw_calls;
-    int indices_count = ((m_Rstate->vertex_curr + 1) / 4) * 6;
-    glDrawElements(GL_TRIANGLES, indices_count, GL_UNSIGNED_INT, nullptr);
 }
 
+// DISCLAIMER: Confusing code ahead :>
 void Renderer2D::draw_command_queue()
 {
     m_Rstate->vertex_curr = 0;
     m_Rstate->draw_calls = 0;
 
+    // first texture slot always stores the 1x1 texture.
+    m_Rstate->texture_slot_to_id[0] = m_Rstate->quad_solid_color_texture->get_id();
+    m_Rstate->texture_slots_counter = 1;
+
     for (const auto& cmd : m_command_queue)
     {
+        // although this is the same as texture_slots_counter, we need this float version to send this
+        // nicely to the fragment shader.
+        float texture_slots_counter_float = -1.0f;
+
         if (m_Rstate->vertex_curr >= m_Rstate->MAX_VERTICES) flush_batch();
+        if (m_Rstate->texture_slots_counter >= m_Rstate->MAX_TEX_SLOTS) {
+            flush_batch();
+            m_Rstate->texture_slot_to_id[0] = m_Rstate->quad_solid_color_texture->get_id();
+            m_Rstate->texture_slots_counter = 1;
+        }
+
+        // this checks if the current texture is already bound to a slot
+        for (uint32_t i{1}; i < m_Rstate->MAX_TEX_SLOTS; i++)
+        {
+            if (m_Rstate->texture_slot_to_id[i] == cmd.tex_id) {
+                texture_slots_counter_float = static_cast<float>(i);
+                break;
+            }
+        }
+
+        if (texture_slots_counter_float == -1.0f) // implies current texture is new
+        {
+            m_Rstate->texture_slot_to_id[m_Rstate->texture_slots_counter] = cmd.tex_id;
+            texture_slots_counter_float = static_cast<float>(m_Rstate->texture_slots_counter);
+            m_Rstate->texture_slots_counter++;
+        }
 
         for (int i{0}; i < 4; i++)
         {
@@ -220,6 +243,7 @@ void Renderer2D::draw_command_queue()
             m_vertices[m_Rstate->vertex_curr].position = world_position;
             m_vertices[m_Rstate->vertex_curr].color = cmd.color;
             m_vertices[m_Rstate->vertex_curr].texture_coords = base_quad_tex_pos[i];
+            m_vertices[m_Rstate->vertex_curr].tex_slot_index = texture_slots_counter_float;
 
             m_Rstate->vertex_curr++;
         }
@@ -233,7 +257,7 @@ void Renderer2D::draw_command_queue()
 void Renderer2D::end_scene()
 {
     // sorting using depth so quads with more depth are drawn first
-    std::sort(m_command_queue.begin(), m_command_queue.end(),
+    std::stable_sort(m_command_queue.begin(), m_command_queue.end(),
             [](const QuadDrawCommand& a, const QuadDrawCommand& b)
             { return a.depth < b.depth; }
     );

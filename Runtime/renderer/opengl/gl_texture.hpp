@@ -13,6 +13,7 @@ public:
     ~GLTexture();
 
     virtual void bind() override;
+    virtual uint32_t get_id() override;
 
 private:
     fs::path m_path;

@@ -29,6 +29,8 @@ public:
 
     virtual void use() const = 0;
 
+    // TODO: Add override for simple integer array
+
     // -------------------------- UNIFORM OVERLOADS ---------------------------
     // boolean
     virtual void set(const std::string& name, bool value) = 0;
@@ -50,6 +52,9 @@ public:
     virtual void set(const std::string& name, float v1, float v2) = 0;
     virtual void set(const std::string& name, float v1, float v2, float v3) = 0;
     virtual void set(const std::string& name, float v1, float v2, float v3, float v4) = 0;
+
+    virtual void set(const std::string& name, std::span<float> values) = 0;
+    virtual void set(const std::string& name, std::span<int> values) = 0;
 
     // vectors
     virtual void set(const std::string& name, const Math::Vec2& vector) = 0;

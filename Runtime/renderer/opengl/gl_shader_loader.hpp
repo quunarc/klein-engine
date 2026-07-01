@@ -55,6 +55,10 @@ public:
     virtual void set(const std::string& name, const Math::Vec3& vector) override;
     virtual void set(const std::string& name, const Math::Vec4& vector) override;
 
+    // arrays
+    virtual void set(const std::string& name, std::span<float> values) override;
+    virtual void set(const std::string& name, std::span<int> values) override;
+
     // matrices
     virtual void set(const std::string& name, const Math::Mat2& matrix) override;
     virtual void set(const std::string& name, const Math::Mat3& matrix) override;

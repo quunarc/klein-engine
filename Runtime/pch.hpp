@@ -5,6 +5,7 @@
 #include <vector>
 #include <filesystem>
 #include <string>
+#include <span>
 #include <thread>
 #include <memory>
 #include <cstdint>

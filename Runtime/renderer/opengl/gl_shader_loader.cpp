@@ -327,6 +327,18 @@ void GLShader::set(const std::string& name, float v1, float v2, float v3, float 
     glUniform4f(location, v1, v2, v3, v4);
 }
 
+void GLShader::set(const std::string& name, std::span<float> values)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform1fv(location, static_cast<GLsizei>(values.size()), values.data());
+}
+
+void GLShader::set(const std::string& name, std::span<int> values)
+{
+    GLint location = glGetUniformLocation(m_shaderid, name.c_str());
+    glUniform1iv(location, static_cast<GLsizei>(values.size()), values.data());
+}
+
 void GLShader::set(const std::string& name, const glm::vec2& vector)
 {
     GLint location = glGetUniformLocation(m_shaderid, name.c_str());
