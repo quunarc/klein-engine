@@ -121,7 +121,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2& size, c
 
     cmd.transform = transform;
     cmd.color = color;
-    cmd.tex_id = m_Rstate->quad_solid_color_texture->get_id(); // NOTE: this can be cached
+    cmd.tex_id = m_Rstate->quad_solid_color_texture->get_id(); // NOTE: this id can be cached
     cmd.depth = position.z;
 
     m_command_queue.push_back(cmd);

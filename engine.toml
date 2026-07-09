@@ -14,4 +14,4 @@ project_directory = ''
 engine_name = "Klein Engine"
 renderer_name = "Civita"
 renderer_version = 1.2
-version = '0.2.2'           # Batch Rendering
+version = '0.2.3'           # RAII Profiler

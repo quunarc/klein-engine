@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <core/performance/profiler.hpp>
 
 #include "event.hpp"
 
@@ -26,6 +27,8 @@ public:
         static EventBus instance;
         return instance;
     }
+
+    const ProfilerDB& get_profiler_db() const { return events_profiler_db; }
 
     K_DISABLE_COPY(EventBus)
 
@@ -94,6 +97,9 @@ public:
             }
         }
     }
+
+public:
+    ProfilerDB events_profiler_db;
 
 private:
     static ListenerID generate_id()

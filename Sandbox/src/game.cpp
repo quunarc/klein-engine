@@ -1,5 +1,6 @@
 #include <Klein.hpp>
 #include <core/entry.hpp>
+#include <core/performance/profiler.hpp>
 
 using namespace Klein;
 using namespace Math;
@@ -24,11 +25,13 @@ ImVec4 imgui_quad_color = {K_HEX_RGBA(quad_color)};
 // Custom Events
 NEW_EVENT(PlayerHealEvent)
 {
-    public: PlayerHealEvent(int health) : m_health(health) {}
-            int m_health;
+public: PlayerHealEvent(int health) : m_health(health) {}
+        int m_health;
 };
 
 float delta;
+
+ProfilerDB game_profiler_db;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 public:
@@ -89,6 +92,16 @@ void on_imgui(const ImGuiUpdate&)
            (uint32_t(color.w * 255));
         }(imgui_quad_color);
     }
+    ImGui::Separator();
+
+    // for (int i{0}; i < game_profiler_db.profiler_data.size(); i++) {
+    //     ImGui::Text("%s : %f", game_profiler_db.profiler_data[i].name, game_profiler_db.profiler_data[i].time_ms);
+    // }
+
+    // for (int i{0}; i < EventBus::Get().get_profiler_db().profiler_data.size(); i++) {
+    //     ImGui::Text("%s : %f", EventBus::Get().get_profiler_db().profiler_data[i].name, EventBus::Get().get_profiler_db().profiler_data[i].time_ms );
+    //     if (i >= 40) break;
+    // }
 
     ImGui::End();
 }
