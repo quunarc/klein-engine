@@ -52,11 +52,10 @@ TextureRegion::TextureRegion(const Ref<Texture>& texture)
     m_texture = texture;
 }
 
-// TODO: Implement
-//
-// TextureRegion::TextureRegion(const Ref<Texture>& texture, std::array<Math::Vec2, 4>& region_coords)
-// {
-//
-// }
+TextureRegion::TextureRegion(const Ref<Texture>& texture, const std::array<Math::Vec2, 4>& region_coords)
+{
+    m_region_tex_coord = region_coords;
+    m_texture = texture;
+}
 
 }

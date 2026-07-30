@@ -123,6 +123,12 @@ uint32_t GLTexture::get_id()
     return m_texid;
 }
 
+Math::Vec2 GLTexture::get_size()
+{
+    // return Math::Vec2(m_width, m_height);
+    return {m_width, m_height};
+}
+
 GLTexture::~GLTexture() { GLCALL(glDeleteTextures(1, &m_texid); )}
 
 }

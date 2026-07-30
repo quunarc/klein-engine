@@ -88,4 +88,36 @@ FORCE_INLINE Mat4 Scale(const Mat4& m, const Vec3& v) {
     return glm::scale(m, v);
 }
 
+inline std::array<Vec2, 4> BuildQuadFromCorners(const Vec2& p1, const Vec2& p2)
+{
+    std::array<Vec2, 4> texCoords;
+
+    float minX = std::min(p1.x, p2.x);
+    float minY = std::min(p1.y, p2.y);
+    float maxX = std::max(p1.x, p2.x);
+    float maxY = std::max(p1.y, p2.y);
+
+    texCoords[0] = Vec2(minX, minY); // Top-left
+    texCoords[1] = Vec2(maxX, minY); // Top-right
+    texCoords[2] = Vec2(maxX, maxY); // Bottom-right
+    texCoords[3] = Vec2(minX, maxY); // Bottom-left
+
+    return texCoords;
+}
+
+inline std::array<Vec2, 4> BuildQuadFromCorners(float x1, float y1, float x2, float y2)
+{
+    float minX = std::min(x1, x2);
+    float minY = std::min(y1, y2);
+    float maxX = std::max(x1, x2);
+    float maxY = std::max(y1, y2);
+
+    return std::array<Vec2, 4>{
+        Vec2{minX, minY},
+        Vec2{maxX, minY},
+        Vec2{maxX, maxY},
+        Vec2{minX, maxY}
+    };
+}
+
 }

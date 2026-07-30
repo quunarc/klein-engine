@@ -245,7 +245,7 @@ void Renderer2D::draw_command_queue()
 
             m_vertices[m_Rstate->vertex_curr].position = world_position;
             m_vertices[m_Rstate->vertex_curr].color = cmd.color;
-            m_vertices[m_Rstate->vertex_curr].texture_coords = base_quad_tex_pos[i];
+            m_vertices[m_Rstate->vertex_curr].texture_coords = cmd.tex_coords[i];
             m_vertices[m_Rstate->vertex_curr].tex_slot_index = texture_slots_counter_float;
 
             m_Rstate->vertex_curr++;

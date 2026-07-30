@@ -24,13 +24,15 @@ public:
 
     static Ref<Texture> Create(const fs::path&, TexType = TexType::Type2D);
     static Ref<Texture> Create(const uint32_t&, const uint32_t&, const uint64_t& color = 0xffffffff, TexType = TexType::Type2D);
+
+    virtual Math::Vec2 get_size() = 0;
 };
 
 class TextureRegion
 {
 public:
     TextureRegion(const Ref<Texture>& texture);
-    TextureRegion(const Ref<Texture>& texture, std::array<Math::Vec2, 4>& region_coords);
+    TextureRegion(const Ref<Texture>& texture, const std::array<Math::Vec2, 4>& region_coords);
 
     inline const std::array<Math::Vec2, 4>& get_region() const { return m_region_tex_coord; }
     inline const Ref<Texture>&              get_texture() const { return m_texture; }

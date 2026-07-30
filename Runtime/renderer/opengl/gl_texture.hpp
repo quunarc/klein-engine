@@ -14,6 +14,7 @@ public:
 
     virtual void bind() override;
     virtual uint32_t get_id() override;
+    virtual Math::Vec2 get_size() override;
 
 private:
     fs::path m_path;

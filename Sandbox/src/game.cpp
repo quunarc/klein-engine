@@ -1,6 +1,7 @@
 #include <Klein.hpp>
 #include <core/entry.hpp>
 #include <core/performance/profiler.hpp>
+#include <renderer/sprite_sheet.hpp>
 
 using namespace Klein;
 using namespace Math;
@@ -16,6 +17,7 @@ Ref<Texture> tex;
 Ref<Texture> tex2;
 Ref<Texture> cot;
 Ref<Texture> quad_glow;
+Ref<SpriteSheet> sheet;
 
 Ref<Camera> player_cam;
 
@@ -52,6 +54,7 @@ void on_create() override
     tex2 = Texture::Create("assets/textures/shiina_mayuri.jpg");
     cot = Texture::Create("assets/textures/cot_hk_real.png");
     quad_glow = Texture::Create("assets/textures/circle_glow.png");
+    sheet = MakeRef<SpriteSheet>("assets/textures/character_sheet.png", 32);
 
     Renderer2D::set_data();
 }
@@ -72,7 +75,10 @@ void on_update(float dt) override
     Renderer2D::draw_quad({0.0f, 4.0f, 0.0f}, {1.00f, 1.00f}, {K_HEX_RGBA(0x24a4ffff)});
     Renderer2D::draw_quad({6.0f, 0.0f, 0.0f}, Radians(45.0f), {4.00f, 1.00f}, {K_HEX_RGBA(0x24a4ffff)});
     Renderer2D::draw_quad({2.0f, 2.0f, 0.0f}, Radians(SDL_GetTicks() / 100.0f), {1.00f, 1.00f}, tex2);
-    Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex);
+
+    Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, sheet->at(0, 1));
+
+    // Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex);
 
     Renderer2D::end_scene();
 }
