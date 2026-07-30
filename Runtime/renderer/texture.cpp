@@ -40,4 +40,23 @@ Ref<Texture> Texture::Create(const uint32_t& width, const uint32_t& height, cons
     return nullptr;
 }
 
+TextureRegion::TextureRegion(const Ref<Texture>& texture)
+{
+    m_region_tex_coord = {{
+        { 0.0f, 0.0f },
+        { 1.0f, 0.0f },
+        { 1.0f, 1.0f },
+        { 0.0f, 1.0f }
+    }};
+
+    m_texture = texture;
+}
+
+// TODO: Implement
+//
+// TextureRegion::TextureRegion(const Ref<Texture>& texture, std::array<Math::Vec2, 4>& region_coords)
+// {
+//
+// }
+
 }

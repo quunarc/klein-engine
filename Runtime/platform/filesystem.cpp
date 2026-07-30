@@ -13,6 +13,8 @@ namespace Klein {
 namespace FileSystem
 {
 
+static fs::path project_directory_cached;
+
 std::optional<fs::path> get_executable_directory()
 {
 #ifdef K_PLATFORM_WINDOWS
@@ -27,11 +29,15 @@ std::optional<fs::path> get_executable_directory()
 
 std::optional<fs::path> get_project_directory()
 {
+    if (!project_directory_cached.empty())
+        return project_directory_cached;
+
     fs::path current = get_executable_directory().value_or("");
 
     // there must be a engine.toml
     while (current.has_relative_path()) {
         if (fs::exists(current / "engine.toml")) {
+            project_directory_cached = current;
             return current;
         }
         if (!current.has_parent_path()) break;

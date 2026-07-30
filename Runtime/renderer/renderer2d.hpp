@@ -6,6 +6,7 @@ namespace Klein
 {
 
 class Texture;
+class TextureRegion;
 class Camera;
 class VertexArray;
 class Shader;
@@ -20,8 +21,8 @@ public:
     static void begin_scene(const Camera&);
     static void draw_quad(const Math::Vec3& pos, const Math::Vec2& size = {0.25f, 0.25f}, const Math::Vec4& color = {K_HEX_RGBA(0xffdd61ff)});
     static void draw_quad(const Math::Vec3& pos, const float angle, const Math::Vec2& size = {0.25f, 0.25f}, const Math::Vec4& color = {K_HEX_RGBA(0xffdd61ff)});
-    static void draw_quad(const Math::Vec3& pos, const Math::Vec2& size, const Ref<Texture> texture);
-    static void draw_quad(const Math::Vec3& pos, const float angle, const Math::Vec2& size, const Ref<Texture> texture);
+    static void draw_quad(const Math::Vec3& pos, const Math::Vec2& size, const TextureRegion& texture_region);
+    static void draw_quad(const Math::Vec3& pos, const float angle, const Math::Vec2& size, const TextureRegion& texture);
     static void end_scene();
     static void shutdown();
 
@@ -32,10 +33,11 @@ private:
 public:
     struct QuadDrawCommand
     {
-        Klein::Math::Mat4   transform;
-        Klein::Math::Vec4   color;
-        uint32_t            tex_id;
-        uint16_t            depth;
+        Klein::Math::Mat4                   transform;
+        Klein::Math::Vec4                   color;
+        std::array<Klein::Math::Vec2, 4>    tex_coords;
+        uint32_t                            tex_id;
+        uint16_t                            depth;
     };
 
     struct QuadVertex

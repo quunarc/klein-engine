@@ -1,12 +1,13 @@
 #include "renderer2d.hpp"
 
 #include <core/math/math.hpp>
+#include <platform/logger.hpp>
+
 #include <renderer/camera.hpp>
 #include <renderer/buffer.hpp>
 #include <renderer/shader_loader.hpp>
 #include <renderer/renderer.hpp>
 #include <renderer/texture.hpp>
-#include <platform/logger.hpp>
 
 #include <glad.h>
 
@@ -145,7 +146,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const 
 }
 
 // Quad with texture
-void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2& size, const Ref<Texture> texture)
+void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2& size, const TextureRegion& texture_region)
 {
     QuadDrawCommand cmd;
 
@@ -154,14 +155,15 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2& size, c
 
     cmd.transform = transform;
     cmd.color = Vec4(1.0f);
-    cmd.tex_id = texture->get_id();
+    cmd.tex_coords = texture_region.get_region();
+    cmd.tex_id = texture_region.get_texture()->get_id();
     cmd.depth = position.z;
 
     m_command_queue.push_back(cmd);
 }
 
 // Quad with rotation and texture
-void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const Math::Vec2& size, const Ref<Texture> texture)
+void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const Math::Vec2& size, const TextureRegion& texture_region)
 {
     QuadDrawCommand cmd;
 
@@ -171,7 +173,8 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const 
 
     cmd.transform = transform;
     cmd.color = Vec4(1.0f);
-    cmd.tex_id = texture->get_id();
+    cmd.tex_coords = texture_region.get_region();
+    cmd.tex_id = texture_region.get_texture()->get_id();
     cmd.depth = position.z;
 
     m_command_queue.push_back(cmd);
