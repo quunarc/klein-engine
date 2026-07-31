@@ -54,7 +54,7 @@ void on_create() override
     tex2 = Texture::Create("assets/textures/shiina_mayuri.jpg");
     cot = Texture::Create("assets/textures/cot_hk_real.png");
     quad_glow = Texture::Create("assets/textures/circle_glow.png");
-    sheet = MakeRef<SpriteSheet>("assets/textures/character_sheet.png", 32);
+    sheet = SpriteSheet::Create("assets/textures/character_sheet.png", 32);
 
     Renderer2D::set_data();
 }

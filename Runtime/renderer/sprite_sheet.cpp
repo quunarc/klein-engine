@@ -13,6 +13,16 @@ SpriteSheet::SpriteSheet(const std::filesystem::path& path, uint16_t tile_size) 
     m_texture = Texture::Create(path);
 }
 
+Ref<SpriteSheet> SpriteSheet::Create(const Ref<Texture>& texture, uint16_t tile_size)
+{
+    return MakeRef<SpriteSheet>(texture, tile_size);
+}
+
+Ref<SpriteSheet> SpriteSheet::Create(const std::filesystem::path& path, uint16_t tile_size)
+{
+    return MakeRef<SpriteSheet>(path, tile_size);
+}
+
 TextureRegion SpriteSheet::at(uint16_t x, uint16_t y)
 {
     Math::Vec2 texture_size = m_texture->get_size();
