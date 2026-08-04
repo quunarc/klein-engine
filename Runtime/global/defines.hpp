@@ -20,4 +20,9 @@ auto MakeUptr(Args&&... args) {
     return std::make_unique<T>(std::forward<Args>(args)...);
 }
 
+// ----------------- CONCEPTS ---------------------
+
+template <typename T>
+concept Numerical = std::integral<T> || std::floating_point<T>;
+
 }
