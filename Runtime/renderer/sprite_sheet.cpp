@@ -6,20 +6,19 @@
 namespace Klein
 {
 
-SpriteSheet::SpriteSheet(const Ref<Texture>& texture, uint16_t tile_size) : m_texture(texture), m_tile_size(tile_size) {}
+SpriteSheet::SpriteSheet(const Ref<Texture>& texture, uint16_t tile_size) :
+    m_texture(texture),
+    m_tile_size(tile_size) {}
 
-SpriteSheet::SpriteSheet(const std::filesystem::path& path, uint16_t tile_size) : m_tile_size(tile_size)
-{
-    m_texture = Texture::Create(path);
-}
+SpriteSheet::SpriteSheet(const std::filesystem::path& path, uint16_t tile_size) :
+    m_texture(Texture::Create(path)),
+    m_tile_size(tile_size) {}
 
-Ref<SpriteSheet> SpriteSheet::Create(const Ref<Texture>& texture, uint16_t tile_size)
-{
+Ref<SpriteSheet> SpriteSheet::Create(const Ref<Texture>& texture, uint16_t tile_size) {
     return MakeRef<SpriteSheet>(texture, tile_size);
 }
 
-Ref<SpriteSheet> SpriteSheet::Create(const std::filesystem::path& path, uint16_t tile_size)
-{
+Ref<SpriteSheet> SpriteSheet::Create(const std::filesystem::path& path, uint16_t tile_size) {
     return MakeRef<SpriteSheet>(path, tile_size);
 }
 
@@ -34,14 +33,14 @@ TextureRegion SpriteSheet::at(uint16_t x, uint16_t y)
     float tex_w = (float)m_tile_size / m_texture->get_size().x;
     float tex_h = (float)m_tile_size / m_texture->get_size().y;
 
-    float uv_top = 1.0f - tex_y;           // Convert to UV top
-    float uv_bottom = 1.0f - (tex_y + tex_h); // Convert to UV bottom
+    float uv_top = 1.0f - tex_y;
+    float uv_bottom = 1.0f - (tex_y + tex_h);
 
     auto coords = Math::BuildQuadFromCorners(
         tex_x,          // left
-        uv_top,         // top (flipped)
+        uv_top,         // top
         tex_x + tex_w,  // right
-        uv_bottom       // bottom (flipped)
+        uv_bottom       // bottom
     );
 
     return TextureRegion(m_texture, coords);
