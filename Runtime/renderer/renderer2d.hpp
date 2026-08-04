@@ -27,6 +27,11 @@ public:
     static void shutdown();
 
 private:
+    static void create_vtx_buffers();
+    static void create_index_buffers();
+    static void generate_default_texture();
+    static void create_shader();
+
     static void draw_command_queue();
     static void flush_batch();
 

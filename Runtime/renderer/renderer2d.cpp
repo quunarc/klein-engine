@@ -49,6 +49,8 @@ struct Renderer2D::RenderState
     Ref<VertexBuffer>   quad_vertex_buffer;
     Ref<Shader>         quad_texture_shader;
     Ref<Texture>        quad_solid_color_texture;
+
+    uint32_t solid_texture_id{0};
 };
 
 // allocate memory for static declaration in header
@@ -58,6 +60,14 @@ void Renderer2D::set_data()
 {
     m_Rstate = MakeUptr<RenderState>();
 
+    create_vtx_buffers();
+    create_index_buffers();
+    generate_default_texture();
+    create_shader();
+}
+
+void Renderer2D::create_vtx_buffers()
+{
     m_Rstate->quad_vertex_array = VertexArray::Create();
 
     // Vertex buffer later to be filled with individual draw calls.
@@ -71,13 +81,11 @@ void Renderer2D::set_data()
     m_Rstate->quad_vertex_array->set_vertex_buffer(m_Rstate->quad_vertex_buffer);
 
     m_vertices.resize(m_Rstate->MAX_VERTICES);
+}
 
-    std::vector<uint32_t> quad_indices;
-    quad_indices.resize(m_Rstate->MAX_INDICES);
-
-    // sampler array storing texture slots indices for the fragment shader
-    std::array<int, RenderState::MAX_TEX_SLOTS> texture_slot_indices;
-    for (int i{0}; i < 16; i++) texture_slot_indices[i] = i;
+void Renderer2D::create_index_buffers()
+{
+    std::vector<uint32_t> quad_indices(m_Rstate->MAX_INDICES);
 
     // Set the indices of the subsequent quads beforehand
     uint32_t offset = 0;
@@ -96,13 +104,24 @@ void Renderer2D::set_data()
 
     Ref<IndexBuffer> quad_ibo = IndexBuffer::Create(quad_indices, quad_indices.size());
     m_Rstate->quad_vertex_array->set_index_buffer(quad_ibo);
+}
 
+void Renderer2D::generate_default_texture()
+{
     // Create 1x1 texture with a solid default color
     m_Rstate->quad_solid_color_texture = Texture::Create(1,1);
+    m_Rstate->solid_texture_id = m_Rstate->quad_solid_color_texture->get_id();
+}
+
+void Renderer2D::create_shader()
+{
+    // sampler array storing texture slots indices for the fragment shader
+    std::array<int, RenderState::MAX_TEX_SLOTS> slot_indices;
+    for (uint32_t i{0}; i < m_Rstate->MAX_TEX_SLOTS; i++) slot_indices[i] = i;
 
     m_Rstate->quad_texture_shader = Shader::Create("assets/shaders/quad_texture.glsl");
     m_Rstate->quad_texture_shader->use();
-    m_Rstate->quad_texture_shader->set("u_Textures", texture_slot_indices);
+    m_Rstate->quad_texture_shader->set("u_Textures", slot_indices);
 }
 
 uint32_t Renderer2D::get_draw_calls() { return m_Rstate->draw_calls; }
@@ -122,7 +141,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const Math::Vec2& size, c
 
     cmd.transform = transform;
     cmd.color = color;
-    cmd.tex_id = m_Rstate->quad_solid_color_texture->get_id(); // NOTE: this id can be cached
+    cmd.tex_id = m_Rstate->solid_texture_id;
     cmd.depth = position.z;
 
     m_command_queue.push_back(cmd);
@@ -139,7 +158,7 @@ void Renderer2D::draw_quad(const Math::Vec3& position, const float angle, const 
 
     cmd.transform = transform;
     cmd.color = color;
-    cmd.tex_id = m_Rstate->quad_solid_color_texture->get_id();
+    cmd.tex_id = m_Rstate->solid_texture_id;
     cmd.depth = position.z;
 
     m_command_queue.push_back(cmd);
