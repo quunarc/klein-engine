@@ -29,8 +29,6 @@ public:
 
     virtual void use() const = 0;
 
-    // TODO: Add override for simple integer array
-
     // -------------------------- UNIFORM OVERLOADS ---------------------------
     // boolean
     virtual void set(const std::string& name, bool value) = 0;

@@ -1,45 +1,20 @@
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_impl_opengl3.h>
+#include <fstream>
 
 #include "imgui_stm.hpp"
 #include "events/window_events.hpp"
-#include <platform/logger.hpp>
-#include <platform/filesystem.hpp>
-#include <engine/engine.hpp>
-#include <core/window.hpp>
-#include <events/event.hpp>
-#include <events/event_bus.hpp>
-#include <core/time/time.hpp>
-#include <fstream>
+#include "core/performance/sys_usage.hpp"
+#include "platform/logger.hpp"
+#include "engine/engine.hpp"
+#include "core/window.hpp"
+#include "events/event.hpp"
+#include "events/event_bus.hpp"
+#include "core/time/time.hpp"
 
 namespace Klein
 {
-
-// NOTE: These two functions need to go the files of their domain
-int parseLine(char* line){
-    int i = strlen(line);
-    const char* p = line;
-    while (*p <'0' || *p > '9') p++;
-    line[i-3] = '\0';
-    i = atoi(p);
-    return i;
-}
-int get_ram_usage(){
-    // NOTE: will not work for windows
-    FILE* file = fopen("/proc/self/status", "r");
-    int result = -1;
-    char line[128];
-
-    while (fgets(line, 128, file) != NULL){
-        if (strncmp(line, "VmSize:", 7) == 0){
-            result = parseLine(line);
-            break;
-        }
-    }
-    fclose(file);
-    return result;
-}
 
 void ImGuiSTM::init()
 {
@@ -60,8 +35,9 @@ void ImGuiSTM::init()
     config.OversampleV = 3;
     // auto font_path = FileSystem::get_absolute_path("assets/fonts/Hack-Regular.ttf").value_or("");
     // io.Fonts->AddFontFromFileTTF(font_path.c_str(), 15.0f, &config);
-    // NOTE: will not work for windows
+#ifdef K_PLATFORM_LINUX
     io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", 15.0f, &config);
+#endif
     // io.Fonts->AddFontFromFileTTF("../../assets/fonts/Hack-Regular.ttf", 15.0f, &config);
 
     ImGuiStyle& style = ImGui::GetStyle();
@@ -139,7 +115,7 @@ void ImGuiSTM::update()
     ImGui::Checkbox("No Move", &no_move);
     if (no_move) window_flags |= ImGuiWindowFlags_NoMove;
     ImGui::Separator();
-    ImGui::Text("RAM Usage: %dMB", get_ram_usage() / 10240);
+    ImGui::Text("RAM Usage: %dMB", Vitals::get_ram_usage());
 
     ImGui::End();
 
