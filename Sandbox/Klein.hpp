@@ -7,7 +7,7 @@
 #include <core/math/math_io.hpp>
 #include <core/time/time.hpp>
 #include <core/time/timer_manager.hpp>
-#include <core/config.hpp>
+#include <core/serialize/config.hpp>
 #include <core/window.hpp>
 #include <core/sandbox.hpp>
 #include <core/input.hpp>
