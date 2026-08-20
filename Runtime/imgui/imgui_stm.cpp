@@ -4,6 +4,7 @@
 #include <fstream>
 
 #include "imgui_stm.hpp"
+#include "core/serialize/config.hpp"
 #include "events/window_events.hpp"
 #include "core/performance/sys_usage.hpp"
 #include "platform/logger.hpp"
@@ -19,6 +20,8 @@ namespace Klein
 void ImGuiSTM::init()
 {
     Engine& engine = Engine::Get();
+    float font_size = engine.get_config().get_or("window.imgui_font_size", 15.0f);
+    float font_scale = engine.get_config().get_or("window.imgui_font_scale", 1.25f);
 
     StopWatch imgui_start;
     // IMGUI_CHECKVERSION();
@@ -36,12 +39,12 @@ void ImGuiSTM::init()
     // auto font_path = FileSystem::get_absolute_path("assets/fonts/Hack-Regular.ttf").value_or("");
     // io.Fonts->AddFontFromFileTTF(font_path.c_str(), 15.0f, &config);
 #ifdef K_PLATFORM_LINUX
-    io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", 15.0f, &config);
+    io.Fonts->AddFontFromFileTTF("/home/quun/.local/share/fonts/ttf/Hack-Regular.ttf", font_size, &config);
 #endif
     // io.Fonts->AddFontFromFileTTF("../../assets/fonts/Hack-Regular.ttf", 15.0f, &config);
 
     ImGuiStyle& style = ImGui::GetStyle();
-    style.FontScaleDpi = 1.25f;
+    style.FontScaleDpi = font_scale;
 
     // Setup Platform/Renderer backends
     K_INFO("[ImGui] Initialising OpenGL");

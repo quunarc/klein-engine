@@ -48,9 +48,13 @@ void Engine::init()
 
     K_INFO("Klein Version: {}", m_metadata.engine_version);
 
-    m_window = Window::CreateWindow(WindowCreationSpec(m_metadata.engine_name,
+    m_window = Window::CreateWindow(
+            WindowCreationSpec
+            (
+                m_metadata.engine_name,
                 m_engine_config->get_or("window.width", 1200),
-                m_engine_config->get_or("window.height", 800)));
+                m_engine_config->get_or("window.height", 800))
+            );
 
     Renderer::init(Backend::OpenGL);
 

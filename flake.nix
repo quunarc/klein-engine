@@ -14,6 +14,7 @@ let
     '';
 
     run = pkgs.writeShellScriptBin "run" "./run.sh";
+    wrun = pkgs.writeShellScriptBin "wrun" "nvidia-offload ./run.sh";
     debug = pkgs.writeShellScriptBin "debug" "./run.sh debug";
     clean = pkgs.writeShellScriptBin "clean" "./run.sh clean";
 
@@ -38,7 +39,7 @@ in
 
         # utilities
         m_cloc
-        run debug clean
+        run wrun debug clean
     ];
     shellHook = ''
         echo "Welcome to the devShell!"
