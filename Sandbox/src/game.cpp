@@ -2,6 +2,9 @@
 #include <core/entry.hpp>
 #include <core/performance/profiler.hpp>
 #include <renderer/sprite_sheet.hpp>
+#include <core/component.hpp>
+#include <core/components/test_component.hpp>
+#include <core/game_object.hpp>
 
 using namespace Klein;
 using namespace Math;
@@ -31,6 +34,9 @@ public: PlayerHealEvent(int health) : m_health(health) {}
         int m_health;
 };
 
+Ref<GameObject> wowobject;
+TestComponent text_comp;
+
 float delta;
 
 ProfilerDB game_profiler_db;
@@ -56,6 +62,14 @@ void on_create() override
     quad_glow = Texture::Create("assets/textures/circle_glow.png");
     sheet = SpriteSheet::Create("assets/textures/character_sheet.png", 32);
 
+    wowobject = MakeRef<GameObject>();
+    text_comp.name = "damn";
+
+    auto& comp = wowobject->add_component<TestComponent>();
+    comp.name = "damn";
+
+    K_INFO("wowobject has a component with text {}", wowobject->get_component<TestComponent>().name);
+
     Renderer2D::set_data();
 }
 
@@ -76,7 +90,7 @@ void on_update(float dt) override
     Renderer2D::draw_quad({6.0f, 0.0f, 0.0f}, Radians(45.0f), {4.00f, 1.00f}, {K_HEX_RGBA(0x24a4ffff)});
     Renderer2D::draw_quad({2.0f, 2.0f, 0.0f}, Radians(SDL_GetTicks() / 100.0f), {1.00f, 1.00f}, tex2);
 
-    Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, sheet->at(0, 1));
+    Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, sheet->at(0, 2));
 
     // Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex);
 

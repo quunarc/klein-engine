@@ -102,7 +102,7 @@ Ref<Camera> Camera::CreateOrthographic(float aspect_ratio)
     cam->m_aspect_ratio = aspect_ratio;
     cam->m_camera_state = CameraState::CreateOrthographicState(-aspect_ratio * cam->m_zoom, aspect_ratio * cam->m_zoom, -cam->m_zoom, cam->m_zoom);
 
-    EventBus::Get().add_listener<MouseScrollEvent>( std::bind(&Camera::on_mouse_scroll_event, cam.get(), std::placeholders::_1));
+    EventBus::Get().add_listener<MouseScrollEvent>(std::bind(&Camera::on_mouse_scroll_event, cam.get(), std::placeholders::_1));
     EventBus::Get().add_listener<WindowResizedEvent>(std::bind(&Camera::on_window_resized_event, cam.get(), std::placeholders::_1));
 
     return cam;
