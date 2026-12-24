@@ -22,6 +22,8 @@ Ref<Camera> player_cam;
 uint32_t quad_color = 0xffdd61ff;
 ImVec4 imgui_quad_color = {K_HEX_RGBA(quad_color)};
 
+Scene* curr_scene;
+
 // Custom Events
 NEW_EVENT(PlayerHealEvent)
 {
@@ -55,6 +57,9 @@ void on_create() override
     sheet = SpriteSheet::Create("assets/textures/character_sheet.png", 32);
 
     Renderer2D::set_data();
+
+    Uptr<Scene> scene = MakeUptr<Scene>("GameScene");
+    curr_scene = &engine.get_base_scene().add_scene(std::move(scene));
 }
 
 void on_update(float dt) override
@@ -79,6 +84,8 @@ void on_update(float dt) override
     // Renderer2D::draw_quad({3.0f, 2.0f, 0.0f}, {1.00f, 1.00f}, tex);
 
     Renderer2D::end_scene();
+    // K_INFO("Added Scene was: {}", engine.get_base_scene().m_scenes[0]->get_name());
+    K_INFO("Added Scene was: {}", engine.get_base_scene().get_scene("GameScene")->get_owner()->get_name());
 }
 
 void on_imgui(const ImGuiUpdate&)

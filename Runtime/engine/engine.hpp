@@ -12,6 +12,7 @@ class Sandbox;
 class EventBus;
 class TimerManager;
 class ImGuiSTM;
+class Scene;
 
 // Events fwd
 class WindowResizedEvent;
@@ -36,6 +37,7 @@ public:
     inline Input&       get_input()         { return *m_input; }
     inline Window&      get_window()        { return *m_window; }
     inline MetaData&    get_metadata()      { return m_metadata; }
+    inline Scene&       get_base_scene()    { return *m_base_scene; }
 
     void init();
     void run(Uptr<Klein::Sandbox> sandbox = nullptr);
@@ -67,6 +69,7 @@ private:
     Uptr<Input>      m_input;
     Uptr<Time>       m_time;
     Uptr<ImGuiSTM>   m_imgui;
+    Uptr<Scene>      m_base_scene;
 
     MetaData m_metadata;
 

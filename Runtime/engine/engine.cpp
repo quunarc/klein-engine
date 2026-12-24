@@ -17,6 +17,7 @@
 #include <renderer/renderer.hpp>
 #include <renderer/renderer2d.hpp>
 #include <imgui/imgui_stm.hpp>
+#include <scene.hpp>
 
 #include <imgui.h>
 
@@ -62,6 +63,8 @@ void Engine::init()
 
     m_input = MakeUptr<Input>();
     m_time = MakeUptr<Time>();
+
+    m_base_scene = MakeUptr<Scene>("Base");
 
     // std::bind converts a function of N args to few so that it can be passed to someone expecting only one argument. in this case std::function
     get_event_bus().add_listener<WindowResizedEvent>(BIND_FN(Engine::on_window_resize));

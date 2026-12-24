@@ -12,6 +12,7 @@
 #include <core/sandbox.hpp>
 #include <core/input.hpp>
 #include <core/assert.hpp>
+#include <scene.hpp>
 
 // ImGui
 #include <imgui/imgui_stm.hpp>
