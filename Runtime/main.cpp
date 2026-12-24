@@ -7,7 +7,7 @@
 #elif defined(__APPLE__)
     #define KLEIN_GAME_BINARY "libKleinGame.dylib"
 #else
-    #define KLEIN_GAME_BINARY "../Sandbox/libKleinGame.so"
+    #define KLEIN_GAME_BINARY "./Sandbox/libKleinGame.so"
 #endif
 
 using CreateSandboxFn = Klein::Sandbox* (*)();
