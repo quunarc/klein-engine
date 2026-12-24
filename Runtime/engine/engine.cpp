@@ -114,6 +114,12 @@ void Engine::set_fps(uint8_t target_fps) {
     m_metadata.target_fps = target_fps;
 }
 
+
+Scene& Engine::add_scene(std::unique_ptr<Scene> scene) {
+    return m_base_scene->add_scene(std::move(scene));
+}
+
+
 // get them singletons!!
 KLogger& Engine::get_logger() {
     return KLogger::Get();
