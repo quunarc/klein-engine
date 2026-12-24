@@ -29,6 +29,7 @@
 #include <renderer/buffer.hpp>
 #include <renderer/renderer.hpp>
 #include <renderer/renderer2d.hpp>
+#include <renderer/sprite_sheet.hpp>
 #include <renderer/camera.hpp>
 
 // Platform

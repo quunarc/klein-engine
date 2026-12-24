@@ -38,7 +38,7 @@ public:
     inline MetaData&    get_metadata()      { return m_metadata; }
 
     void init();
-    void run(Uptr<Klein::Sandbox>);
+    void run(Uptr<Klein::Sandbox> sandbox = nullptr);
     void set_fps(uint8_t);
 
 public:
@@ -50,6 +50,8 @@ public:
 
         uint8_t                     target_fps;
     };
+
+    bool sandbox_present;
 
 private:
     void init_logger();

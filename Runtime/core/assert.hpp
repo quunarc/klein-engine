@@ -22,7 +22,7 @@ inline void custom_assert_fail_soft(const char* expr, const char* file, int line
 #define K_ASSERT_CORE(condition, format_str, ...)                                                   \
     do {                                                                                            \
         if (!(condition)) {                                                                         \
-            custom_assert_fail(#condition, __FILE__, __LINE__,                                      \
+            Klein::custom_assert_fail(#condition, __FILE__, __LINE__,                                      \
                                fmt::format(format_str, ##__VA_ARGS__));                             \
         }                                                                                           \
     } while (0)

@@ -1,15 +1,10 @@
 #include <Klein.hpp>
-#include <core/entry.hpp>
-#include <core/performance/profiler.hpp>
-#include <renderer/sprite_sheet.hpp>
-#include <core/component.hpp>
-#include <core/components/test_component.hpp>
-#include <core/game_object.hpp>
 
 using namespace Klein;
 using namespace Math;
 
-GAME_BEGIN(Game)
+class Game : public Klein::Sandbox
+{
 
 private:
 
@@ -33,9 +28,6 @@ NEW_EVENT(PlayerHealEvent)
 public: PlayerHealEvent(int health) : m_health(health) {}
         int m_health;
 };
-
-Ref<GameObject> wowobject;
-TestComponent text_comp;
 
 float delta;
 
@@ -61,14 +53,6 @@ void on_create() override
     cot = Texture::Create("assets/textures/cot_hk_real.png");
     quad_glow = Texture::Create("assets/textures/circle_glow.png");
     sheet = SpriteSheet::Create("assets/textures/character_sheet.png", 32);
-
-    wowobject = MakeRef<GameObject>();
-    text_comp.name = "damn";
-
-    auto& comp = wowobject->add_component<TestComponent>();
-    comp.name = "damn";
-
-    K_INFO("wowobject has a component with text {}", wowobject->get_component<TestComponent>().name);
 
     Renderer2D::set_data();
 }
@@ -136,7 +120,9 @@ void heal_player(const PlayerHealEvent& e)
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-GAME_END
+};
 
 
-REGISTER_GAME(Game)
+Uptr<Klein::Sandbox> Klein ::CreateSandbox() {
+  return std::make_unique<Game>();
+}

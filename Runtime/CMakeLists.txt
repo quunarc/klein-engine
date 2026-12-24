@@ -29,11 +29,10 @@ list(APPEND imgui_sources ${imgui_misc_sources})
 add_library(imgui_static        STATIC  ${imgui_sources})
 # -----------------------
 
-# add_library(${engine_target}    SHARED  ${engine_sources})
 add_executable(${engine_target} ${engine_sources})
 
 set_target_properties(${engine_target} PROPERTIES
-    ENABLE_EXPORTS ON          # -rdynamic on Unix, import lib on Windows
+    ENABLE_EXPORTS ON
 )
 
 target_include_directories(imgui_static

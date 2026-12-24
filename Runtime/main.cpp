@@ -1,3 +1,4 @@
+#include "core/assert.hpp"
 #include "engine/engine.hpp"
 #include "core/sandbox.hpp"
 #include "platform/logger.hpp"
@@ -17,23 +18,31 @@ int main(int argc, char* argv[])
     Klein::Engine& engine  = Klein::Engine::Get();
     engine.init();
 
-    SDL_SharedObject* handle = SDL_LoadObject(KLEIN_GAME_BINARY);
-    if (!handle) {
-        K_ERROR("Failed to load game module: {}", SDL_GetError());
-        return 1;
-    }
+    SDL_SharedObject* handle;
+    if (argc <= 1) handle = SDL_LoadObject(KLEIN_GAME_BINARY);
+    else if (argc >= 2) handle = SDL_LoadObject(argv[1]);
+    else handle = nullptr;
 
-    auto create = reinterpret_cast<CreateSandboxFn>(
-        SDL_LoadFunction(handle, "KleinCreateSandbox"));
-    if (!create) {
-        K_ERROR("Missing KleinCreateSandbox: {}", SDL_GetError());
+    if (handle)
+    {
+        engine.sandbox_present = true;
+
+        auto create = reinterpret_cast<CreateSandboxFn>(
+            SDL_LoadFunction(handle, "KleinCreateSandbox"));
+
+        K_ASSERT_CORE(create, "Missing KleinCreateSandbox: {}", SDL_GetError());
+
+        Klein::Uptr<Klein::Sandbox> sandbox(create());
+        engine.run(std::move(sandbox));
+
         SDL_UnloadObject(handle);
-        return 1;
+    }
+    else
+    {
+        K_WARN("No Sandbox shared library was found. Using default configuration.");
+        engine.sandbox_present = false;
+        engine.run();
     }
 
-    Klein::Uptr<Klein::Sandbox> sandbox(create());
-    engine.run(std::move(sandbox));
-
-    SDL_UnloadObject(handle);
     return 0;
 }

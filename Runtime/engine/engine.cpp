@@ -76,7 +76,7 @@ void Engine::run(Uptr<Sandbox> sandbox)
 {
     bool& running = m_window->running;
 
-    sandbox->on_create();
+    if (sandbox_present) sandbox->on_create();
     std::cout << "----------------------------------------------------------------------\n";
     std::cout << "----------------------------------------------------------------------\n";
 
@@ -92,7 +92,7 @@ void Engine::run(Uptr<Sandbox> sandbox)
         m_input->poll_events();
         get_event_bus().process_queue();
 
-        sandbox->on_update(dt);
+        if (sandbox_present) sandbox->on_update(dt);
 
         m_imgui->begin();
         m_imgui->update();

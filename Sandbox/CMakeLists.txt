@@ -6,14 +6,11 @@ file(GLOB_RECURSE sandbox_sources src/*.cpp)
 
 add_library(${game_target} SHARED ${sandbox_sources})
 
-target_link_libraries(${game_target}
-    PRIVATE
-        KleinRuntime
-)
-
 target_include_directories(${game_target}
     PRIVATE
         ${CMAKE_SOURCE_DIR}/Sandbox
+        ${CMAKE_SOURCE_DIR}/Runtime
+        ${CMAKE_SOURCE_DIR}/Runtime/external/imgui
 )
 
 target_precompile_headers(${game_target}
