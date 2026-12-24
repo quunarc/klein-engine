@@ -12,4 +12,6 @@ public:
 
 };
 
+Uptr<Sandbox> CreateSandbox();
+
 }
