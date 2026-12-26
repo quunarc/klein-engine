@@ -5,41 +5,32 @@
 namespace Klein
 {
 
-class Scene
+class SceneElement
 {
 public:
-    Scene(std::string name, Scene* owner = nullptr) : m_owner(owner), m_name(std::move(name)) {}
+    explicit SceneElement(std::string name, SceneElement* owner = nullptr) : m_owner(owner), m_name(std::move(name)) {}
 
-    Scene* get_owner() const { return m_owner; }
-    std::string_view    get_name() const    { return m_name; }
+    inline SceneElement*       get_owner() const   { return m_owner; }
+    inline std::string_view    get_name() const    { return m_name; }
 
-    // TODO: think of an ID system to refer scenes by
-    // Currently accessing scenes by name but this means scenes with same name cannot be added
-    // An ID system ensures unique scenes with same name as well
-    Scene& add_scene(std::unique_ptr<Scene> scene)
-    {
-        scene->m_owner = this;
-        Scene* scene_ptr = scene.get();
-        if (!scene_map.emplace(scene_ptr->get_name(), scene_ptr).second)
-            K_ERROR("Can't add duplicated scenes with name: {}", scene_ptr->get_name());
-        m_scenes.push_back(std::move(scene));
-        return *m_scenes.back();
-    }
+    SceneElement& add_child(std::unique_ptr<SceneElement> child);
+    SceneElement* get_child(std::string_view name);
 
-    Scene* get_scene(std::string_view name) {
-        auto it = scene_map.find(std::string(name));
-        return it == scene_map.end() ? nullptr : it->second;
-    }
+    virtual ~SceneElement() = default;
 
 public:
-    std::vector<Uptr<Scene>> m_scenes;
+    std::vector<Uptr<SceneElement>> m_elements;
 
-    // m_game_objects: a game object array storing game objects
-
-private:
-    Scene* m_owner;
+protected:
+    SceneElement* m_owner;
     std::string m_name;
-    std::unordered_map<std::string, Scene*> scene_map;
+    std::unordered_map<std::string, SceneElement*> element_map;
+};
+
+class Scene : public SceneElement
+{
+public:
+    explicit Scene(std::string name) : SceneElement(std::move(name)) {}
 
 };
 

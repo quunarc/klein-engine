@@ -116,9 +116,10 @@ void Engine::set_fps(uint8_t target_fps) {
 
 
 Scene& Engine::add_scene(std::unique_ptr<Scene> scene) {
-    return m_base_scene->add_scene(std::move(scene));
+    Scene* raw = scene.get();
+    m_base_scene->add_child(std::move(scene));
+    return *raw;
 }
-
 
 // get them singletons!!
 KLogger& Engine::get_logger() {
