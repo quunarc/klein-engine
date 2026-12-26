@@ -44,7 +44,7 @@ public:
     void set_fps(uint8_t);
 
     // Does not change the base scene, helper function to directly add to base scene
-    Scene& add_scene(std::unique_ptr<Scene> scene);
+    Scene& add_scene(std::string name);
 
 public:
     struct MetaData

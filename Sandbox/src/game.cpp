@@ -58,10 +58,8 @@ void on_create() override
 
     Renderer2D::set_data();
 
-    Uptr<Scene> scene = MakeUptr<Scene>("GameScene");
-    // Make Class Polymorphic
-    Scene* sc = dynamic_cast<Scene*>(scene->get_child("Hi"));
-    curr_scene = &engine.add_scene(std::move(scene));
+    curr_scene = &engine.add_scene("Player");
+    curr_scene->add_child<Scene>("Sword");
 }
 
 void on_update(float dt) override
@@ -87,7 +85,7 @@ void on_update(float dt) override
 
     Renderer2D::end_scene();
     // K_INFO("Added Scene was: {}", engine.get_base_scene().m_scenes[0]->get_name());
-    K_INFO("Added Scene was: {}", engine.get_base_scene().get_child("GameScene")->get_owner()->get_name());
+    K_INFO("Added Scene was: {}", engine.get_base_scene().get_child("Player")->get_child("Sword")->get_name());
 }
 
 void on_imgui(const ImGuiUpdate&)
